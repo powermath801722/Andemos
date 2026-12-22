@@ -214,6 +214,19 @@ struct FormationView: View {
             .buttonStyle(.plain)
 
             NavigationLink {
+                SeasonsInDepthView()
+            } label: {
+                FormationLinkRow(
+                    title: "The seasons in depth",
+                    detail: "Every season and the days and weeks within it, with Septuagesima, the Ember and Rogation Days, and the octaves — in the Church’s words",
+                    symbol: "circle.dashed",
+                    tint: AndemosColors.brass
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("learn.seasonsInDepth")
+
+            NavigationLink {
                 PrimarySourcesView()
             } label: {
                 FormationLinkRow(
