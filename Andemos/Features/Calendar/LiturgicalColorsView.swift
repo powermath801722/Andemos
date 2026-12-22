@@ -100,10 +100,16 @@ struct LiturgicalColorsView: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(note.name).font(.andemosSerif(.title3))
+                    // The color's tone, in a few words.
+                    Text(note.tone)
+                        .font(.andemos(.subheadline).weight(.semibold))
+                        .foregroundStyle(theme.accent)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(note.signifies).font(.andemos(.subheadline)).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            traditionQuote(note.tradition, tint: theme.accent)
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("Worn").font(.andemos(.caption).weight(.semibold)).foregroundStyle(.secondary)
                 StudyBulletList(items: note.worn, tint: theme.accent)
@@ -119,6 +125,36 @@ struct LiturgicalColorsView: View {
                 .strokeBorder(AndemosColors.hairline, lineWidth: 1)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// What the tradition says the color means, quoted exactly, with its
+    /// source — so the meaning is the Church's, not the app's.
+    private func traditionQuote(_ quotation: LiturgicalColorQuotation, tint: Color) -> some View {
+        HStack(alignment: .top, spacing: AndemosSpacing.small) {
+            Rectangle()
+                .fill(tint.opacity(0.6))
+                .frame(width: 3)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                Text(verbatim: "“\(quotation.text)”")
+                    .font(.andemosSerif(.body))
+                    .italic()
+                    .fixedSize(horizontal: false, vertical: true)
+                if let url = quotation.url {
+                    Link(destination: url) {
+                        Text(verbatim: "— \(quotation.citation)")
+                            .font(.andemos(.footnote))
+                            .underline()
+                            .multilineTextAlignment(.leading)
+                    }
+                } else {
+                    Text(verbatim: "— \(quotation.citation)")
+                        .font(.andemos(.footnote))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

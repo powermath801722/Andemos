@@ -24,8 +24,34 @@ nonisolated struct LiturgicalColorNote: Identifiable, Sendable {
     let worn: [String]
     /// Why those days, in a sentence or two.
     let why: String
+    /// The tone of the color in a few words, e.g. "Penance and expectation".
+    let tone: String
+    /// What the Church's own tradition says the color means, quoted word for
+    /// word from a public-domain source — never written for the app.
+    let tradition: LiturgicalColorQuotation
 
     var id: LiturgicalColor { color }
+}
+
+/// A quotation, exactly as published, with where it comes from.
+nonisolated struct LiturgicalColorQuotation: Sendable {
+    /// Verbatim, in the source's own spelling. Not translated.
+    let text: String
+    let citation: String
+    /// A vetted page with the full text, where there is one.
+    var urlString: String? = nil
+
+    var url: URL? { urlString.flatMap(URL.init(string:)) }
+
+    /// The Catholic Encyclopedia (1910), "Liturgical Colours" (Joseph Braun,
+    /// S.J.), section "Symbolism". Public domain.
+    static func catholicEncyclopedia(_ text: String) -> LiturgicalColorQuotation {
+        LiturgicalColorQuotation(
+            text: text,
+            citation: "The Catholic Encyclopedia (1910), “Liturgical Colours”",
+            urlString: "https://www.newadvent.org/cathen/04134a.htm"
+        )
+    }
 }
 
 nonisolated enum LiturgicalColorGuide {
@@ -42,7 +68,9 @@ nonisolated enum LiturgicalColorGuide {
                 String(localized: "Holy Saturday’s Liturgy of the Hours, before the Easter Vigil"),
                 String(localized: "May be worn at Masses for the dead")
             ],
-            why: String(localized: "Violet is the color of a people waiting — for Christ’s coming at Christmas and at the end of time in Advent, and for the Resurrection in Lent. It asks for conversion without despair.")
+            why: String(localized: "Violet is the color of a people waiting — for Christ’s coming at Christmas and at the end of time in Advent, and for the Resurrection in Lent. It asks for conversion without despair."),
+            tone: String(localized: "Penance and expectation"),
+            tradition: .catholicEncyclopedia("violet, the gloomy cast of the mortified, denotes affliction and melancholy")
         ),
         LiturgicalColorNote(
             color: .rose,
@@ -52,7 +80,9 @@ nonisolated enum LiturgicalColorGuide {
                 String(localized: "Gaudete Sunday, the Third Sunday of Advent"),
                 String(localized: "Laetare Sunday, the Fourth Sunday of Lent")
             ],
-            why: String(localized: "Both Sundays take their names from the first word of the Entrance Antiphon — “Rejoice!” Violet lightens toward white: the feast is close enough to glimpse. Where rose vestments aren’t customary, violet is worn.")
+            why: String(localized: "Both Sundays take their names from the first word of the Entrance Antiphon — “Rejoice!” Violet lightens toward white: the feast is close enough to glimpse. Where rose vestments aren’t customary, violet is worn."),
+            tone: String(localized: "Restrained joy"),
+            tradition: LiturgicalColorQuotation(text: "Rejoice in the Lord always; again, I say, rejoice.", citation: "Philippians 4:4 (Douay-Rheims) — the Entrance Antiphon of Gaudete Sunday")
         ),
         LiturgicalColorNote(
             color: .white,
@@ -65,7 +95,9 @@ nonisolated enum LiturgicalColorGuide {
                 String(localized: "All Saints; the Nativity of Saint John the Baptist; Saint John the Evangelist; the Chair of Saint Peter; the Conversion of Saint Paul"),
                 String(localized: "Holy Thursday’s Mass of the Lord’s Supper, and the Easter Vigil")
             ],
-            why: String(localized: "White is the color of the Transfiguration and the empty tomb, of the baptismal garment, and of “a great multitude dressed in white robes” (Revelation 7:9). It marks days that celebrate Christ’s glory and the holiness it gives to his friends.")
+            why: String(localized: "White is the color of the Transfiguration and the empty tomb, of the baptismal garment, and of “a great multitude dressed in white robes” (Revelation 7:9). It marks days that celebrate Christ’s glory and the holiness it gives to his friends."),
+            tone: String(localized: "Light, purity, and glory"),
+            tradition: .catholicEncyclopedia("white, the symbol of light, typifies innocence and purity, joy and glory")
         ),
         LiturgicalColorNote(
             color: .red,
@@ -78,7 +110,9 @@ nonisolated enum LiturgicalColorGuide {
                 String(localized: "The Apostles and Evangelists — except Saint John — and the martyrs"),
                 String(localized: "Masses of the Holy Spirit and for Confirmation")
             ],
-            why: String(localized: "Red holds two mysteries at once: the blood Christ shed and that his witnesses shed after him, and the tongues of fire at Pentecost. A martyr’s feast is red because the Church honors the life given; the Apostles are red because all but John died for the faith.")
+            why: String(localized: "Red holds two mysteries at once: the blood Christ shed and that his witnesses shed after him, and the tongues of fire at Pentecost. A martyr’s feast is red because the Church honors the life given; the Apostles are red because all but John died for the faith."),
+            tone: String(localized: "Fire and blood"),
+            tradition: .catholicEncyclopedia("red, the language of fire and blood, indicates burning charity and the martyrs' generous sacrifice")
         ),
         LiturgicalColorNote(
             color: .green,
@@ -87,7 +121,9 @@ nonisolated enum LiturgicalColorGuide {
             worn: [
                 String(localized: "Ordinary Time — the weeks after the Baptism of the Lord, and after Pentecost")
             ],
-            why: String(localized: "“Ordinary” comes from the ordinal numbers by which these weeks are counted, not from “plain.” Green is the color of growing things: the long season in which the Church follows Christ’s public life week by week and grows in him.")
+            why: String(localized: "“Ordinary” comes from the ordinal numbers by which these weeks are counted, not from “plain.” Green is the color of growing things: the long season in which the Church follows Christ’s public life week by week and grows in him."),
+            tone: String(localized: "Hope and growth"),
+            tradition: .catholicEncyclopedia("green, the hue of plants and trees, bespeaks the hope of life eternal")
         ),
         LiturgicalColorNote(
             color: .black,
@@ -97,7 +133,9 @@ nonisolated enum LiturgicalColorGuide {
                 String(localized: "May be worn at Masses for the dead"),
                 String(localized: "All Souls, November 2 — in the United States, violet, white, or black")
             ],
-            why: String(localized: "Black honors grief; it is never the last word. The Church prays for the dead in the hope of the Resurrection, which is why white and violet are also permitted at funerals and on All Souls.")
+            why: String(localized: "Black honors grief; it is never the last word. The Church prays for the dead in the hope of the Resurrection, which is why white and violet are also permitted at funerals and on All Souls."),
+            tone: String(localized: "Mourning, in hope"),
+            tradition: .catholicEncyclopedia("black, the universal emblem of mourning, signifies the sorrow of death and the sombreness of the tomb")
         )
     ]
 

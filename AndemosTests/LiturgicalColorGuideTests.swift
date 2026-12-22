@@ -29,6 +29,22 @@ struct LiturgicalColorGuideTests {
         #expect(LiturgicalColorGuide.note(for: .gold)?.color == .white)
     }
 
+    /// Every color names its tone and quotes the tradition — word for word,
+    /// with a citation, and any link only to a vetted source.
+    @Test func everyColorHasItsToneAndASourcedMeaning() {
+        for note in LiturgicalColorGuide.colors {
+            #expect(!note.tone.isEmpty, "\(note.color)")
+            #expect(!note.tradition.text.isEmpty, "\(note.color)")
+            #expect(!note.tradition.citation.isEmpty, "\(note.color)")
+            if let url = note.tradition.url {
+                #expect(url.scheme == "https" && ["www.newadvent.org", "www.vatican.va"].contains(url.host() ?? ""), "\(url)")
+            }
+        }
+        // The Catholic Encyclopedia's own words, as published in 1910.
+        let red = LiturgicalColorGuide.colors.first { $0.color == .red }
+        #expect(red?.tradition.text == "red, the language of fire and blood, indicates burning charity and the martyrs' generous sacrifice")
+    }
+
     @Test func namesFollowTheMissal() {
         #expect(LiturgicalColorGuide.name(of: .violet) == "Violet or purple")
         #expect(LiturgicalColorGuide.name(of: .rose).hasPrefix("Rose"))
