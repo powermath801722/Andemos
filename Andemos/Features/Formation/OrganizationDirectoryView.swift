@@ -138,29 +138,29 @@ struct OrganizationRow: View {
 
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text(organization.name)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Text("Since \(organization.founded) · \(organization.basedIn)")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
                 HStack(spacing: AndemosSpacing.small) {
                     ForEach(organization.focus.prefix(3)) { focus in
                         Image(systemName: focus.symbolName)
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(tint)
                             .accessibilityLabel(focus.title)
                     }
                     Text(organization.focus.prefix(2).map(\.title).joined(separator: " · "))
-                        .font(.caption.weight(.medium))
+                        .font(.andemos(.caption).weight(.medium))
                         .foregroundStyle(tint)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -192,7 +192,7 @@ struct OrganizationMonogram: View {
 
     var body: some View {
         Text(initials)
-            .font(.system(size: size * 0.36, weight: .semibold, design: .serif))
+            .font(.custom(AndemosTypeface.serifFamily, fixedSize: size * 0.36).weight(.semibold))
             .foregroundStyle(tint)
             .frame(width: size, height: size)
             .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: size * 0.27))
@@ -211,7 +211,7 @@ struct OrganizationDetailView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text(organization.area == .charity ? "Charity" : "Mission").andemosEyebrow()
                     Text(organization.name)
-                        .font(.system(.title, design: .serif))
+                        .font(.andemosSerif(.title))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -219,7 +219,7 @@ struct OrganizationDetailView: View {
             Text(organization.summary).andemosBody()
 
             Label("Since \(organization.founded) · \(organization.basedIn)", systemImage: "mappin.and.ellipse")
-                .font(.subheadline.weight(.medium))
+                .font(.andemos(.subheadline).weight(.medium))
                 .foregroundStyle(.secondary)
 
             // Facts, not controls: plain lines, so nothing looks tappable
@@ -228,7 +228,7 @@ struct OrganizationDetailView: View {
                 Label(organization.focus.map(\.title).formatted(.list(type: .and)), systemImage: "square.grid.2x2")
                 Label(organization.regions.map(\.title).formatted(.list(type: .and)), systemImage: "globe")
             }
-            .font(.subheadline)
+            .font(.andemos(.subheadline))
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
 
@@ -240,10 +240,10 @@ struct OrganizationDetailView: View {
                         Link(destination: organization.website) {
                             HStack {
                                 Label(engagement.title, systemImage: engagement.symbolName)
-                                    .font(.body.weight(.medium))
+                                    .font(.andemos(.body).weight(.medium))
                                 Spacer()
                                 Image(systemName: "arrow.up.right")
-                                    .font(.footnote.weight(.semibold))
+                                    .font(.andemos(.footnote).weight(.semibold))
                                     .foregroundStyle(.tertiary)
                             }
                             .padding(AndemosSpacing.medium)
@@ -259,7 +259,7 @@ struct OrganizationDetailView: View {
 
             Link(destination: organization.website) {
                 Label("Visit \(organization.host)", systemImage: "globe")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.standard)
                     .background(theme.tint, in: RoundedRectangle(cornerRadius: AndemosRadius.small))

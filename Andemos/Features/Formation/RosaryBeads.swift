@@ -246,7 +246,7 @@ struct MysteryRoseWindow: View {
                 .fill(ink.opacity(0.12))
                 .frame(width: side * 0.46, height: side * 0.46)
             Text(decade, format: .number)
-                .font(.system(.title, design: .serif).weight(.semibold))
+                .font(.andemosSerif(.title).weight(.semibold))
                 .foregroundStyle(ink)
         }
         .frame(width: side, height: side)

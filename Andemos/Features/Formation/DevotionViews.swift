@@ -45,7 +45,7 @@ struct DevotionsView: View {
                 TodayDevotionList(items: today, tint: theme.tint)
                 if let customs = DevotionCalendar.christmasCustoms(on: now) {
                     Label(customs, systemImage: "globe.americas")
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -184,23 +184,23 @@ struct TodayDevotionList: View {
     private func row(_ item: TodayDevotion) -> some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             Image(systemName: item.symbolName)
-                .font(.body.weight(.medium))
+                .font(.andemos(.body).weight(.medium))
                 .foregroundStyle(tint)
                 .frame(width: 40, height: 40)
                 .background(tint.opacity(0.1), in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.eyebrow).andemosEyebrow(tracking: 1)
-                Text(item.title).font(.body.weight(.semibold))
+                Text(item.title).font(.andemos(.body).weight(.semibold))
                 Text(item.detail)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -269,7 +269,7 @@ struct DevotionDetailView: View {
             } label: {
                 Label(selectedDay.map { String(localized: "Pray day \($0) step by step") } ?? String(localized: "Pray step by step"),
                       systemImage: "play.fill")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.standard)
                     .background(theme.tint, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
@@ -289,7 +289,7 @@ struct DevotionDetailView: View {
             if let url = devotion.linkURL, let title = devotion.linkTitle {
                 Link(destination: url) {
                     Label(title, systemImage: "safari")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, AndemosSpacing.medium)
                 }
@@ -298,7 +298,7 @@ struct DevotionDetailView: View {
             }
 
             Label(devotion.source, systemImage: "text.book.closed")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -316,7 +316,7 @@ struct DevotionDetailView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text(day.map { String(localized: "Today is day \($0) of \(devotion.length).") }
                  ?? String(localized: "Not under way today — any day may be prayed at any time."))
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .foregroundStyle(theme.tint)
             FlowLayout(spacing: AndemosSpacing.small) {
                 ForEach(1...devotion.length, id: \.self) { number in
@@ -347,22 +347,22 @@ private struct DevotionStepText: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.small) {
                 Text("\(number)")
-                    .font(.caption.weight(.bold))
+                    .font(.andemos(.caption).weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(.white)
                     .frame(minWidth: 22, minHeight: 22)
                     .background(tint, in: Circle())
-                Text(step.title).font(.headline)
+                Text(step.title).font(.andemos(.headline))
                 if step.count > 1 {
                     Text("× \(step.count)")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(tint)
                         .accessibilityLabel(Text("\(step.count) times"))
                 }
             }
             ForEach(Array(step.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                 Text(paragraph)
-                    .font(.system(.body, design: .serif))
+                    .font(.andemosSerif(.body))
                     .lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
@@ -396,7 +396,7 @@ struct DevotionSession: View {
             VStack(spacing: AndemosSpacing.large) {
                 HStack(spacing: AndemosSpacing.medium) {
                     Text(title)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .opacity(0.85)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
@@ -405,7 +405,7 @@ struct DevotionSession: View {
                         .buttonStyle(.glass)
                         .buttonBorderShape(.circle)
                 }
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(.white)
 
                 ProgressView(value: Double(page + 1), total: Double(max(steps.count, 1)))
@@ -417,15 +417,15 @@ struct DevotionSession: View {
                         ScrollView {
                             VStack(alignment: .leading, spacing: AndemosSpacing.large) {
                                 Text("\(offset + 1) of \(steps.count)")
-                                    .font(.subheadline.weight(.semibold))
+                                    .font(.andemos(.subheadline).weight(.semibold))
                                     .monospacedDigit()
                                     .opacity(0.75)
                                 Text(step.title)
-                                    .font(.system(.title, design: .serif))
+                                    .font(.andemosSerif(.title))
                                     .fixedSize(horizontal: false, vertical: true)
                                 ForEach(Array(step.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                                     Text(paragraph)
-                                        .font(.system(.title3, design: .serif))
+                                        .font(.andemosSerif(.title3))
                                         .lineSpacing(5)
                                         .opacity(0.94)
                                         .fixedSize(horizontal: false, vertical: true)
@@ -458,7 +458,7 @@ struct DevotionSession: View {
                     }
                 } label: {
                     Text(page < steps.count - 1 ? "Continue" : "Amen")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, AndemosSpacing.standard)
                         .background(.white, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
@@ -497,7 +497,7 @@ private struct BeadCounter: View {
                     andemosSpring(reduceMotion: reduceMotion) { prayed = min(prayed + 1, total) }
                 } label: {
                     Label(prayed < total ? "Prayed one" : "All prayed", systemImage: prayed < total ? "hand.tap" : "checkmark")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .padding(.horizontal, AndemosSpacing.standard)
                         .padding(.vertical, AndemosSpacing.small)
                 }
@@ -508,13 +508,13 @@ private struct BeadCounter: View {
 
                 if prayed > 0 {
                     Button("Start again") { prayed = 0 }
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .buttonStyle(.plain)
                         .opacity(0.8)
                 }
             }
             Text("\(prayed) of \(total)")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .monospacedDigit()
                 .opacity(0.8)
         }
@@ -549,20 +549,20 @@ struct OAntiphonsView: View {
                         Text(antiphon.dateTitle).andemosEyebrow()
                         if isToday {
                             Text("Tonight")
-                                .font(.caption2.weight(.bold))
+                                .font(.andemos(.caption2).weight(.bold))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 1)
                                 .background(theme.tint, in: Capsule())
                         }
                     }
-                    Text(antiphon.title).font(.system(.title3, design: .serif))
+                    Text(antiphon.title).font(.andemosSerif(.title3))
                     Text(antiphon.english)
-                        .font(.system(.body, design: .serif))
+                        .font(.andemosSerif(.body))
                         .fixedSize(horizontal: false, vertical: true)
                         .textSelection(.enabled)
                     Text(antiphon.latin)
-                        .font(.system(.footnote, design: .serif))
+                        .font(.andemosSerif(.footnote))
                         .italic()
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -578,7 +578,7 @@ struct OAntiphonsView: View {
             }
 
             Label(PrayerLibrary.Edition.gueranger, systemImage: "text.book.closed")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -606,9 +606,9 @@ struct MonthDedicationsView: View {
                 let isCurrent = month == (highlighted ?? MonthDedication.of(Date()))
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(month.monthName).andemosEyebrow()
-                    Text(month.title).font(.system(.title3, design: .serif))
+                    Text(month.title).font(.andemosSerif(.title3))
                     Text(month.aspiration)
-                        .font(.system(.body, design: .serif))
+                        .font(.andemosSerif(.body))
                         .italic()
                         .fixedSize(horizontal: false, vertical: true)
                     if let id = month.prayerID, let prayer = PrayerLibrary.prayer(id: id) {
@@ -616,7 +616,7 @@ struct MonthDedicationsView: View {
                             PrayerDetailView(prayer: prayer)
                         } label: {
                             Label(prayer.title, systemImage: "arrow.right.circle")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.andemos(.subheadline).weight(.semibold))
                                 .foregroundStyle(theme.tint)
                         }
                     }
@@ -631,7 +631,7 @@ struct MonthDedicationsView: View {
             }
 
             Label(MonthDedication.source, systemImage: "text.book.closed")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
         }
     }
@@ -663,7 +663,7 @@ struct SeasonGuideView: View {
 
             StudyBlock(eyebrow: "Pray for", title: "This season's intention", tint: theme.tint) {
                 Text(guide.intention)
-                    .font(.system(.body, design: .serif))
+                    .font(.andemosSerif(.body))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -715,7 +715,7 @@ struct SeasonGuideView: View {
                                 .font(.system(size: 6))
                                 .foregroundStyle(theme.tint)
                         }
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                     }
                 }
             }
@@ -747,13 +747,13 @@ struct WeekdayDedicationsView: View {
                 let isCurrent = dedication == (highlighted ?? WeekdayDedication.of(Date()))
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(dedication.dayName).andemosEyebrow()
-                    Text(dedication.title).font(.system(.title3, design: .serif))
+                    Text(dedication.title).font(.andemosSerif(.title3))
                     Text(dedication.aspiration)
-                        .font(.system(.body, design: .serif))
+                        .font(.andemosSerif(.body))
                         .italic()
                         .fixedSize(horizontal: false, vertical: true)
                     Label(dedication.intention, systemImage: "hands.and.sparkles")
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let prayer = dedication.prayer {
@@ -761,7 +761,7 @@ struct WeekdayDedicationsView: View {
                             PrayerDetailView(prayer: prayer)
                         } label: {
                             Label(prayer.title, systemImage: "arrow.right.circle")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.andemos(.subheadline).weight(.semibold))
                                 .foregroundStyle(theme.tint)
                         }
                     }
@@ -778,7 +778,7 @@ struct WeekdayDedicationsView: View {
             Text("First Fridays honour the Sacred Heart, and First Saturdays the Immaculate Heart of Mary.")
                 .andemosSupporting()
             Label(WeekdayDedication.source, systemImage: "text.book.closed")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
         }
     }

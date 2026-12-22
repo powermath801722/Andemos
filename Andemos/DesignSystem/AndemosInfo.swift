@@ -99,7 +99,7 @@ struct AndemosInfoLine<Content: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             AndemosInfoButton(label, title: title, summary: summary, identifier: identifier, content: content)
                 .labelStyle(.iconOnly)
-                .font(.body)
+                .font(.andemos(.body))
                 .foregroundStyle(AndemosColors.accent)
                 .buttonStyle(.borderless)
                 // A full-size target, however small the line beside it.
@@ -175,7 +175,7 @@ extension AndemosInfoSheet {
                 ArchedOpening()
                     .fill(AndemosColors.accent.gradient)
                 Image(systemName: "info")
-                    .font(.callout.weight(.bold))
+                    .font(.andemos(.callout).weight(.bold))
                     .foregroundStyle(AndemosColors.onAccent)
                     .offset(y: 4)
             }
@@ -184,12 +184,12 @@ extension AndemosInfoSheet {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 if let summary {
                     Text(summary)
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -237,15 +237,15 @@ struct AndemosInfoWhy: View {
                     .frame(width: 9, height: 14)
                     .accessibilityHidden(true)
                 Text("Why Andemos does this")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(AndemosColors.accent)
                     .accessibilityAddTraits(.isHeader)
             }
             Text(text)
-                .font(.system(.callout, design: .serif))
+                .font(.andemosSerif(.callout))
                 .fixedSize(horizontal: false, vertical: true)
             Text("Charter, principle \(principle.rawValue): \(principle.title)")
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(AndemosColors.mutedText)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -283,7 +283,7 @@ struct AndemosInfoSection<Content: View>: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                 heading
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(AndemosColors.accent)
                     .fixedSize(horizontal: false, vertical: true)
                     // The heading's words alone: a symbol would add its own
@@ -293,7 +293,7 @@ struct AndemosInfoSection<Content: View>: View {
                     .accessibilityAddTraits(.isHeader)
 
                 content
-                    .font(.callout)
+                    .font(.andemos(.callout))
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

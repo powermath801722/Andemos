@@ -47,7 +47,7 @@ struct ExaminationOfConscienceView: View {
                                     .padding(.top, AndemosSpacing.small)
                             }
                             Text(section.title)
-                                .font(.subheadline.weight(.semibold))
+                                .font(.andemos(.subheadline).weight(.semibold))
                                 .foregroundStyle(.primary)
                                 .textCase(nil)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -99,12 +99,12 @@ struct ExaminationOfConscienceView: View {
                     SacredMark(.cross, size: 20, relativeTo: .headline)
                         .foregroundStyle(tint)
                     Text("Begin with mercy")
-                        .font(.system(.headline, design: .serif))
+                        .font(.andemosSerif(.headline))
                         .accessibilityAddTraits(.isHeader)
                 }
                 ForEach(ConscienceGuide.mercy, id: \.self) { paragraph in
                     Text(paragraph)
-                        .font(.system(.body, design: .serif))
+                        .font(.andemosSerif(.body))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 CitationLabel(text: ConscienceGuide.mercyCitation)
@@ -219,8 +219,8 @@ struct ExaminationOfConscienceView: View {
                 .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.body.weight(.medium)).foregroundStyle(.primary)
-                Text(detail).font(.footnote).foregroundStyle(.secondary)
+                Text(title).font(.andemos(.body).weight(.medium)).foregroundStyle(.primary)
+                Text(detail).font(.andemos(.footnote)).foregroundStyle(.secondary)
             }
             .fixedSize(horizontal: false, vertical: true)
         }

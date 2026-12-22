@@ -100,16 +100,16 @@ struct MissionFormationView: View {
             .accessibilityHidden(true)
 
             Text(patron.name)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .fixedSize(horizontal: false, vertical: true)
             Text(patron.years)
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(.secondary)
             Label("Feast: \(patron.feast)", systemImage: "calendar")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(theme.tint)
             Text(patron.summary)
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -143,7 +143,7 @@ struct MissionFormationView: View {
                 OrganizationDirectoryView(area: .mission, theme: theme)
             } label: {
                 Label("Search all \(organizations.count) mission organizations", systemImage: "magnifyingglass")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.standard)
                     .background(theme.tint, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
@@ -168,25 +168,25 @@ struct MissionSundayCard: View {
             HStack(alignment: .center, spacing: AndemosSpacing.large) {
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text("World Mission Sunday")
-                        .font(.caption.weight(.semibold))
+                        .font(.andemos(.caption).weight(.semibold))
                         .textCase(nil)
                         .opacity(0.85)
                     Text(sunday.formatted(.dateTime.weekday(.wide).month(.wide).day().year()))
-                        .font(.system(.title3, design: .serif))
+                        .font(.andemosSerif(.title3))
                         .fixedSize(horizontal: false, vertical: true)
                     Text("The second-to-last Sunday of October, when the whole Church prays and gives for the missions.")
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .opacity(0.85)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 VStack(spacing: 0) {
                     Text(days == 0 ? "Today" : "\(days)")
-                        .font(.system(days == 0 ? .title2 : .largeTitle, design: .serif).weight(.semibold))
+                        .font(.andemosSerif(days == 0 ? .title2 : .largeTitle).weight(.semibold))
                         .monospacedDigit()
                     if days != 0 {
                         Text(days == 1 ? "day" : "days")
-                            .font(.caption.weight(.semibold))
+                            .font(.andemos(.caption).weight(.semibold))
                             .opacity(0.85)
                     }
                 }

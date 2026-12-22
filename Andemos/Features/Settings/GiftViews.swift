@@ -23,7 +23,7 @@ struct GiftAYearView: View {
     var body: some View {
         FormationPage(title: "Give a year") {
             Text("A year of study, for the moments that matter.")
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("Godparents, grandparents, sponsors, and friends can give a year of Andemos Plus or Family. It never renews and never charges the person you give it to. Prayer and the sacraments are already free for them, always.")
@@ -38,7 +38,7 @@ struct GiftAYearView: View {
                             message = item.suggestedMessage
                         } label: {
                             Label(item.title, systemImage: item.symbolName)
-                                .font(.subheadline.weight(occasion == item ? .semibold : .regular))
+                                .font(.andemos(.subheadline).weight(occasion == item ? .semibold : .regular))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(AndemosSpacing.small)
                                 .background(occasion == item ? AndemosColors.brass.opacity(0.18) : AndemosColors.hairline.opacity(0.4),
@@ -74,7 +74,7 @@ struct GiftAYearView: View {
                 } icon: {
                     Image(systemName: "clock")
                 }
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .opacity(0.8)
             }
         }
@@ -89,8 +89,8 @@ struct GiftAYearView: View {
                     .foregroundStyle(AndemosColors.brass)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(option.title).font(.subheadline.weight(.semibold))
-                    Text(detail).font(.caption).opacity(0.8)
+                    Text(option.title).font(.andemos(.subheadline).weight(.semibold))
+                    Text(detail).font(.andemos(.caption)).opacity(0.8)
                 }
                 Spacer()
                 if tier == option {

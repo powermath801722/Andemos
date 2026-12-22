@@ -122,18 +122,18 @@ struct ParishContextSheet: View {
             HStack(spacing: AndemosSpacing.medium) {
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text(parish.name)
-                        .font(.body.weight(.medium))
+                        .font(.andemos(.body).weight(.medium))
                         .foregroundStyle(.primary)
 
                     Text(parish.locationDescription)
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
 
                     VerificationBadge(level: parish.verification)
 
                     if parish.id == homeParishID {
                         Label("Your home parish", systemImage: "house")
-                            .font(.caption.weight(.medium))
+                            .font(.andemos(.caption).weight(.medium))
                             .foregroundStyle(AndemosColors.success)
                     }
                 }
@@ -143,7 +143,7 @@ struct ParishContextSheet: View {
                 // A trailing checkmark, as in iOS Settings, rather than a
                 // radio button.
                 Image(systemName: "checkmark")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(AndemosColors.accent)
                     .opacity(selectedParishID == parish.id ? 1 : 0)
                     .accessibilityHidden(true)

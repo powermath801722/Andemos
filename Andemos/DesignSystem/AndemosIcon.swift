@@ -216,7 +216,7 @@ nonisolated struct AndemosLockup: View {
                 // `.primary` rather than the fixed brand ink, which disappears
                 // against a dark background.
                 Text("VIA")
-                    .font(.system(size: size * 0.52, weight: .regular, design: .serif))
+                    .font(.custom(AndemosTypeface.serifFamily, fixedSize: size * 0.52))
                     .tracking(size * 0.09)
                     .foregroundStyle(.primary)
 

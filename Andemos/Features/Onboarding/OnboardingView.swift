@@ -80,7 +80,7 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text("Your bishops’ conference").andemosEyebrow()
                     Text("Where do you live?")
-                        .font(.system(.title, design: .serif))
+                        .font(.andemosSerif(.title))
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Each country keeps its own saints and decides which feasts move to Sunday.")
                         .andemosSupporting()
@@ -148,13 +148,13 @@ struct OnboardingView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).foregroundStyle(.primary)
-                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                    Text(detail).font(.andemos(.caption)).foregroundStyle(.secondary)
                 }
                 Spacer()
                 // A trailing checkmark, as in iOS Settings, rather than
                 // radio circles.
                 Image(systemName: "checkmark")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(AndemosColors.accent)
                     .opacity(isSelected ? 1 : 0)
                     .accessibilityHidden(true)
@@ -177,7 +177,7 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text("Your home parish").andemosEyebrow()
                     Text("Where do you usually go to Mass?")
-                        .font(.system(.title, design: .serif))
+                        .font(.andemosSerif(.title))
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Andemos shows its Mass times, events, and needs.")
                         .andemosSupporting()
@@ -241,13 +241,13 @@ struct OnboardingView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: reference.name).foregroundStyle(.primary)
-                    Text(verbatim: reference.locationDescription).font(.caption).foregroundStyle(.secondary)
+                    Text(verbatim: reference.locationDescription).font(.andemos(.caption)).foregroundStyle(.secondary)
                 }
                 Spacer()
                 // A trailing checkmark, as in iOS Settings, rather than
                 // radio circles.
                 Image(systemName: "checkmark")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(AndemosColors.accent)
                     .opacity(isSelected ? 1 : 0)
                     .accessibilityHidden(true)
@@ -267,7 +267,7 @@ struct OnboardingView: View {
             .safeAreaBar(edge: .bottom) {
                 Button(action: finish) {
                     Text("Continue without an account")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glass)

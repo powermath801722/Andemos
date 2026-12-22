@@ -36,7 +36,7 @@ struct PrimarySourcesView: View {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text("The Church’s own texts")
-                        .font(.system(.title2, design: .serif))
+                        .font(.andemosSerif(.title2))
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Each one opens the source itself.")
                         .andemosSupporting()
@@ -62,7 +62,7 @@ struct PrimarySourcesView: View {
                     LibraryView()
                 } label: {
                     Label("Search them all in the Library", systemImage: "magnifyingglass")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(AndemosColors.accent)
                 }
                 .accessibilityIdentifier("sources.library")
@@ -102,22 +102,22 @@ struct PrimarySourcesView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text("\(council.number)")
-                            .font(.caption.monospacedDigit().weight(.semibold))
+                            .font(.andemos(.caption).monospacedDigit().weight(.semibold))
                             .foregroundStyle(AndemosColors.brass)
                             .frame(minWidth: 22, alignment: .leading)
-                        Text(council.name).font(.body.weight(.medium))
+                        Text(council.name).font(.andemos(.body).weight(.medium))
                     }
                     Text("\(council.years) · \(council.place) · \(council.popes)")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                     if let url = council.url {
                         Link(destination: url) {
                             Label(council.number <= 7 || council.number >= 20 ? "Open the council’s texts" : "Read about this council", systemImage: "arrow.up.right.square")
-                                .font(.footnote.weight(.semibold))
+                                .font(.andemos(.footnote).weight(.semibold))
                         }
                     }
                     if let note = council.note {
-                        Text(note).font(.caption2).foregroundStyle(.tertiary)
+                        Text(note).font(.andemos(.caption2)).foregroundStyle(.tertiary)
                     }
                 }
                 .padding(.vertical, 2)
@@ -191,9 +191,9 @@ struct PrimarySourcesView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.title).foregroundStyle(.primary)
-                Text(source.detail).font(.caption).foregroundStyle(.secondary)
+                Text(source.detail).font(.andemos(.caption)).foregroundStyle(.secondary)
                 if let note = source.note {
-                    Text(note).font(.caption2).foregroundStyle(.tertiary)
+                    Text(note).font(.andemos(.caption2)).foregroundStyle(.tertiary)
                 }
             }
             Spacer()

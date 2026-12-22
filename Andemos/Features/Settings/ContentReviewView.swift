@@ -45,7 +45,7 @@ struct ContentReviewView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(area.title).foregroundStyle(.primary)
                                 Text(latest.map { "\($0.verdict.title) · \($0.date.formatted(date: .abbreviated, time: .omitted))" } ?? String(localized: "Not reviewed yet"))
-                                    .font(.caption)
+                                    .font(.andemos(.caption))
                                     .foregroundStyle(.secondary)
                             }
                         }
@@ -135,7 +135,7 @@ private struct ReviewVerdictSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(area.title).font(.headline)
+                    Text(area.title).font(.andemos(.headline))
                 }
                 Section("Verdict") {
                     Picker("Verdict", selection: $verdict) {

@@ -68,7 +68,7 @@ struct LanguageSettingsView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: title).foregroundStyle(.primary)
-                    Text(verbatim: detail).font(.caption).foregroundStyle(.secondary)
+                    Text(verbatim: detail).font(.andemos(.caption)).foregroundStyle(.secondary)
                 }
                 Spacer()
                 if chosen == code {

@@ -42,7 +42,7 @@ struct TodayInTheChurchHero: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(alignment: .top) {
                 Text(day.seasonLine)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(ink.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: AndemosSpacing.small)
@@ -57,7 +57,7 @@ struct TodayInTheChurchHero: View {
                         .alignmentGuide(.firstTextBaseline) { $0[.bottom] - 4 }
                 }
                 Text(day.title)
-                    .font(.system(.largeTitle, design: .serif))
+                    .font(.andemosSerif(.largeTitle))
                     .foregroundStyle(ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -78,7 +78,7 @@ struct TodayInTheChurchHero: View {
                         .frame(width: 10, height: 10)
                     Text(day.color.vestmentPhrase)
                 }
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .foregroundStyle(ink.opacity(0.9))
                 .padding(.horizontal, AndemosSpacing.medium)
                 .padding(.vertical, 6)
@@ -91,12 +91,12 @@ struct TodayInTheChurchHero: View {
 
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(invitation.headline)
-                        .font(.system(.title2, design: .serif))
+                        .font(.andemosSerif(.title2))
                         .foregroundStyle(ink)
                         .fixedSize(horizontal: false, vertical: true)
                     if let passage = invitation.passageText {
                         Text(passage)
-                            .font(.system(.body, design: .serif).italic())
+                            .font(.andemosSerif(.body).italic())
                             .lineSpacing(4)
                             .foregroundStyle(ink.opacity(0.92))
                             .fixedSize(horizontal: false, vertical: true)
@@ -121,7 +121,7 @@ struct TodayInTheChurchHero: View {
                 .padding(.top, AndemosSpacing.xSmall)
             } else {
                 Text(day.season.character)
-                    .font(.system(.body, design: .serif).italic())
+                    .font(.andemosSerif(.body).italic())
                     .foregroundStyle(ink.opacity(0.9))
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -135,7 +135,7 @@ struct TodayInTheChurchHero: View {
 
     private func capsule(_ text: String, ink: Color) -> some View {
         Text(text)
-            .font(.footnote.weight(.semibold))
+            .font(.andemos(.footnote).weight(.semibold))
             .foregroundStyle(ink)
             .padding(.horizontal, AndemosSpacing.medium)
             .padding(.vertical, 6)
@@ -144,7 +144,7 @@ struct TodayInTheChurchHero: View {
 
     private func reference(_ invitation: DailyInvitation, ink: Color) -> some View {
         Label(invitation.scriptureReference, systemImage: "book.closed")
-            .font(.subheadline.weight(.semibold))
+            .font(.andemos(.subheadline).weight(.semibold))
             .foregroundStyle(ink.opacity(0.9))
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -152,7 +152,7 @@ struct TodayInTheChurchHero: View {
     /// Drawn as a button for the eye; the whole pane is the link.
     private func prayButton(theme: LiturgicalTheme) -> some View {
         Label("Pray with it", systemImage: "hands.and.sparkles")
-            .font(.subheadline.weight(.semibold))
+            .font(.andemos(.subheadline).weight(.semibold))
             .foregroundStyle(theme.emphasisSurface)
             .padding(.horizontal, AndemosSpacing.standard)
             .padding(.vertical, AndemosSpacing.small)
@@ -191,15 +191,15 @@ struct HomeMomentCard<Art: View>: View {
             art
                 .frame(height: artHeight, alignment: .bottomLeading)
             Text(eyebrow)
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(AndemosColors.mutedText)
                 .fixedSize(horizontal: false, vertical: true)
             Text(title)
-                .font(.system(.title3, design: .serif).weight(.medium))
+                .font(.andemosSerif(.title3).weight(.medium))
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Text(detail)
-                .font(italicDetail ? .system(.subheadline, design: .serif).italic() : .subheadline)
+                .font(italicDetail ? .andemosSerif(.subheadline).italic() : .subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -225,7 +225,7 @@ struct SaintWindow: View {
             ArchedOpening()
                 .strokeBorder(LiturgicalTheme.haloGold.opacity(0.7), lineWidth: 1)
             Image(systemName: saint.symbolName)
-                .font(.subheadline.weight(.medium))
+                .font(.andemos(.subheadline).weight(.medium))
                 .foregroundStyle(.white)
                 .offset(y: width * 0.12)
         }

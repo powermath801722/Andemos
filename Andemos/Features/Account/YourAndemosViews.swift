@@ -33,7 +33,7 @@ struct YourAndemosSection: View {
                     Label(days == 0 ? String(localized: "Today is \(saint.name)’s feast")
                                     : String(localized: "\(saint.name)’s feast is in \(days) days, on \(feast.formatted(.dateTime.month(.wide).day()))"),
                           systemImage: "calendar.badge.clock")
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
                 }
                 NavigationLink {
@@ -47,7 +47,7 @@ struct YourAndemosSection: View {
                 }
             } else {
                 Label("Sign in to choose a patron saint — Andemos greets you on their feast — and to save the prayers you return to.", systemImage: "star")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
             }
         } header: {
@@ -92,7 +92,7 @@ struct PatronSaintPicker: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(saint.name).foregroundStyle(.primary)
                                 Text([saint.epithet, saint.feastLabel].compactMap(\.self).joined(separator: " · "))
-                                    .font(.caption)
+                                    .font(.andemos(.caption))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
@@ -154,20 +154,20 @@ struct PatronFeastCard: View {
         } label: {
             HStack(spacing: AndemosSpacing.medium) {
                 Image(systemName: "sparkles")
-                    .font(.title2)
+                    .font(.andemos(.title2))
                     .foregroundStyle(AndemosColors.brass)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name.map { String(localized: "A happy feast, \($0)") } ?? String(localized: "A happy feast"))
-                        .font(.system(.headline, design: .serif))
+                        .font(.andemosSerif(.headline))
                     Text("Today the Church remembers your patron, \(saint.name).")
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }

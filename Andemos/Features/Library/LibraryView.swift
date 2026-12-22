@@ -78,7 +78,7 @@ struct LibraryView: View {
         Section {
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("Every book and source in Andemos")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Each opens the text itself, or its page.")
                     .andemosSupporting()
@@ -101,7 +101,7 @@ struct LibraryView: View {
                                 .monospacedDigit()
                                 .foregroundStyle(AndemosColors.accent)
                         }
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.primary)
                         .padding(.horizontal, AndemosSpacing.medium)
                         .padding(.vertical, AndemosSpacing.xSmall + 2)
@@ -135,7 +135,7 @@ struct LibraryView: View {
                     andemosAnimated(reduceMotion: reduceMotion) { _ = expanded.insert(section.kind) }
                 } label: {
                     Label("Show all \(section.items.count)", systemImage: "chevron.down")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                 }
                 .accessibilityIdentifier("library.showAll.\(section.kind.rawValue)")
             }
@@ -182,12 +182,12 @@ struct LibraryView: View {
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(item.detail)
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let note = item.note {
                     Text(note)
-                        .font(.caption2)
+                        .font(.andemos(.caption2))
                         .foregroundStyle(.tertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 }

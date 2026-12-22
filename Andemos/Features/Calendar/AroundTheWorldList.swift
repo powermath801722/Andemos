@@ -42,7 +42,7 @@ struct AroundTheWorldList: View {
                     } label: {
                         Label(showsAll ? "Show fewer" : "Show all \(entries.count)",
                               systemImage: showsAll ? "chevron.up" : "chevron.down")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                     }
                     .buttonStyle(.borderless)
                     .foregroundStyle(AndemosColors.accent)
@@ -58,11 +58,11 @@ struct AroundTheWorldList: View {
     private func row(_ entry: NationalCalendar.Elsewhere) -> some View {
         let label = HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.small) {
             Image(systemName: "globe")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text("\(entry.calendar.name) · \(entry.title) · \(NationalWitness.plainTitle(for: entry.rank, title: entry.title))")
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -75,7 +75,7 @@ struct AroundTheWorldList: View {
                 HStack(alignment: .firstTextBaseline) {
                     label
                     Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
+                        .font(.andemos(.caption).weight(.semibold))
                         .foregroundStyle(.tertiary)
                         .accessibilityHidden(true)
                 }

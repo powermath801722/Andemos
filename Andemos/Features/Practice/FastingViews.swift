@@ -64,10 +64,10 @@ struct FastingView: View {
                 ForEach(comingDays) { day in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(day.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                         Text(day.title ?? "")
-                            .font(.body.weight(.medium))
+                            .font(.andemos(.body).weight(.medium))
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityElement(children: .combine)
@@ -160,7 +160,7 @@ struct FastingTodaySummary: View {
                 SacredMark(.cross, size: 18, relativeTo: .headline)
                     .foregroundStyle(tint)
                 Text(day.todayHeadline ?? String(localized: "No fast or abstinence today"))
-                    .font(.system(.headline, design: .serif))
+                    .font(.andemosSerif(.headline))
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let detail = day.detail {
@@ -172,7 +172,7 @@ struct FastingTodaySummary: View {
             }
             if let note = day.personalNote(for: age) {
                 Text(note)
-                    .font(.callout.weight(.semibold))
+                    .font(.andemos(.callout).weight(.semibold))
                     .foregroundStyle(tint)
                     .fixedSize(horizontal: false, vertical: true)
             }

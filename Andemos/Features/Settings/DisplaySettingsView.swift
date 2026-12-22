@@ -100,7 +100,7 @@ struct DisplaySettingsView: View {
             if !usesSystemTextSize {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(Self.sizeName(DisplayPreferences.size(at: textSizeIndex)))
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(.secondary)
                     Slider(
                         value: Binding(
@@ -173,7 +173,7 @@ struct DisplaySettingsView: View {
                     layout {
                         // Each sample is drawn in its own ink.
                         Text(verbatim: "Aa")
-                            .font(.system(.title2, design: .serif))
+                            .font(.andemosSerif(.title2))
                             .foregroundStyle(ReadingColor(role: .primary))
                             .frame(minWidth: 44)
                             .padding(.vertical, AndemosSpacing.xSmall)
@@ -188,7 +188,7 @@ struct DisplaySettingsView: View {
                             Text(option.title)
                                 .foregroundStyle(ReadingColor(role: .primary))
                             Text(option.detail)
-                                .font(.footnote)
+                                .font(.andemos(.footnote))
                                 .foregroundStyle(ReadingColor(role: .secondary))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -196,7 +196,7 @@ struct DisplaySettingsView: View {
                         Spacer(minLength: 0)
                         if ink == option {
                             Image(systemName: "checkmark")
-                                .font(.body.weight(.semibold))
+                                .font(.andemos(.body).weight(.semibold))
                                 .foregroundStyle(AndemosColors.accent)
                                 .accessibilityHidden(true)
                         }
@@ -226,13 +226,13 @@ struct DisplaySettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(AccentChoice.season.title)
                         Text("Today: \(theme.color.title)")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 0)
                     if accent == .season {
                         Image(systemName: "checkmark")
-                            .font(.body.weight(.semibold))
+                            .font(.andemos(.body).weight(.semibold))
                             .foregroundStyle(AndemosColors.accent)
                             .accessibilityHidden(true)
                     }
@@ -245,7 +245,7 @@ struct DisplaySettingsView: View {
 
             VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
                 Text("Or keep one color all year")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
                 HStack(spacing: 0) {
                     ForEach(AccentChoice.fixed) { choice in
@@ -257,7 +257,7 @@ struct DisplaySettingsView: View {
                 }
                 if accent != .season {
                     Text(accent.title)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(AndemosColors.accent)
                 }
             }
@@ -358,11 +358,11 @@ private struct AppearanceOption: View {
                             .strokeBorder(isSelected ? AndemosColors.accent : AndemosColors.hairline, lineWidth: isSelected ? 2.5 : 1)
                     }
                 Text(mode.title)
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.center)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
+                    .font(.andemos(.title3))
                     .foregroundStyle(isSelected ? AnyShapeStyle(AndemosColors.accent) : AnyShapeStyle(.tertiary))
             }
             .frame(maxWidth: .infinity)
@@ -432,7 +432,7 @@ private struct AccentSwatch: View {
                 .overlay {
                     if isSelected {
                         Image(systemName: "checkmark")
-                            .font(.footnote.weight(.bold))
+                            .font(.andemos(.footnote).weight(.bold))
                             .foregroundStyle(choice.palette?.onAccent ?? AndemosColors.onAccent)
                     }
                 }

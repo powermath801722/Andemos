@@ -21,7 +21,7 @@ struct ParishSacramentsSection: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             VStack(alignment: .leading, spacing: 2) {
                 AndemosSectionLabel(text: "Sacraments")
-                Text("Ask the parish").font(.title3.weight(.semibold))
+                Text("Ask the parish").font(.andemos(.title3).weight(.semibold))
             }
 
             urgentRow
@@ -56,15 +56,15 @@ struct ParishSacramentsSection: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Someone gravely ill?")
-                            .font(.body.weight(.semibold))
+                            .font(.andemos(.body).weight(.semibold))
                             .foregroundStyle(.primary)
                         Text("Call the parish for a priest now. In a medical emergency, call 911 first.")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                         if office?.isSample == true {
-                            Text("Sample number").font(.caption.weight(.medium)).foregroundStyle(AndemosColors.warning)
+                            Text("Sample number").font(.andemos(.caption).weight(.medium)).foregroundStyle(AndemosColors.warning)
                         }
                     }
                     Spacer(minLength: 0)
@@ -101,7 +101,7 @@ struct SacramentRequestView: View {
             if let urgent = request.urgentNote {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Label("If it’s urgent", systemImage: "exclamationmark.triangle.fill")
-                        .font(.headline)
+                        .font(.andemos(.headline))
                         .foregroundStyle(AndemosColors.warning)
                     Text(urgent).andemosBody()
                 }
@@ -134,7 +134,7 @@ struct SacramentRequestView: View {
                 Text(request.whoToAsk).andemosBody()
                 if request.kind == .ocia, let ocia = ociaMeeting {
                     Label("\(ocia.name) meets \(ocia.meets)", systemImage: "calendar")
-                        .font(.subheadline.weight(.medium))
+                        .font(.andemos(.subheadline).weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -187,16 +187,16 @@ struct ParishContactCard: View {
             AndemosSectionLabel(text: "Contact the parish")
             if let parish {
                 let office = ParishOffice.office(for: parish)
-                Text(parish.name).font(.headline)
+                Text(parish.name).font(.andemos(.headline))
                 if office.isSample {
                     Label("Sample parish — these details reach no one", systemImage: "testtube.2")
-                        .font(.caption.weight(.medium))
+                        .font(.andemos(.caption).weight(.medium))
                         .foregroundStyle(AndemosColors.warning)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let hours = office.officeHours {
                     Label(hours, systemImage: "clock")
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -233,7 +233,7 @@ struct ParishContactCard: View {
             } icon: {
                 Image(systemName: symbol)
             }
-            .font(.body.weight(.semibold))
+            .font(.andemos(.body).weight(.semibold))
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.bordered)

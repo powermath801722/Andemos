@@ -19,7 +19,7 @@ struct ReadingPlansView: View {
         FormationPage(title: "Reading plans") {
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("Read the whole of it, a day at a time.")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                 AndemosInfoLine("Miss a day and the plan waits for you.", label: "About reading plans", title: "About reading plans") {
                     AndemosInfoSection("Each day", symbol: "link",
@@ -57,39 +57,39 @@ struct ReadingPlansView: View {
         return VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             HStack(alignment: .firstTextBaseline) {
                 Image(systemName: plan.symbolName)
-                    .font(.title3)
+                    .font(.andemos(.title3))
                     .foregroundStyle(AndemosColors.brass)
                     .accessibilityHidden(true)
                 // The title gets the whole row and wraps; the plan label sits
                 // on its own line rather than squeezing the title to "…".
                 Text(plan.title)
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
             }
             if plan.library == .free {
                 Text("Free for everyone")
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(AndemosColors.brass)
             } else if !isIncluded {
                 Label("With \(plan.requiredTier.title)", systemImage: "lock")
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(.secondary)
             }
-            Text(plan.summary).font(.subheadline).foregroundStyle(.secondary)
+            Text(plan.summary).font(.andemos(.subheadline)).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Label("Often suits: \(FaithStage.suggestedStart(for: plan).title)",
                   systemImage: "figure.and.child.holdinghands")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
             if isIncluded {
                 ProgressView(value: progress)
                     .tint(AndemosColors.accent)
                 Text(environment.memberStore.nextDay(in: plan).map { String(localized: "Day \($0) of \(plan.dayCount)") } ?? String(localized: "Finished — thanks be to God"))
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
             } else {
                 Text("Included in \(plan.requiredTier.title) and the plans above it.")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
             }
         }
@@ -119,8 +119,8 @@ struct ReadingPlanDetailView: View {
                 Section {
                     VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                         Text("Day \(day) of \(plan.dayCount)").andemosEyebrow()
-                        Text(reading.title).font(.system(.title, design: .serif))
-                        Text(reading.detail).font(.subheadline).foregroundStyle(.secondary)
+                        Text(reading.title).font(.andemosSerif(.title))
+                        Text(reading.detail).font(.andemos(.subheadline)).foregroundStyle(.secondary)
                     }
                     .padding(.vertical, AndemosSpacing.xSmall)
                     if let url = reading.url {
@@ -133,7 +133,7 @@ struct ReadingPlanDetailView: View {
                     }
                     if let question = reading.question {
                         Label(question, systemImage: "questionmark.circle")
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Button {
@@ -156,7 +156,7 @@ struct ReadingPlanDetailView: View {
             Section {
                 ProgressView(value: members.progress(in: plan)) {
                     Text("\(Int((members.progress(in: plan) * 100).rounded()))% read")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                 }
                 .tint(AndemosColors.accent)
                 ForEach(upcomingDays, id: \.self) { day in
@@ -170,7 +170,7 @@ struct ReadingPlanDetailView: View {
                                 Image(systemName: members.isComplete(plan, day: day) ? "checkmark.circle.fill" : "circle")
                                     .foregroundStyle(members.isComplete(plan, day: day) ? AndemosColors.success : AndemosColors.mutedInk)
                                     .accessibilityHidden(true)
-                                Text("Day \(day)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                                Text("Day \(day)").font(.andemos(.caption).monospacedDigit()).foregroundStyle(.secondary)
                                 Text(reading.title).foregroundStyle(.primary)
                             }
                         }

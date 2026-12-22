@@ -169,7 +169,7 @@ struct GivingPlanView: View {
                     Spacer(minLength: 0)
                     if isOn, let cents = split[id], cents > 0 {
                         Text(money(cents))
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .foregroundStyle(.secondary)
                             .monospacedDigit()
                     }
@@ -192,7 +192,7 @@ struct GivingPlanView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(reminder.title).foregroundStyle(reminder.isOn ? Color.primary : Color.secondary)
-                            Text(Self.describe(reminder)).font(.footnote).foregroundStyle(.secondary)
+                            Text(Self.describe(reminder)).font(.andemos(.footnote)).foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -207,13 +207,13 @@ struct GivingPlanView: View {
             Button {
                 isAddingReminder = true
             } label: {
-                Label("New reminder", systemImage: "plus.circle.fill").font(.body.weight(.semibold))
+                Label("New reminder", systemImage: "plus.circle.fill").font(.andemos(.body).weight(.semibold))
             }
             .accessibilityIdentifier("giving.addReminder")
 
             if isDenied {
                 Label("Notifications are off for Andemos. Turn them on in the Settings app.", systemImage: "bell.slash")
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(AndemosColors.warning)
             }
         } header: {
@@ -332,7 +332,7 @@ private struct GivingReminderEditor: View {
                                     if isOn { weekdays.remove(weekday) } else { weekdays.insert(weekday) }
                                 } label: {
                                     Text(Calendar.current.veryShortWeekdaySymbols[weekday - 1])
-                                        .font(.subheadline.weight(.semibold))
+                                        .font(.andemos(.subheadline).weight(.semibold))
                                         .frame(maxWidth: .infinity, minHeight: 36)
                                         .background(isOn ? AndemosColors.accent : AndemosColors.accent.opacity(0.1), in: Circle())
                                         .foregroundStyle(isOn ? AndemosColors.onAccent : AndemosColors.accent)

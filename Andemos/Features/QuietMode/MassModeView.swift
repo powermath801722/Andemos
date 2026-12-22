@@ -81,11 +81,11 @@ struct MassModeView: View {
                     .accessibilityHidden(true)
 
                 Text("Mass Mode")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .foregroundStyle(.primary)
 
                 Text("Andemos will stay out of the way.")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(.secondary)
@@ -97,7 +97,7 @@ struct MassModeView: View {
                             .frame(width: 8, height: 8)
                             .accessibilityHidden(true)
                         Text(day.title)
-                            .font(.system(.footnote, design: .serif))
+                            .font(.andemosSerif(.footnote))
                             .foregroundStyle(.primary)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
@@ -112,7 +112,7 @@ struct MassModeView: View {
                     andemosAnimated(reduceMotion: reduceMotion, duration: AndemosMotion.quietModeEntry) { isShowingPrayer.toggle() }
                 } label: {
                     Label(isShowingPrayer ? "Hide prayer" : "A prayer after Communion", systemImage: "hands.and.sparkles")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(AndemosColors.accent)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
@@ -124,10 +124,10 @@ struct MassModeView: View {
                     // around it at large text sizes.
                     VStack(spacing: AndemosSpacing.medium) {
                             Text(prayer.title)
-                                .font(.system(.title3, design: .serif).weight(.semibold))
+                                .font(.andemosSerif(.title3).weight(.semibold))
                                 .foregroundStyle(AndemosColors.accent)
                             Text(prayer.text)
-                                .font(.system(.body, design: .serif))
+                                .font(.andemosSerif(.body))
                                 .foregroundStyle(.primary)
                                 .multilineTextAlignment(.center)
                                 .lineSpacing(4)
@@ -150,7 +150,7 @@ struct MassModeView: View {
                     isWritingReflection = true
                 } label: {
                     Text("End Mass Mode")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity)
@@ -167,7 +167,7 @@ struct MassModeView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .foregroundStyle(.secondary)
                 .buttonStyle(.plain)
             }
@@ -236,7 +236,7 @@ struct MassModeView: View {
                 }
             }
         }
-        .font(.subheadline)
+        .font(.andemos(.subheadline))
         .foregroundStyle(.primary)
         .fixedSize(horizontal: false, vertical: true)
     }

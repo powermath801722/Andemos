@@ -96,7 +96,7 @@ struct HomeView: View {
             } label: {
                 Label("Novenas, chaplets, and the Stations", systemImage: "chevron.right")
                     .labelStyle(TrailingIconLabelStyle())
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(FormationTheme.prayer.tint)
             }
             .accessibilityIdentifier("home.devotions")
@@ -188,7 +188,7 @@ struct HomeView: View {
             } label: {
                 HomeMomentCard(eyebrow: "Pray today", title: moment.title, detail: moment.detail) {
                     Image(systemName: moment.symbolName)
-                        .font(.title3.weight(.medium))
+                        .font(.andemos(.title3).weight(.medium))
                         .foregroundStyle(FormationTheme.prayer.tint)
                         .frame(height: 30)
                         .accessibilityHidden(true)
@@ -231,10 +231,10 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Your practices")
-                    .font(.title3.weight(.semibold))
+                    .font(.andemos(.title3).weight(.semibold))
                 Spacer()
                 Text("\(practices.count(where: \.isCompleted)) of \(practices.count)")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
@@ -243,7 +243,7 @@ struct HomeView: View {
             if preferences.effectivelyShowsStreaks,
                let streak = try? environment.practiceEngine.currentStreak(endingOn: today), streak > 0 {
                 Label("\(streak)-day rhythm", systemImage: "calendar.badge.checkmark")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(AndemosColors.success)
             }
 
@@ -283,7 +283,7 @@ struct HomeView: View {
 
                     VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                         Text(parishName)
-                            .font(.title3.weight(.semibold))
+                            .font(.andemos(.title3).weight(.semibold))
                             .foregroundStyle(.primary)
                             .fixedSize(horizontal: false, vertical: true)
 
@@ -299,7 +299,7 @@ struct HomeView: View {
 
             if isVisiting {
                 Label("You are visiting another parish", systemImage: "suitcase.rolling")
-                    .font(.footnote.weight(.medium))
+                    .font(.andemos(.footnote).weight(.medium))
                     .foregroundStyle(AndemosColors.warning)
             }
 

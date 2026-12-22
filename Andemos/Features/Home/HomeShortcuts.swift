@@ -179,7 +179,7 @@ private struct HomeShortcutTile: View {
             : AnyLayout(VStackLayout(spacing: AndemosSpacing.xSmall))
         layout {
             Image(systemName: shortcut.symbol)
-                .font(.title3.weight(.medium))
+                .font(.andemos(.title3).weight(.medium))
                 .foregroundStyle(AndemosColors.accent)
                 // Side by side, one width for every symbol, so the names
                 // line up.
@@ -187,7 +187,7 @@ private struct HomeShortcutTile: View {
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .accessibilityHidden(true)
             Text(shortcut.title)
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(isWide ? .leading : .center)
                 .fixedSize(horizontal: false, vertical: true)

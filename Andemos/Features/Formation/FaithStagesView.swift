@@ -15,7 +15,7 @@ struct FaithStagesView: View {
         FormationPage(title: "Age by age") {
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("Growing in faith, age by age")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                 Text("For parents and catechists. Nothing is locked; you decide.")
                     .andemosSupporting()
@@ -33,10 +33,10 @@ struct FaithStagesView: View {
 
             VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                 Label(stage.title, systemImage: stage.symbolName)
-                    .font(.system(.title2, design: .serif))
-                Text(stage.ages).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    .font(.andemosSerif(.title2))
+                Text(stage.ages).font(.andemos(.subheadline).weight(.semibold)).foregroundStyle(.secondary)
                 Label(FaithStage.agesAreSuggestions, systemImage: "info.circle")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(stage.milestone).andemosSupporting()

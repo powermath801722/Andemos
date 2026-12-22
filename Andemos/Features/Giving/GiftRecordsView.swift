@@ -73,7 +73,7 @@ struct GiftRecordsView: View {
                     Button {
                         isAdding = true
                     } label: {
-                        Label("Add a gift", systemImage: "plus.circle.fill").font(.body.weight(.semibold))
+                        Label("Add a gift", systemImage: "plus.circle.fill").font(.andemos(.body).weight(.semibold))
                     }
                     .accessibilityIdentifier("giving.addGift")
                 } footer: {
@@ -123,11 +123,11 @@ struct GiftRecordsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(record.recipient).foregroundStyle(.primary).multilineTextAlignment(.leading)
                 Text(record.date.formatted(date: .abbreviated, time: .omitted))
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                 if record.hasReceipt {
                     Label("Receipt received", systemImage: "checkmark.seal")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(AndemosColors.success)
                 }
             }

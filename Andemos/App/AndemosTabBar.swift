@@ -103,7 +103,7 @@ struct AndemosTabBar: View {
                     .accessibilityRemoveTraits(.isSelected)
                     .accessibilityHidden(true)
                 Text(tab.title)
-                    .font(.caption2.weight(isSelected ? .semibold : .medium))
+                    .font(.andemos(.caption2).weight(isSelected ? .semibold : .medium))
                     .lineLimit(1)
             }
             .foregroundStyle(isSelected ? AndemosColors.accent : Color.primary)
@@ -147,9 +147,9 @@ struct AndemosTabBar: View {
                         .symbolVariant(.fill)
                         .font(.system(size: 16, weight: .semibold))
                     Text(selection.title)
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                     Image(systemName: "chevron.up")
-                        .font(.caption2.weight(.bold))
+                        .font(.andemos(.caption2).weight(.bold))
                         .foregroundStyle(.secondary)
                 }
                 .foregroundStyle(AndemosColors.accent)

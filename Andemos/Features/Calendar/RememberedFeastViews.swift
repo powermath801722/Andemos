@@ -25,7 +25,7 @@ struct RememberFeastButton: View {
                 isAdding = true
             } label: {
                 Label("Remember someone’s feast day", systemImage: "person.crop.circle.badge.plus")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.small)
             }
@@ -156,29 +156,29 @@ struct RememberedFeastRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             Image(systemName: "heart.circle.fill")
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(AndemosColors.brass)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(feast.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(showsDate ? "\(feast.monthDay.title) · \(feast.feastTitle)" : feast.feastTitle)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 if let minutes = feast.reminderMinutes {
                     Label("Reminder at \(Self.clock(minutes))", systemImage: "bell")
-                        .font(.caption.weight(.semibold))
+                        .font(.andemos(.caption).weight(.semibold))
                         .foregroundStyle(AndemosColors.brass)
                 }
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }

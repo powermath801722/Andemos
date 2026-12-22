@@ -45,12 +45,12 @@ struct ParishHolyDaysCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         AndemosSectionLabel(text: "Holy days of obligation")
                         Text(calendar.name)
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.tertiary)
                         .accessibilityHidden(true)
                 }
@@ -81,22 +81,22 @@ struct HolyDayRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             Image(systemName: day.kind.symbolName)
-                .font(.body)
+                .font(.andemos(.body))
                 .foregroundStyle(day.isObligatory ? AndemosColors.accent : AndemosColors.mutedText)
                 .frame(width: 28)
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(day.kind.title)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
                 Text(HolyDayContext.dateText(day.date))
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if !day.isObligatory {
                     Label("Not a day of obligation this year", systemImage: "info.circle")
-                        .font(.footnote.weight(.medium))
+                        .font(.andemos(.footnote).weight(.medium))
                         .foregroundStyle(AndemosColors.mutedText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -152,7 +152,7 @@ struct HolyDaysView: View {
 
             if !conference.isConferenceSpecific {
                 Label("Your bishops’ conference may move or dispense some of these — ask your parish.", systemImage: "building.columns")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(AndemosColors.warning)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -209,13 +209,13 @@ struct HolyDaysView: View {
         if let office, !office.holyDayMasses.isEmpty, let parish {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Mass at \(parish.name)")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                 ForEach(office.holyDayMasses, id: \.self) { time in
-                    Text(time).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                    Text(time).font(.andemos(.footnote)).fixedSize(horizontal: false, vertical: true)
                 }
                 if office.isSample {
                     Label("Sample times", systemImage: "testtube.2")
-                        .font(.caption.weight(.medium))
+                        .font(.andemos(.caption).weight(.medium))
                         .foregroundStyle(AndemosColors.warning)
                 }
             }
@@ -236,7 +236,7 @@ struct HolyDaysView: View {
             .pickerStyle(.segmented)
 
             Label("You’re away from home", systemImage: "suitcase.rolling")
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .foregroundStyle(AndemosColors.warning)
             Text("Travelers aren’t bound by their home country’s own holy days while away (canon 13). The simplest way: keep the holy days of \(visit.name), where you are, and ask a priest there if you’re unsure.")
                 .andemosSupporting()
@@ -256,15 +256,15 @@ struct ParishSourcesList: View {
                 Link(destination: source.url) {
                     HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.small) {
                         Image(systemName: "link")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 0) {
                             Text(source.title)
-                                .font(.subheadline.weight(.medium))
+                                .font(.andemos(.subheadline).weight(.medium))
                                 .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(source.url.host() ?? source.url.absoluteString)
-                                .font(.caption)
+                                .font(.andemos(.caption))
                                 .foregroundStyle(.secondary)
                         }
                     }

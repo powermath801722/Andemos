@@ -59,7 +59,7 @@ struct GivingPlanLinks: View {
             .accessibilityIdentifier("giving.records")
 
             Label("Only you can see your plan and record.", systemImage: "lock")
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(AndemosColors.mutedText)
         }
     }
@@ -75,14 +75,14 @@ struct ChurchCollectionsBlock: View {
                 .sorted { $0.1 < $1.1 }
             ForEach(collections, id: \.0.id) { collection, date in
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-                    Text(collection.name).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Text(collection.name).font(.andemos(.body).weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                     Text(date.formatted(.dateTime.weekday(.wide).month(.wide).day().year()))
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(AndemosColors.accent)
                     Text(collection.summary).andemosSupporting()
                     Link(destination: collection.url) {
                         Label(collection.url.host() ?? "", systemImage: "arrow.up.right.square")
-                            .font(.footnote.weight(.medium))
+                            .font(.andemos(.footnote).weight(.medium))
                     }
                     .tint(AndemosColors.accent)
                 }
@@ -139,12 +139,12 @@ struct BeyondMoneyBlock: View {
             if !office.pantryNeeds.isEmpty {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Label("\(parish.name) pantry needs", systemImage: "basket")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                     StudyBulletList(items: office.pantryNeeds, tint: FormationTheme.charity.tint)
                     if office.isSample {
                         Label("Sample list", systemImage: "testtube.2")
-                            .font(.caption.weight(.medium))
+                            .font(.andemos(.caption).weight(.medium))
                             .foregroundStyle(AndemosColors.warning)
                     }
                     Text("Bring them to Mass or the parish office. Ask first about fresh food.")
@@ -245,7 +245,7 @@ struct WorksOfMercyThisWeekView: View {
         StudyBlock(eyebrow: eyebrow, title: title, tint: theme.tint) {
             ForEach(CharityStudy.worksOfMercy.filter { $0.kind == kind }) { work in
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-                    Text(work.title).font(.body.weight(.semibold))
+                    Text(work.title).font(.andemos(.body).weight(.semibold))
                     Text(CharityStudy.thisWeek(work)).andemosBody()
                     if let scripture = work.scripture {
                         CitationLabel(text: scripture)

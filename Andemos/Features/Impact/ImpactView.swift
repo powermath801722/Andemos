@@ -87,7 +87,7 @@ struct ImpactView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text("Your Impact · \(period.title)").andemosEyebrow()
             Text("What you chose to practice and support.")
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
             if let summary {
                 Text(rangeText(summary.interval))
@@ -178,7 +178,7 @@ struct ImpactView: View {
                     let count = summary.byCategory[category] ?? 0
                     HStack(spacing: AndemosSpacing.medium) {
                         Label(category.title, systemImage: category.symbolName)
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .frame(width: 130, alignment: .leading)
                         GeometryReader { proxy in
                             Capsule()
@@ -187,7 +187,7 @@ struct ImpactView: View {
                         }
                         .frame(height: 10)
                         Text("\(count)")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                             .monospacedDigit()
                             .frame(width: 30, alignment: .trailing)
                     }
@@ -207,9 +207,9 @@ struct ImpactView: View {
                         recordingKind = kind
                     } label: {
                         VStack(spacing: AndemosSpacing.xSmall) {
-                            Image(systemName: kind.symbolName).font(.title3)
+                            Image(systemName: kind.symbolName).font(.andemos(.title3))
                             Text(kind.title)
-                                .font(.caption.weight(.semibold))
+                                .font(.andemos(.caption).weight(.semibold))
                                 .multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity, minHeight: 70)
@@ -247,9 +247,9 @@ struct ImpactView: View {
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(contribution.note.isEmpty ? contribution.kind.title : contribution.note)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                 Text(detail(for: contribution))
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
@@ -287,17 +287,17 @@ struct ImpactView: View {
                 ForEach(summary.formationSessions.prefix(12)) { session in
                     VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                         Image(systemName: session.kind.symbolName)
-                            .font(.title3)
+                            .font(.andemos(.title3))
                             .foregroundStyle(FormationTheme.scripture.tint)
                         Text(session.title)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                             .fixedSize(horizontal: false, vertical: true)
                         Text(session.kind.title)
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                         Spacer(minLength: 0)
                         Text(session.completedAt.formatted(.dateTime.month(.abbreviated).day()))
-                            .font(.caption2.weight(.semibold))
+                            .font(.andemos(.caption2).weight(.semibold))
                             .foregroundStyle(AndemosColors.mutedText)
                     }
                     .padding(AndemosSpacing.medium)
@@ -315,11 +315,11 @@ struct ImpactView: View {
     private var secretCard: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text(ImpactSummary.scripture.reference)
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .textCase(nil)
                 .opacity(0.85)
             Text(ImpactSummary.scripture.note)
-                .font(.system(.title3, design: .serif).italic())
+                .font(.andemosSerif(.title3).italic())
                 .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(AndemosColors.onEmphasisSurface)
@@ -339,16 +339,16 @@ struct ImpactTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
             Image(systemName: symbol)
-                .font(.headline)
+                .font(.andemos(.headline))
                 .foregroundStyle(tint)
             Spacer(minLength: 0)
             Text(value)
-                .font(.system(.title, design: .serif).weight(.semibold))
+                .font(.andemosSerif(.title).weight(.semibold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(label)
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -384,7 +384,7 @@ struct ImpactSnapshotCard: View {
                     Text("Your Impact · this month").andemosEyebrow()
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
                 HStack(spacing: AndemosSpacing.large) {
@@ -399,7 +399,7 @@ struct ImpactSnapshotCard: View {
                     }
                 }
                 Text("What you chose to live this month.")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
             }
             .padding(AndemosSpacing.standard)
@@ -415,10 +415,10 @@ struct ImpactSnapshotCard: View {
     private func snapshotFigure(_ figure: CountedFigure) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(figure.number)
-                .font(.system(.title2, design: .serif).weight(.semibold))
+                .font(.andemosSerif(.title2).weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
-            Text(figure.label).font(.caption).foregroundStyle(.secondary)
+            Text(figure.label).font(.andemos(.caption)).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
     }

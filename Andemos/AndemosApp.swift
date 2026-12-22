@@ -45,6 +45,9 @@ struct AndemosApp: App {
         // be showing the recovery screen.
         AppDependencyManager.shared.add(dependency: launcher)
         AndemosShortcuts.updateAppShortcutParameters()
+
+        // Navigation bar titles in EB Garamond, like every other heading.
+        AndemosTypeface.applyToNavigationBars()
     }
 
     var body: some Scene {

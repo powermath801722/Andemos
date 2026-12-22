@@ -70,15 +70,15 @@ struct SacramentalLifeView: View {
     private var definitionCard: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             Text("What is a sacrament?")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .textCase(nil)
                 .opacity(0.85)
             Text(Sacrament.definition)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
             Label(Sacrament.definitionCitation, systemImage: "book.closed")
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .opacity(0.85)
         }
         .foregroundStyle(.white)
@@ -99,7 +99,7 @@ struct SacramentalLifeView: View {
                 ArchedOpening()
                     .fill(LinearGradient(colors: theme.heroColors, startPoint: .top, endPoint: .bottom))
                 Image(systemName: study.symbolName)
-                    .font(.body.weight(.medium))
+                    .font(.andemos(.body).weight(.medium))
                     .foregroundStyle(.white)
                     .offset(y: 4)
             }
@@ -108,20 +108,20 @@ struct SacramentalLifeView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(sacrament.title)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(.primary)
                 Text(study.tagline)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(study.catechism)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(theme.tint)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -212,9 +212,9 @@ struct SacramentDetailView: View {
             StudyBlock(eyebrow: "Find", title: "At your parish", tint: theme.tint) {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Parish schedules and contact").font(.body.weight(.semibold))
+                        Text("Parish schedules and contact").font(.andemos(.body).weight(.semibold))
                         Text("Published by the parish. See the Parish tab.")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                     }
                 } icon: {
@@ -240,11 +240,11 @@ struct SacramentDetailView: View {
     private var signCard: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             Label("The sign", systemImage: study.symbolName)
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .textCase(nil)
                 .opacity(0.85)
             Text(study.sign)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -261,7 +261,7 @@ struct SacramentDetailView: View {
     private func roleCard(title: LocalizedStringResource, symbol: String, text: LocalizedStringResource) -> some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             Image(systemName: symbol)
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(theme.tint)
                 .frame(width: 32)
                 .accessibilityHidden(true)
@@ -300,7 +300,7 @@ struct ConfessionGuideView: View {
             )
 
             Label("Nothing on this page is saved, sent, or analyzed.", systemImage: "lock.shield")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(AndemosColors.success)
                 .padding(AndemosSpacing.medium)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -343,7 +343,7 @@ struct ConfessionGuideView: View {
             }
 
             Text("If it has been many years, simply say so. The priest will help you.")
-                .font(.system(.body, design: .serif).italic())
+                .font(.andemosSerif(.body).italic())
                 .foregroundStyle(theme.tint)
                 .frame(maxWidth: .infinity, alignment: .center)
                 .multilineTextAlignment(.center)

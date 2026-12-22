@@ -17,10 +17,10 @@ struct ParishEventRow: View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             VStack(spacing: 0) {
                 Text(event.startsAt.formatted(.dateTime.month(.abbreviated)))
-                    .font(.caption2.weight(.bold))
+                    .font(.andemos(.caption2).weight(.bold))
                     .textCase(nil)
                 Text(event.startsAt.formatted(.dateTime.day()))
-                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title3).weight(.semibold))
             }
             .foregroundStyle(AndemosColors.onEmphasisSurface)
             .frame(width: 48, height: 52)
@@ -28,20 +28,20 @@ struct ParishEventRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Label(event.kind.title, systemImage: event.kind.symbolName)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(AndemosColors.brass)
                 Text(event.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Text("\(event.startsAt.formatted(.dateTime.weekday(.wide).hour().minute())) · \(event.location)")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -63,7 +63,7 @@ struct ParishEventDetailView: View {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Label(event.kind.title, systemImage: event.kind.symbolName)
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(AndemosColors.brass)
                     Text(event.title).andemosHeadline()
                     Text(event.detail).andemosBody()
@@ -102,25 +102,25 @@ struct VolunteerRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             Image(systemName: "hands.sparkles")
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(FormationTheme.charity.tint)
                 .frame(width: 40, height: 40)
                 .background(FormationTheme.charity.tint.opacity(0.1), in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(opportunity.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Text(opportunity.when)
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                 Text(opportunity.spotsOpen == 1 ? "1 place open" : "\(opportunity.spotsOpen) places open")
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(FormationTheme.charity.tint)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -291,7 +291,7 @@ struct ParishSearchView: View {
 
                 Button(action: search) {
                     Label(isSearching ? "Searching…" : "Find Catholic churches", systemImage: "building.columns")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                 }
                 .disabled(!canSearch)
                 .accessibilityIdentifier("parishSearch.search")
@@ -328,9 +328,9 @@ struct ParishSearchView: View {
                     Link(destination: link.url) {
                         VStack(alignment: .leading, spacing: 2) {
                             Label(link.title, systemImage: "globe")
-                                .font(.body.weight(.medium))
+                                .font(.andemos(.body).weight(.medium))
                             Text(link.detail)
-                                .font(.footnote)
+                                .font(.andemos(.footnote))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -354,9 +354,9 @@ struct ParishSearchView: View {
 
     private func resultRow(_ result: ParishSearchResult) -> some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-            Text(result.reference.name).font(.body.weight(.medium))
+            Text(result.reference.name).font(.andemos(.body).weight(.medium))
             Text(result.reference.address ?? result.reference.locationDescription)
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
             HStack(spacing: AndemosSpacing.small) {
@@ -364,7 +364,7 @@ struct ParishSearchView: View {
                 if let distance = result.distanceMeters {
                     Text(Measurement(value: distance / 1_000, unit: UnitLength.kilometers)
                         .formatted(.measurement(width: .abbreviated, usage: .road)))
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -425,7 +425,7 @@ func likelihoodBadge(
     case .excluded: ("Other denomination", "xmark.circle", AndemosColors.danger)
     }
     return Label(title, systemImage: symbol)
-        .font(.caption.weight(.semibold))
+        .font(.andemos(.caption).weight(.semibold))
         .foregroundStyle(color)
         .help(evidence?.note ?? title)
         .accessibilityLabel(evidence.map { "\(title). \($0.note)" } ?? title)
@@ -459,7 +459,7 @@ struct ParishListingDetailView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(reference.name).andemosHeadline()
                     if let address = reference.address {
-                        Text(address).font(.subheadline).foregroundStyle(.secondary)
+                        Text(address).font(.andemos(.subheadline)).foregroundStyle(.secondary)
                     }
                     if let likelihood { likelihoodBadge(likelihood, evidence: evidence) }
                 }
@@ -510,7 +510,7 @@ struct ParishListingDetailView: View {
 
             Section {
                 Label(reference.source.displayLabel, systemImage: "map")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                 Text(reference.source.explanation).andemosDisclosure()
             }
         }

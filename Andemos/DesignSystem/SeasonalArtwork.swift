@@ -478,7 +478,7 @@ private struct ArtworkPainter {
                     SeasonalArtwork(occasion: occasion, adventWeek: 2)
                         .scaleEffect(0.5)
                         .frame(width: 150, height: 150)
-                    Text(occasion.title).font(.caption)
+                    Text(occasion.title).font(.andemos(.caption))
                 }
                 .background(LiturgicalTheme.resolve(occasion.color).background)
                 .environment(\.liturgicalTheme, LiturgicalTheme.resolve(occasion.color))

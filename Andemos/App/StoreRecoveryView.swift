@@ -26,7 +26,7 @@ struct StoreRecoveryView: View {
                 Text("This can happen when the device is almost out of space. Free some space and try again. If it keeps happening, you can start fresh.")
                     .andemosSupporting()
                 Text(message)
-                    .font(.caption.monospaced())
+                    .font(.andemos(.caption).monospaced())
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
             }

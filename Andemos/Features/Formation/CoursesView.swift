@@ -39,7 +39,7 @@ struct CoursesView: View {
         FormationPage(title: "Courses") {
             HStack(alignment: .firstTextBaseline) {
                 Text("Study and retreats")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: AndemosSpacing.small)
                 AndemosInfoButton("About courses", title: "How a session works") {
@@ -89,21 +89,21 @@ struct CoursesView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(alignment: .firstTextBaseline) {
                 Label("Prepare for Sunday", systemImage: "book.pages")
-                    .font(.headline)
+                    .font(.andemos(.headline))
                 Spacer()
                 Text(sunday.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
             }
             ForEach(Array(SundayPreparation.steps.enumerated()), id: \.offset) { offset, step in
                 Label(step, systemImage: "\(offset + 1).circle")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let url = SundayPreparation.readingsURL(for: sunday) {
                 Link(destination: url) {
                     Label("Open Sunday’s readings", systemImage: "arrow.up.right")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                 }
             }
         }
@@ -126,33 +126,33 @@ struct CoursesView: View {
         } label: {
             HStack(alignment: .top, spacing: AndemosSpacing.medium) {
                 Image(systemName: course.symbolName)
-                    .font(.title3)
+                    .font(.andemos(.title3))
                     .foregroundStyle(FormationTheme.prayer.tint)
                     .frame(width: 32)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(course.title)
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
                     Text(course.summary)
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     if isIncluded {
                         Text(course.kind.progress(finished: finished, total: course.sessions.count, note: course.note))
-                            .font(.caption.weight(.semibold))
+                            .font(.andemos(.caption).weight(.semibold))
                             .foregroundStyle(FormationTheme.prayer.tint)
                     } else {
                         Label("With \(course.requiredTier.title)", systemImage: "lock")
-                            .font(.caption.weight(.semibold))
+                            .font(.andemos(.caption).weight(.semibold))
                             .foregroundStyle(.secondary)
                     }
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }
@@ -186,7 +186,7 @@ struct CourseDetailView: View {
                 symbol: course.symbolName
             )
             Label(course.note, systemImage: "calendar")
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .foregroundStyle(.secondary)
 
             if isIncluded {
@@ -201,7 +201,7 @@ struct CourseDetailView: View {
                     MembershipView(environment: appEnvironment)
                 } label: {
                     Label("Included with \(course.requiredTier.title) — see the plans", systemImage: "lock")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(AndemosSpacing.medium)
                         .background(FormationTheme.prayer.tint.opacity(0.08), in: RoundedRectangle(cornerRadius: AndemosRadius.medium))
@@ -217,21 +217,21 @@ struct CourseDetailView: View {
                     } label: {
                         HStack(spacing: AndemosSpacing.medium) {
                             Image(systemName: !isIncluded ? "lock" : (isDone ? "checkmark.circle.fill" : "\(offset + 1).circle"))
-                                .font(.title3)
+                                .font(.andemos(.title3))
                                 .foregroundStyle(isDone ? AndemosColors.success : FormationTheme.prayer.tint)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("\(course.kind.sessionName) \(offset + 1): \(session.title)")
-                                    .font(.body.weight(.medium))
+                                    .font(.andemos(.body).weight(.medium))
                                     .foregroundStyle(.primary)
                                     .multilineTextAlignment(.leading)
                                 Text("\(session.scripture) · \(session.catechism)")
-                                    .font(.caption)
+                                    .font(.andemos(.caption))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.semibold))
+                                .font(.andemos(.footnote).weight(.semibold))
                                 .foregroundStyle(.tertiary)
                                 .accessibilityHidden(true)
                         }
@@ -278,7 +278,7 @@ struct CourseSessionView: View {
                     if let url = source.url {
                         Link(destination: url) {
                             Label("Open it", systemImage: "arrow.up.right.square")
-                                .font(.body.weight(.semibold))
+                                .font(.andemos(.body).weight(.semibold))
                         }
                     }
                 }
@@ -314,7 +314,7 @@ struct CourseSessionView: View {
             } label: {
                 Label(isDone ? String(localized: "Finished — tap to undo") : course.kind.markFinishedTitle,
                       systemImage: isDone ? "checkmark.circle.fill" : "checkmark.circle")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.medium)
             }

@@ -93,12 +93,12 @@ struct AccountSettingsView: View {
                 HStack(spacing: AndemosSpacing.medium) {
                     ProfileAvatar(profile: profile, size: 56)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(profile.displayName).font(.headline)
+                        Text(profile.displayName).font(.andemos(.headline))
                         if let email = profile.email {
-                            Text(email).font(.subheadline).foregroundStyle(.secondary)
+                            Text(email).font(.andemos(.subheadline)).foregroundStyle(.secondary)
                         }
                         Text("Member since \(profile.createdAt.formatted(.dateTime.month(.wide).year()))")
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -117,9 +117,9 @@ struct AccountSettingsView: View {
                         .frame(width: 48, height: 48)
                         .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Not signed in").font(.headline)
+                        Text("Not signed in").font(.andemos(.headline))
                         Text("Sign in to pick a patron saint and save prayers.")
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -147,7 +147,7 @@ struct ProfileAvatar: View {
 
     var body: some View {
         Text(profile.initials)
-            .font(.system(size: size * 0.4, weight: .semibold, design: .serif))
+            .font(.custom(AndemosTypeface.serifFamily, fixedSize: size * 0.4).weight(.semibold))
             .foregroundStyle(AndemosColors.onEmphasisSurface)
             .frame(width: size, height: size)
             .background(AndemosColors.emphasisSurface, in: Circle())
@@ -228,7 +228,7 @@ struct MembershipView: View {
     var body: some View {
         FormationPage(title: "Plans") {
             Text("Everything essential is free.")
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(MembershipTier.personal) { tier in
@@ -247,20 +247,20 @@ struct MembershipView: View {
                     Button("Redeem a code") { isRedeemingCode = true }
                 }
             }
-            .font(.subheadline.weight(.semibold))
+            .font(.andemos(.subheadline).weight(.semibold))
 
             NavigationLink {
                 GiftAYearView()
             } label: {
                 Label("Give a year to someone — for a baptism, a First Communion, a Confirmation", systemImage: "gift")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .multilineTextAlignment(.leading)
             }
 
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("For organizations").andemosEyebrow()
                 Text("Schools, parishes, dioceses, and archdioceses")
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Arranged with Andemos’s team, not bought by individuals.")
                     .andemosSupporting()
@@ -276,9 +276,9 @@ struct MembershipView: View {
                         Label {
                             Text(step).fixedSize(horizontal: false, vertical: true)
                         } icon: {
-                            Text("\(index + 1)").font(.footnote.weight(.bold).monospacedDigit())
+                            Text("\(index + 1)").font(.andemos(.footnote).weight(.bold).monospacedDigit())
                         }
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                     }
                     Text(SponsoredAccess.privacy)
                         .andemosSupporting()
@@ -297,7 +297,7 @@ struct MembershipView: View {
                 Link("Terms of Use", destination: MembershipPolicy.termsOfUseURL)
                 NavigationLink("Privacy Policy") { PrivacyPolicyView() }
             }
-            .font(.footnote.weight(.semibold))
+            .font(.andemos(.footnote).weight(.semibold))
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -345,7 +345,7 @@ struct MembershipView: View {
         return VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(alignment: .top) {
                 Image(systemName: tier.symbolName)
-                    .font(.title2)
+                    .font(.andemos(.title2))
                     .foregroundStyle(isCurrent ? AndemosColors.onEmphasisSurface : AndemosColors.brass)
                     .accessibilityHidden(true)
                 Spacer()
@@ -353,16 +353,16 @@ struct MembershipView: View {
                     FormationChip(text: "Your plan", tint: AndemosColors.onEmphasisSurface, isSelected: false)
                 }
             }
-            Text(tier.title).font(.system(.title2, design: .serif))
+            Text(tier.title).font(.andemosSerif(.title2))
             Text(tier.tagline)
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .opacity(0.85)
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 ForEach(tier.features, id: \.self) { feature in
                     Label(feature, systemImage: "checkmark")
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 // Promised, not yet available — said plainly.
@@ -372,7 +372,7 @@ struct MembershipView: View {
                     } icon: {
                         Image(systemName: "clock")
                     }
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .opacity(0.75)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(Text("Coming: \(feature)"))
@@ -383,9 +383,9 @@ struct MembershipView: View {
                 // A year someone gave: say who, and that it simply ends.
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.currentPassSource.map { $0.headline(for: tier) } ?? tier.title)
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                     Text("Until \(end.formatted(date: .long, time: .omitted)). It never renews or charges you.")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .opacity(0.8)
                 }
             } else if tier.isPurchasable {
@@ -396,16 +396,16 @@ struct MembershipView: View {
                 }
                 if store.products.isEmpty, !store.isLoading {
                     Text("Prices come from the App Store and aren’t available right now.")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .opacity(0.75)
                 } else if let trial = trialText(for: tier) {
                     Text(trial)
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .opacity(0.75)
                 }
             } else if tier.isOrganization {
                 Text("Arranged directly with your school, parish, or diocese.")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .opacity(0.75)
             }
         }
@@ -438,9 +438,9 @@ struct MembershipView: View {
                     ProgressView()
                 } else {
                     Text(product.isAnnual ? "Annual" : "Monthly")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                     Text(isOwned ? String(localized: "Current") : storeProduct.map { "\($0.displayPrice) \(product.periodLabel)" } ?? "—")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .opacity(0.8)
                 }
             }
@@ -494,7 +494,7 @@ struct PrivacyPolicyView: View {
     var body: some View {
         FormationPage(title: "Privacy Policy") {
             Text("Your inner life is yours.")
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
             NumberedSteps(steps: sections, tint: AndemosColors.success)
         }
@@ -613,11 +613,11 @@ struct CharterView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.small) {
                 Text(verbatim: "\(number)")
-                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title3).weight(.semibold))
                     .foregroundStyle(AndemosColors.brass)
                     .accessibilityHidden(true)
                 Text(principle.title)
-                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title3).weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text(principle.promise)

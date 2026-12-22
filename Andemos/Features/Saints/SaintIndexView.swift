@@ -29,7 +29,7 @@ struct SaintIndexView: View {
             } else {
                 Section {
                     Text("\(SaintIndex.rows.count) saints. Each page shows only what its sources say.")
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .listRowBackground(Color.clear)
@@ -67,13 +67,13 @@ private struct SaintIndexRowLink: View {
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.name)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 if !row.detail.isEmpty {
                     Text(row.detail)
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
@@ -95,11 +95,11 @@ struct SaintIndexEntryView: View {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(entry.name)
-                        .font(.system(.title, design: .serif))
+                        .font(.andemosSerif(.title))
                         .fixedSize(horizontal: false, vertical: true)
                     if let descriptor = entry.descriptor {
                         Text(descriptor)
-                            .font(.system(.title3, design: .serif).italic())
+                            .font(.andemosSerif(.title3).italic())
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -137,17 +137,17 @@ struct SaintIndexEntryView: View {
                             HStack(spacing: 12) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(source.title)
-                                        .font(.body)
+                                        .font(.andemos(.body))
                                         .foregroundStyle(.primary)
                                         .fixedSize(horizontal: false, vertical: true)
                                     Text(source.detail)
-                                        .font(.footnote)
+                                        .font(.andemos(.footnote))
                                         .foregroundStyle(.secondary)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                                 Spacer(minLength: 0)
                                 Image(systemName: "arrow.up.right")
-                                    .font(.footnote.weight(.semibold))
+                                    .font(.andemos(.footnote).weight(.semibold))
                                     .foregroundStyle(.tertiary)
                                     .accessibilityHidden(true)
                             }
@@ -176,7 +176,7 @@ struct SaintIndexEntryView: View {
                     .foregroundStyle(.primary)
                 if let note {
                     Text(note)
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(isLink ? Color.accentColor : .secondary)
                 }
             }

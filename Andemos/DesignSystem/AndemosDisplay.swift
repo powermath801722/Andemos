@@ -201,6 +201,12 @@ private struct AndemosDisplayPreferencesModifier: ViewModifier {
         let boldText = boldText
 
         content
+            // Bold Text — the app's or the system's — for Andemos's own
+            // typefaces, which don't follow `legibilityWeight` on their own.
+            .modifier(AndemosBoldText())
+            // Andemos's reading face for any text that names no font of its
+            // own: list rows, form fields, buttons, labels.
+            .font(.andemos(.body))
             // Primary, secondary, and tertiary: every `Text` and every
             // hierarchical style resolves to the reader's ink.
             .foregroundStyle(
@@ -223,6 +229,17 @@ private struct AndemosDisplayPreferencesModifier: ViewModifier {
             // Mass Mode asks for dark here rather than in its own view: an
             // outer `nil` preference would otherwise win over it.
             .preferredColorScheme(appliesAppearance ? appearance.colorScheme : .dark)
+    }
+}
+
+/// Turns Bold Text into bold letters for the bundled typefaces. The system
+/// fonts thicken on their own when `legibilityWeight` is bold; custom fonts
+/// need to be asked.
+private struct AndemosBoldText: ViewModifier {
+    @Environment(\.legibilityWeight) private var legibilityWeight
+
+    func body(content: Content) -> some View {
+        content.bold(legibilityWeight == .bold)
     }
 }
 

@@ -70,7 +70,7 @@ struct MassGuideView: View {
                     Text("Sources").andemosEyebrow()
                     ForEach(MassGuide.sources, id: \.self) { source in
                         Label(source, systemImage: "text.book.closed")
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -119,36 +119,36 @@ struct MassPartView: View {
             )
 
             Text(part.summary)
-                .font(.system(.body, design: .serif))
+                .font(.andemosSerif(.body))
                 .fixedSize(horizontal: false, vertical: true)
             if let posture = part.posture {
                 Label(posture, systemImage: "figure.stand")
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
             }
 
             if !part.lines.isEmpty {
                 StudyBlock(eyebrow: "The words", title: "What is said", tint: theme.tint) {
                     Toggle("Show the Latin", isOn: $showsLatin)
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .tint(theme.tint)
                     ForEach(Array(part.lines.enumerated()), id: \.offset) { _, line in
                         MassLineView(line: line, showsLatin: showsLatin, tint: theme.tint)
                     }
                     Text(MassGuide.translationNote)
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let note = part.note {
                         Label(note, systemImage: "info.circle")
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if let url = MassGuide.officialEnglish {
                         Link(destination: url) {
                             Label("The official English, from the bishops", systemImage: "arrow.up.right.square")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.andemos(.subheadline).weight(.semibold))
                                 .foregroundStyle(theme.tint)
                         }
                     }
@@ -166,7 +166,7 @@ struct MassPartView: View {
                         Link(destination: url) { Label(girm, systemImage: "doc.text") }
                     }
                 }
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(theme.tint)
             }
 
@@ -185,12 +185,12 @@ struct MassPartView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(passage.reference).andemosEyebrow(tracking: 1)
                             Text(passage.text)
-                                .font(.system(.body, design: .serif))
+                                .font(.andemosSerif(.body))
                                 .italic()
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Text("Douay-Rheims Bible, Challoner revision").font(.caption).foregroundStyle(.secondary)
+                    Text("Douay-Rheims Bible, Challoner revision").font(.andemos(.caption)).foregroundStyle(.secondary)
                 }
             }
 
@@ -199,17 +199,17 @@ struct MassPartView: View {
                     ForEach(part.witnesses, id: \.quotation) { witness in
                         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                             Text("“\(witness.quotation)”")
-                                .font(.system(.body, design: .serif))
+                                .font(.andemosSerif(.body))
                                 .fixedSize(horizontal: false, vertical: true)
                             if let url = witness.url {
                                 Link(destination: url) {
                                     Label("\(witness.author), \(witness.work)", systemImage: "arrow.up.right.square")
-                                        .font(.caption.weight(.semibold))
+                                        .font(.andemos(.caption).weight(.semibold))
                                         .foregroundStyle(theme.tint)
                                         .multilineTextAlignment(.leading)
                                 }
                             } else {
-                                Text("\(witness.author), \(witness.work)").font(.caption).foregroundStyle(.secondary)
+                                Text("\(witness.author), \(witness.work)").font(.andemos(.caption)).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -221,12 +221,12 @@ struct MassPartView: View {
                     ForEach(part.interpretations, id: \.text) { reading in
                         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                             Label(reading.kind.title, systemImage: reading.kind.symbolName)
-                                .font(.caption.weight(.semibold))
+                                .font(.andemos(.caption).weight(.semibold))
                                 .foregroundStyle(reading.kind == .symbolic ? Color.secondary : theme.tint)
                             Text(reading.text)
                                 .fixedSize(horizontal: false, vertical: true)
                             if let attribution = reading.attribution {
-                                Text("— \(attribution)").font(.caption).foregroundStyle(.secondary)
+                                Text("— \(attribution)").font(.andemos(.caption)).foregroundStyle(.secondary)
                             }
                         }
                         .padding(AndemosSpacing.medium)
@@ -263,7 +263,7 @@ struct MassPartView: View {
                     }
                 }
             }
-            .font(.subheadline.weight(.semibold))
+            .font(.andemos(.subheadline).weight(.semibold))
             .foregroundStyle(theme.tint)
         }
         .inAppBrowsing()
@@ -281,13 +281,13 @@ private struct MassLineView: View {
             Text(line.speaker.title).andemosEyebrow(tracking: 1)
             if showsLatin, !line.latin.isEmpty {
                 Text(line.latin)
-                    .font(.system(.body, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.body).weight(.semibold))
                     .foregroundStyle(tint)
                     .fixedSize(horizontal: false, vertical: true)
                     .environment(\.locale, Locale(identifier: "la"))
             }
             Text(line.english)
-                .font(.system(.body, design: .serif))
+                .font(.andemosSerif(.body))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -332,10 +332,10 @@ struct MassCelebrationView: View {
             )
 
             Text(celebration.summary)
-                .font(.system(.body, design: .serif))
+                .font(.andemosSerif(.body))
                 .fixedSize(horizontal: false, vertical: true)
             Label(celebration.when, systemImage: "calendar")
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .foregroundStyle(.secondary)
 
             StudyBlock(eyebrow: "Step by step", title: "How it differs from Sunday Mass", tint: theme.tint) {
@@ -345,13 +345,13 @@ struct MassCelebrationView: View {
             if !celebration.lines.isEmpty {
                 StudyBlock(eyebrow: "The words", title: "What is said", tint: theme.tint) {
                     Toggle("Show the Latin", isOn: $showsLatin)
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .tint(theme.tint)
                     ForEach(Array(celebration.lines.enumerated()), id: \.offset) { _, line in
                         MassLineView(line: line, showsLatin: showsLatin, tint: theme.tint)
                     }
                     Text(MassGuide.translationNote)
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -361,7 +361,7 @@ struct MassCelebrationView: View {
                 Text(celebration.meaning).fixedSize(horizontal: false, vertical: true)
                 if let citation = celebration.citation {
                     Label(citation, systemImage: "building.columns")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(theme.tint)
                 }
             }
@@ -372,7 +372,7 @@ struct MassCelebrationView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(passage.reference).andemosEyebrow(tracking: 1)
                             Text(passage.text)
-                                .font(.system(.body, design: .serif))
+                                .font(.andemosSerif(.body))
                                 .italic()
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -385,11 +385,11 @@ struct MassCelebrationView: View {
                     ForEach(celebration.interpretations, id: \.text) { reading in
                         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                             Label(reading.kind.title, systemImage: reading.kind.symbolName)
-                                .font(.caption.weight(.semibold))
+                                .font(.andemos(.caption).weight(.semibold))
                                 .foregroundStyle(reading.kind == .symbolic ? Color.secondary : theme.tint)
                             Text(reading.text).fixedSize(horizontal: false, vertical: true)
                             if let attribution = reading.attribution {
-                                Text("— \(attribution)").font(.caption).foregroundStyle(.secondary)
+                                Text("— \(attribution)").font(.andemos(.caption)).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -421,7 +421,7 @@ private struct MassBulletList: View {
                 } icon: {
                     Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(tint)
                 }
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
             }
         }
     }

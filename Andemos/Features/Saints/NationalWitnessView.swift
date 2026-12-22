@@ -58,14 +58,14 @@ struct NationalWitnessView: View {
                     ForEach(Array(witness.kept.enumerated()), id: \.offset) { offset, kept in
                         HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.medium) {
                             Text(kept.calendarName)
-                                .font(.subheadline.weight(.semibold))
+                                .font(.andemos(.subheadline).weight(.semibold))
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: AndemosSpacing.small)
                             VStack(alignment: .trailing, spacing: 2) {
                                 Text(MonthDay(month: kept.month, day: kept.day).title)
-                                    .font(.subheadline)
+                                    .font(.andemos(.subheadline))
                                 Text(witness.plainTitle(for: kept.rank))
-                                    .font(.caption.weight(.semibold))
+                                    .font(.andemos(.caption).weight(.semibold))
                                     .foregroundStyle(theme.tint)
                             }
                             .multilineTextAlignment(.trailing)
@@ -119,14 +119,14 @@ struct NationalWitnessView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text("Saints of the nations")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .opacity(0.85)
             Text(witness.name)
-                .font(.system(.title, design: .serif))
+                .font(.andemosSerif(.title))
                 .fixedSize(horizontal: false, vertical: true)
             if witness.title != witness.name {
                 Text(witness.title)
-                    .font(.system(.title3, design: .serif).italic())
+                    .font(.andemosSerif(.title3).italic())
                     .opacity(0.9)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -169,7 +169,7 @@ struct NationalWitnessListView: View {
             if query.trimmingCharacters(in: .whitespaces).isEmpty {
                 Section {
                     Text("Saints and feasts kept in a country’s own calendar.")
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .listRowBackground(Color.clear)
@@ -219,12 +219,12 @@ struct NationalWitnessRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(witness.title)
-                .font(.body.weight(.semibold))
+                .font(.andemos(.body).weight(.semibold))
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Text(detail ?? witness.kept.map(\.calendarName).uniqued().formatted(.list(type: .and)))
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)

@@ -163,7 +163,7 @@ struct AuthenticationForm: View {
 
             Section {
                 Button(isCreating ? "Create account" : "Sign in", action: submit)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .disabled(!canSubmit)
                     .accessibilityIdentifier("auth.submit")
@@ -175,7 +175,7 @@ struct AuthenticationForm: View {
                     mode = isCreating ? .signIn : .createAccount
                 }
                 .frame(maxWidth: .infinity)
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .listRowBackground(Color.clear)
             }
         }

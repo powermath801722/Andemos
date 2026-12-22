@@ -51,7 +51,7 @@ struct CloudOfWitnessesView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text("Hebrews 12:1").andemosEyebrow()
             Text("A great cloud of witnesses")
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
             Text(SaintLibrary.introduction).andemosSupporting()
         }
@@ -132,7 +132,7 @@ struct CloudOfWitnessesView: View {
         )
         if !upcoming.isEmpty {
             VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
-                Text("Coming feasts").font(.title3.weight(.semibold))
+                Text("Coming feasts").font(.andemos(.title3).weight(.semibold))
                 // The next few, in a grid rather than a sideways strip.
                 HorizontalShelf {
                     ForEach(upcoming.prefix(6), id: \.saint.id) { entry in
@@ -152,15 +152,15 @@ struct CloudOfWitnessesView: View {
         let theme = saint.group.theme
         return VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
             Text(date.formatted(.dateTime.month(.abbreviated).day()))
-                .font(.caption.weight(.bold))
+                .font(.andemos(.caption).weight(.bold))
                 .foregroundStyle(theme.tint)
             Text(saint.name)
-                .font(.system(.subheadline, design: .serif).weight(.semibold))
+                .font(.andemosSerif(.subheadline).weight(.semibold))
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .foregroundStyle(.primary)
             Text(saint.epithet)
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
             Spacer(minLength: 0)
@@ -206,7 +206,7 @@ struct CloudOfWitnessesView: View {
                                     NationalWitnessRow(witness: witness)
                                     Spacer(minLength: 0)
                                     Image(systemName: "chevron.right")
-                                        .font(.footnote.weight(.semibold))
+                                        .font(.andemos(.footnote).weight(.semibold))
                                         .foregroundStyle(.tertiary)
                                         .accessibilityHidden(true)
                                 }
@@ -237,24 +237,24 @@ struct SaintHeroCard: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(alignment: .top) {
                 Text(eyebrow)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .textCase(nil)
                     .opacity(0.85)
                 Spacer()
                 Image(systemName: saint.symbolName)
-                    .font(.title2)
+                    .font(.andemos(.title2))
                     .opacity(0.8)
             }
             Spacer(minLength: AndemosSpacing.large)
             Text(saint.name)
-                .font(.system(.title, design: .serif))
+                .font(.andemosSerif(.title))
                 .fixedSize(horizontal: false, vertical: true)
             Text("“\(saint.epithet)”")
-                .font(.system(.title3, design: .serif).italic())
+                .font(.andemosSerif(.title3).italic())
                 .opacity(0.9)
             // One line of description, not three button-like labels.
             Text("A \(saint.readingMinutes)-minute read, with a practice and a prayer")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .opacity(0.9)
         }
         .foregroundStyle(.white)
@@ -288,7 +288,7 @@ struct SaintRow: View {
                 ArchedOpening()
                     .fill(LinearGradient(colors: theme.heroColors, startPoint: .top, endPoint: .bottom))
                 Image(systemName: saint.symbolName)
-                    .font(.subheadline.weight(.medium))
+                    .font(.andemos(.subheadline).weight(.medium))
                     .foregroundStyle(.white)
                     .offset(y: 4)
             }
@@ -297,11 +297,11 @@ struct SaintRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(saint.name)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Text(saint.epithet)
-                    .font(.system(.footnote, design: .serif).italic())
+                    .font(.andemosSerif(.footnote).italic())
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
                 HStack(spacing: AndemosSpacing.small) {
@@ -310,12 +310,12 @@ struct SaintRow: View {
                     }
                     Text("\(saint.readingMinutes) min")
                 }
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(theme.tint)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -352,7 +352,7 @@ struct SaintDetailView: View {
             Color.clear.frame(height: 0).id("witness")
             StudyBlock(eyebrow: "Witness", title: "The story", tint: theme.tint) {
                 Label(saint.place, systemImage: "mappin.and.ellipse")
-                    .font(.subheadline.weight(.medium))
+                    .font(.andemos(.subheadline).weight(.medium))
                     .foregroundStyle(.secondary)
                 StudyParagraphs(paragraphs: saint.story, collapses: false)
             }
@@ -360,14 +360,14 @@ struct SaintDetailView: View {
             if let quote = saint.quote {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Image(systemName: "quote.opening")
-                        .font(.title2)
+                        .font(.andemos(.title2))
                         .foregroundStyle(theme.tint.opacity(0.6))
                         .accessibilityHidden(true)
                     Text(quote.text)
-                        .font(.system(.title3, design: .serif).italic())
+                        .font(.andemosSerif(.title3).italic())
                         .fixedSize(horizontal: false, vertical: true)
                     Text("— \(quote.source)")
-                        .font(.footnote.weight(.medium))
+                        .font(.andemos(.footnote).weight(.medium))
                         // The reader's ink, in light and dark, like every
                         // other citation.
                         .foregroundStyle(AndemosColors.mutedText)
@@ -401,9 +401,9 @@ struct SaintDetailView: View {
                                 .foregroundStyle(AndemosColors.brass)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(work.title).font(.subheadline.weight(.semibold))
+                                Text(work.title).font(.andemos(.subheadline).weight(.semibold))
                                 Text(work.note)
-                                    .font(.footnote)
+                                    .font(.andemos(.footnote))
                                     .foregroundStyle(.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
@@ -473,11 +473,11 @@ struct SaintDetailView: View {
                 } label: {
                     VStack(spacing: AndemosSpacing.xSmall) {
                         Text("\(offset + 1)")
-                            .font(.caption.weight(.bold))
+                            .font(.andemos(.caption).weight(.bold))
                             .foregroundStyle(.white)
                             .frame(width: 28, height: 28)
                             .background(theme.tint, in: Circle())
-                        Text(step.title).font(.caption.weight(.semibold)).foregroundStyle(theme.tint)
+                        Text(step.title).font(.andemos(.caption).weight(.semibold)).foregroundStyle(theme.tint)
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
@@ -496,24 +496,24 @@ struct SaintDetailView: View {
     private var prayerCard: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             Text("Pray")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .textCase(nil)
                 .opacity(0.85)
             Text(saint.prayer.title)
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
             Text(saint.prayer.text)
-                .font(.system(.body, design: .serif))
+                .font(.andemosSerif(.body))
                 .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)
             Label(saint.prayer.provenance.label, systemImage: "info.circle")
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .opacity(0.85)
             if let id = saint.prayer.libraryPrayerID, let prayer = PrayerLibrary.prayer(id: id) {
                 NavigationLink {
                     PrayerDetailView(prayer: prayer)
                 } label: {
                     Label("Open the full prayer", systemImage: "arrow.right")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .padding(.horizontal, AndemosSpacing.medium)
                         .padding(.vertical, AndemosSpacing.small)
                         .background(.white.opacity(0.18), in: Capsule())
@@ -533,14 +533,14 @@ struct SaintDetailView: View {
     private var reflectBlock: some View {
         StudyBlock(eyebrow: "Reflect", title: "Bring it to prayer", tint: theme.tint) {
             Text(saint.reflection)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .foregroundStyle(theme.tint)
                 .fixedSize(horizontal: false, vertical: true)
 
             if appEnvironment != nil {
                 if savedReflection {
                     Label("Saved to your private journal in Practice", systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(AndemosColors.success)
                 } else {
                     TextField("Write a few words, if you like", text: $reflection, axis: .vertical)
@@ -556,7 +556,7 @@ struct SaintDetailView: View {
                         saveReflection()
                     } label: {
                         Label("Save to my journal", systemImage: "square.and.pencil")
-                            .font(.body.weight(.semibold))
+                            .font(.andemos(.body).weight(.semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, AndemosSpacing.medium)
                     }

@@ -80,11 +80,11 @@ struct AccountSummaryCard: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Account")
-                        .font(.caption.weight(.semibold))
+                        .font(.andemos(.caption).weight(.semibold))
                         .textCase(nil)
                         .foregroundStyle(AndemosColors.onEmphasisSurface.opacity(0.75))
                     Text(profile.map { "Peace be with you, \($0.displayName.split(separator: " ").first.map(String.init) ?? $0.displayName)" } ?? "Peace be with you")
-                        .font(.system(.title3, design: .serif))
+                        .font(.andemosSerif(.title3))
                         .foregroundStyle(AndemosColors.onEmphasisSurface)
                     HStack(spacing: AndemosSpacing.xSmall + 2) {
                         if let day, day.hasFeastColor {
@@ -101,19 +101,19 @@ struct AccountSummaryCard: View {
                                 ? "\(day.season.title) · \(day.plainRankTitle)"
                                 : day.season.title
                         } ?? "Andemos")
-                            .font(.caption.weight(.semibold))
+                            .font(.andemos(.caption).weight(.semibold))
                             .foregroundStyle(AndemosColors.onEmphasisSurface.opacity(0.8))
                     }
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(AndemosColors.onEmphasisSurface.opacity(0.6))
                     .accessibilityHidden(true)
             }
 
             Text(profile == nil ? "Sign in or create an account" : "Your profile, plan, and patron saint")
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .foregroundStyle(AndemosColors.onEmphasisSurface.opacity(0.85))
                 // Clear of the cross in the lower corner at any text size.
                 .padding(.trailing, AndemosSpacing.large)
@@ -162,7 +162,7 @@ struct QuickSettingsSection: View {
                         subtitle: .verbatim(parish?.name ?? String(localized: "Choose"))
                     )
                     Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.tertiary)
                         .accessibilityHidden(true)
                 }

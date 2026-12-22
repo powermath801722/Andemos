@@ -53,7 +53,7 @@ struct GivingView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text("Needs you can support").andemosEyebrow()
                     Text("Funding requests")
-                        .font(.system(.title2, design: .serif))
+                        .font(.andemosSerif(.title2))
                         .accessibilityAddTraits(.isHeader)
                     Text("Examples for now. Giving in Andemos isn’t open yet.")
                         .andemosSupporting()
@@ -203,9 +203,9 @@ struct GivingView: View {
 
     private func feeCard(_ title: LocalizedStringResource, explanation: LocalizedStringResource, quote: DonationQuote) -> some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
-            Text(title).font(.subheadline.weight(.semibold))
+            Text(title).font(.andemos(.subheadline).weight(.semibold))
             Text(explanation)
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Divider()
@@ -213,7 +213,7 @@ struct GivingView: View {
             LabeledContent("Fee", value: MoneyFormatter.string(cents: quote.platformFeeCents, currencyCode: quote.currencyCode))
             LabeledContent("They receive", value: MoneyFormatter.string(cents: quote.beneficiaryCents, currencyCode: quote.currencyCode))
         }
-        .font(.caption)
+        .font(.andemos(.caption))
         .padding(AndemosSpacing.medium)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(AndemosColors.surface, in: RoundedRectangle(cornerRadius: AndemosRadius.medium))
@@ -228,7 +228,7 @@ struct GivingView: View {
                 steps: DonationLifecycleState.happyPath.map { StudySection(title: $0.title, paragraphs: [$0.explanation]) },
                 tint: AndemosColors.accent
             )
-            Text("If something goes wrong").font(.subheadline.weight(.semibold))
+            Text("If something goes wrong").font(.andemos(.subheadline).weight(.semibold))
             ForEach(DonationLifecycleState.exceptions, id: \.self) { state in
                 HStack(alignment: .top, spacing: AndemosSpacing.medium) {
                     Image(systemName: state.symbolName)
@@ -238,9 +238,9 @@ struct GivingView: View {
                         .frame(width: 22)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(state.title).font(.subheadline.weight(.semibold))
+                        Text(state.title).font(.andemos(.subheadline).weight(.semibold))
                         Text(state.explanation)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -320,12 +320,12 @@ struct FundingDetailView: View {
                 Section {
                     VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                         Text(request.status.title)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                             .foregroundStyle(request.status.acceptsDonations ? AndemosColors.accent : AndemosColors.success)
                         Text(request.title).andemosHeadline()
                         ProgressView(value: request.progress).tint(AndemosColors.accent)
                         Text("\(money(request.raisedCents)) of \(money(request.goalCents)) · \(Int((request.progress * 100).rounded()))%")
-                            .font(.subheadline.weight(.medium))
+                            .font(.andemos(.subheadline).weight(.medium))
                             .monospacedDigit()
                     }
                     .padding(.vertical, AndemosSpacing.xSmall)
@@ -399,7 +399,7 @@ struct FundingDetailView: View {
                             .andemosDisclosure()
                         ForEach(activation.waitingOn) { authority in
                             Label(authority.title, systemImage: "clock")
-                                .font(.footnote)
+                                .font(.andemos(.footnote))
                         }
                     }
                 }
@@ -424,7 +424,7 @@ struct FundingDetailView: View {
                         amountCents = preset
                     } label: {
                         Text(money(preset))
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, AndemosSpacing.small)
                             .background(
@@ -451,7 +451,7 @@ struct FundingDetailView: View {
             Text("See the split before you decide")
         } footer: {
             Text(request.feeDisposition.donorExplanation)
-                .font(.footnote)
+                .font(.andemos(.footnote))
         }
     }
 

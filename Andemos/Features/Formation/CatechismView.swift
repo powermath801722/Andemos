@@ -143,7 +143,7 @@ struct GiftNotObligationNote: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Label("A gift, never an obligation", systemImage: "gift")
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .foregroundStyle(FormationTheme.charity.tint)
             Text(CatechismStudy.generousLifeNote).andemosSupporting()
             CitationLabel(text: "CCC 2001–2011")
@@ -170,24 +170,24 @@ struct CatechismTopicList: View {
                 } label: {
                     HStack(alignment: .top, spacing: AndemosSpacing.medium) {
                         Text(String(format: "%02d", offset + 1))
-                            .font(.caption.weight(.bold))
+                            .font(.andemos(.caption).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(tint)
                             .frame(width: 24, alignment: .leading)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(topic.title)
-                                .font(.body.weight(.semibold))
+                                .font(.andemos(.body).weight(.semibold))
                                 .foregroundStyle(.primary)
                                 .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(topic.catechism)
-                                .font(.caption)
+                                .font(.andemos(.caption))
                                 .foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
+                            .font(.andemos(.footnote).weight(.semibold))
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)
                     }
@@ -254,7 +254,7 @@ struct CatechismTopicView: View {
                         .foregroundStyle(theme.tint)
                         .accessibilityHidden(true)
                     Text(topic.question)
-                        .font(.system(.body, design: .serif))
+                        .font(.andemosSerif(.body))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

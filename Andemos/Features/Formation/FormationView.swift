@@ -102,7 +102,7 @@ struct FormationView: View {
     private var exploreGrid: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             // The masthead already says "Start anywhere".
-            Text("Explore").font(.title3.weight(.semibold))
+            Text("Explore").font(.andemos(.title3).weight(.semibold))
 
             // One column at accessibility sizes, so a title like "Sacramental
             // life" never hyphenates across a narrow tile.
@@ -130,7 +130,7 @@ struct FormationView: View {
     /// The Catechism's four parts and The generous life. Free for everyone.
     private var catechismSection: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
-            Text("The Catechism").font(.title3.weight(.semibold))
+            Text("The Catechism").font(.andemos(.title3).weight(.semibold))
 
             NavigationLink {
                 CatechismView()
@@ -170,7 +170,7 @@ struct FormationView: View {
     private var witnessesSection: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Saints and the Church").font(.title3.weight(.semibold))
+                Text("Saints and the Church").font(.andemos(.title3).weight(.semibold))
                 Spacer()
             }
 
@@ -251,7 +251,7 @@ struct FormationView: View {
             // Only published, reviewed items reach this list; drafts still in
             // review are not shown to readers at all.
             if !items.isEmpty {
-                Text("Recommended reading").font(.title3.weight(.semibold))
+                Text("Recommended reading").font(.andemos(.title3).weight(.semibold))
 
                 ForEach(items) { item in
                     AndemosCard(padding: AndemosSpacing.standard) {
@@ -276,10 +276,10 @@ struct FormationView: View {
                                     HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.xSmall) {
                                         Label(source.citation, systemImage: "book.closed")
                                         Image(systemName: "arrow.up.right")
-                                            .font(.caption2.weight(.bold))
+                                            .font(.andemos(.caption2).weight(.bold))
                                             .accessibilityHidden(true)
                                     }
-                                    .font(.footnote.weight(.medium))
+                                    .font(.andemos(.footnote).weight(.medium))
                                     .foregroundStyle(AndemosColors.accent)
                                     .fixedSize(horizontal: false, vertical: true)
                                 }
@@ -297,19 +297,19 @@ struct FormationView: View {
     /// A reading's title and summary, with Read more when it opens a study.
     private func readingSummary(_ item: FormationItem, readMore: Bool) -> some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
-            Text(item.title).font(.system(.title3, design: .serif))
+            Text(item.title).font(.andemosSerif(.title3))
             Text(item.summary)
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if readMore {
                 HStack(spacing: AndemosSpacing.xSmall) {
                     Text("Read more")
                     Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
+                        .font(.andemos(.caption).weight(.bold))
                         .accessibilityHidden(true)
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .foregroundStyle(AndemosColors.accent)
             }
         }
@@ -330,7 +330,7 @@ struct FormationView: View {
     private func readingPlansSection(_ environment: AppEnvironment) -> some View {
         let tier = environment.membershipStore.currentTier
         return VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
-            Text(tier.includesPlus ? "Your study" : "Go deeper").font(.title3.weight(.semibold))
+            Text(tier.includesPlus ? "Your study" : "Go deeper").font(.andemos(.title3).weight(.semibold))
             NavigationLink {
                 CoursesView(environment: environment)
             } label: {
@@ -394,7 +394,7 @@ struct FormationThemeTile: View {
                     .offset(x: -14, y: 20)
 
                 Image(systemName: theme.symbol)
-                    .font(.title)
+                    .font(.andemos(.title))
                     .foregroundStyle(.white.opacity(0.95))
                     .padding(AndemosSpacing.medium)
 
@@ -407,11 +407,11 @@ struct FormationThemeTile: View {
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 // Wraps rather than shrinking or truncating at large sizes.
                 Text(theme.title)
-                    .font(.headline)
+                    .font(.andemos(.headline))
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(theme.subtitle)
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: AndemosSpacing.xSmall)
@@ -422,7 +422,7 @@ struct FormationThemeTile: View {
                         Text(highlight)
                     }
                 }
-                .font(.caption2.weight(.semibold))
+                .font(.andemos(.caption2).weight(.semibold))
                 .foregroundStyle(theme.tint)
                 .fixedSize(horizontal: false, vertical: true)
             }

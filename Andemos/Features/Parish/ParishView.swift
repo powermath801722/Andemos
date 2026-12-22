@@ -93,22 +93,22 @@ struct ParishView: View {
         } label: {
             HStack(spacing: AndemosSpacing.medium) {
                 Image(systemName: "globe.europe.africa")
-                    .font(.title2)
+                    .font(.andemos(.title2))
                     .foregroundStyle(AndemosColors.onEmphasisSurface)
                     .frame(width: 48, height: 48)
                     .background(AndemosColors.emphasisSurface, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Find a parish anywhere")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .foregroundStyle(.primary)
                     Text("By city, state, country, or continent — on Apple Maps")
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
             .padding(AndemosSpacing.standard)
@@ -191,15 +191,15 @@ struct ParishView: View {
                         ForEach(ministries) { ministry in
                             ShelfCard(width: 190, tint: AndemosColors.brass) {
                                 Image(systemName: ministry.symbolName)
-                                    .font(.title3)
+                                    .font(.andemos(.title3))
                                     .foregroundStyle(AndemosColors.brass)
-                                Text(ministry.name).font(.headline)
+                                Text(ministry.name).font(.andemos(.headline))
                                 Text(ministry.summary)
-                                    .font(.caption)
+                                    .font(.andemos(.caption))
                                     .foregroundStyle(.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
                                 Label(ministry.meets, systemImage: "clock")
-                                    .font(.caption2.weight(.semibold))
+                                    .font(.andemos(.caption2).weight(.semibold))
                                     .foregroundStyle(AndemosColors.accent)
                             }
                         }
@@ -213,7 +213,7 @@ struct ParishView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             VStack(alignment: .leading, spacing: 2) {
                 AndemosSectionLabel(text: .verbatim(label))
-                Text(title).font(.title3.weight(.semibold))
+                Text(title).font(.andemos(.title3).weight(.semibold))
             }
             content()
         }
@@ -259,14 +259,14 @@ struct ParishView: View {
             VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Your month").font(.title3.weight(.semibold))
+                        Text("Your month").font(.andemos(.title3).weight(.semibold))
                         Text(today.formatted(.dateTime.month(.wide)))
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
                 HStack(spacing: AndemosSpacing.small) {
@@ -278,7 +278,7 @@ struct ParishView: View {
                     monthStat(CountedFigure(count: thanks, phrase: String(localized: "\(thanks) thanks given", comment: "Parish month figure: prayer intentions marked answered with thanks this month. The number is shown large above the rest of the phrase.")), symbol: "hands.and.sparkles")
                 }
                 Text("Only you can see this.")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
             }
             .padding(AndemosSpacing.standard)
@@ -292,9 +292,9 @@ struct ParishView: View {
 
     private func monthStat(_ figure: CountedFigure, symbol: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Image(systemName: symbol).font(.caption).foregroundStyle(AndemosColors.accent)
-            Text(figure.number).font(.system(.title2, design: .serif).weight(.semibold)).monospacedDigit()
-            Text(figure.label).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Image(systemName: symbol).font(.andemos(.caption)).foregroundStyle(AndemosColors.accent)
+            Text(figure.number).font(.andemosSerif(.title2).weight(.semibold)).monospacedDigit()
+            Text(figure.label).font(.andemos(.caption)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(AndemosSpacing.medium)
@@ -310,7 +310,7 @@ struct ParishView: View {
 
             if let activeParish {
                 Text(activeParish.locationDescription)
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
 
                 VerificationBadge(level: activeParish.verification)
@@ -320,7 +320,7 @@ struct ParishView: View {
                         ParishListingDetailView(environment: environment, reference: activeParish)
                     } label: {
                         Label("Map, contact, and directions", systemImage: "map")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                     }
                     .tint(AndemosColors.accent)
                 }
@@ -335,7 +335,7 @@ struct ParishView: View {
                         : "Visiting · \(remaining) days left",
                     systemImage: "suitcase.rolling"
                 )
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(AndemosColors.warning)
 
                 Text("Your home parish stays the same.")
@@ -344,12 +344,12 @@ struct ParishView: View {
                 Button("Return to my home parish") {
                     environment.perform { try environment.parishStore.endVisit() }
                 }
-                .font(.body.weight(.semibold))
+                .font(.andemos(.body).weight(.semibold))
                 .tint(AndemosColors.accent)
 
             case .home:
                 Label("Home parish", systemImage: "house")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(AndemosColors.success)
 
             case .none:
@@ -360,7 +360,7 @@ struct ParishView: View {
             Button(activeParish == nil ? "Choose a parish" : "Change parish") {
                 isChoosingContext = true
             }
-            .font(.body.weight(.semibold))
+            .font(.andemos(.body).weight(.semibold))
             .tint(AndemosColors.accent)
         }
     }
@@ -385,10 +385,10 @@ struct ParishView: View {
                     let isStaffPost = posted.contains { $0.id == schedule.id }
                     VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                         Label(schedule.kind.title, systemImage: scheduleSymbol(schedule.kind))
-                            .font(.body.weight(.semibold))
+                            .font(.andemos(.body).weight(.semibold))
 
                         Text("\(schedule.dayDescription) · \(schedule.timeDescription)")
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .fixedSize(horizontal: false, vertical: true)
 
                         // Only when it matters: a traveller needs to know the
@@ -402,7 +402,7 @@ struct ParishView: View {
                             VerificationBadge(level: schedule.verification)
                         }
                         if isStaffPost, let note = schedule.sourceNote {
-                            Text(note).font(.caption).foregroundStyle(.secondary)
+                            Text(note).font(.andemos(.caption)).foregroundStyle(.secondary)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -428,7 +428,7 @@ struct ParishView: View {
                     isPostingTimes = true
                 } label: {
                     Label("Parish staff? Post your times", systemImage: "square.and.pencil")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                 }
                 .accessibilityIdentifier("parish.postTimes")
             }

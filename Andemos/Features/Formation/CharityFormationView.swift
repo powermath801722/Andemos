@@ -90,18 +90,18 @@ struct CharityFormationView: View {
                 ForEach(Array(works.enumerated()), id: \.element.id) { offset, work in
                     ShelfCard(width: 230, tint: theme.tint) {
                         Text("\(offset + 1)")
-                            .font(.system(.title2, design: .serif).weight(.semibold))
+                            .font(.andemosSerif(.title2).weight(.semibold))
                             .foregroundStyle(.white)
                             .frame(width: 40, height: 40)
                             .background(LinearGradient(colors: theme.heroColors, startPoint: .top, endPoint: .bottom), in: Circle())
-                        Text(work.title).font(.headline)
+                        Text(work.title).font(.andemos(.headline))
                         Text(work.example)
-                            .font(.subheadline)
+                            .font(.andemos(.subheadline))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         if let scripture = work.scripture {
                             Label(scripture, systemImage: "book")
-                                .font(.caption.weight(.semibold))
+                                .font(.andemos(.caption).weight(.semibold))
                                 .foregroundStyle(theme.tint)
                         }
                     }
@@ -131,7 +131,7 @@ struct CharityFormationView: View {
                 OrganizationDirectoryView(area: .charity, theme: theme)
             } label: {
                 Label("Search all \(organizations.count) charities", systemImage: "magnifyingglass")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.standard)
                     .background(theme.tint, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
@@ -165,7 +165,7 @@ struct SocialTeachingThemeView: View {
             HStack(alignment: .top, spacing: AndemosSpacing.medium) {
                 Capsule().fill(theme.tint).frame(width: 4)
                 Text(item.summary)
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
             }
 

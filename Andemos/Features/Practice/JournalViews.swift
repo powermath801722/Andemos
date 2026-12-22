@@ -25,7 +25,7 @@ struct JournalView: View {
             Section {
                 HStack(spacing: AndemosSpacing.medium) {
                     Image(systemName: "lock.fill")
-                        .font(.title3)
+                        .font(.andemos(.title3))
                         .foregroundStyle(AndemosColors.success)
                     Text("Only you can read your journal.")
                         .andemosSupporting()
@@ -46,10 +46,10 @@ struct JournalView: View {
                         ForEach(group.entries) { entry in
                             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                                 Text(entry.createdAt.formatted(.dateTime.weekday(.wide).day().hour().minute()))
-                                    .font(.caption.weight(.semibold))
+                                    .font(.andemos(.caption).weight(.semibold))
                                     .foregroundStyle(AndemosColors.mutedText)
                                 Text(entry.body)
-                                    .font(.system(.body, design: .serif))
+                                    .font(.andemosSerif(.body))
                                     .fixedSize(horizontal: false, vertical: true)
                                     .textSelection(.enabled)
                             }
@@ -151,7 +151,7 @@ struct IntentionsView: View {
                         .onSubmit(add)
                     Button("Add", systemImage: "plus.circle.fill", action: add)
                         .labelStyle(.iconOnly)
-                        .font(.title2)
+                        .font(.andemos(.title2))
                         .tint(FormationTheme.charity.tint)
                         // Borderless, so only the icon is the button. Without
                         // it the whole row becomes the (disabled) Add button
@@ -219,7 +219,7 @@ struct IntentionsView: View {
                 // A votive candle burns for each open intention; once it is
                 // answered, it becomes a heart of thanksgiving.
                 Image(systemName: intention.isAnswered ? "heart.circle.fill" : "flame.fill")
-                    .font(.title3)
+                    .font(.andemos(.title3))
                     .foregroundStyle(intention.isAnswered ? FormationTheme.charity.tint : LiturgicalTheme.haloGold)
                     // Held still under UI tests, which wait for the app to idle.
                     .symbolEffect(.breathe, isActive: !intention.isAnswered && !Self.isUITesting)
@@ -232,7 +232,7 @@ struct IntentionsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     Text(intention.answeredAt.map { "Thanks given \($0.formatted(date: .abbreviated, time: .omitted))" }
                          ?? "Since \(intention.createdAt.formatted(date: .abbreviated, time: .omitted))")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -264,7 +264,7 @@ struct PracticeSuggestionsView: View {
         FormationPage(title: "Suggestions") {
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("Practices to try")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                 Text("From the study pages and the saints. Add what fits.")
                     .andemosSupporting()

@@ -38,7 +38,7 @@ struct AndemosPrimaryButton: View {
                     Image(systemName: systemImage)
                 }
             }
-            .font(.body.weight(.semibold))
+            .font(.andemos(.body).weight(.semibold))
             .frame(maxWidth: .infinity)
             .padding(.vertical, AndemosSpacing.xSmall)
             .foregroundStyle(AndemosColors.onAccent)
@@ -70,7 +70,7 @@ struct VerificationBadge: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
             Label(level.displayLabel, systemImage: level.symbolName)
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .foregroundStyle(tint)
 
             if showsExplanation {
@@ -107,7 +107,7 @@ struct PracticeRow: View {
                         ? "checkmark.circle.fill"
                         : "circle"
                 )
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(
                     practice.isCompleted ? AndemosColors.success : AndemosColors.mutedInk
                 )
@@ -120,12 +120,12 @@ struct PracticeRow: View {
 
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text(practice.habit.title)
-                        .font(.body.weight(.medium))
+                        .font(.andemos(.body).weight(.medium))
                         .foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
 
                     Text(practice.habit.detail)
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -134,7 +134,7 @@ struct PracticeRow: View {
 
                 if practice.isCompleted {
                     Text("Recorded")
-                        .font(.caption.weight(.medium))
+                        .font(.andemos(.caption).weight(.medium))
                         .foregroundStyle(AndemosColors.success)
                 }
             }
@@ -184,25 +184,25 @@ struct FundingCard: View {
         AndemosCard {
             HStack(alignment: .firstTextBaseline) {
                 Label(request.scope.title, systemImage: request.scope.symbolName)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .textCase(nil)
                     .foregroundStyle(AndemosColors.mutedText)
                 Spacer()
                 Text(request.status.title)
-                    .font(.caption.weight(.medium))
+                    .font(.andemos(.caption).weight(.medium))
                     .foregroundStyle(request.status == .funded ? AndemosColors.success : .secondary)
             }
 
             Text(request.title).andemosHeadline()
 
             Label(request.organizationName, systemImage: "building.2")
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .foregroundStyle(.secondary)
 
             // The card is a glance; the fee, beneficiaries, and what happens
             // when it is funded are on the details page.
             Text(request.summary)
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
 
@@ -214,12 +214,12 @@ struct FundingCard: View {
                             currencyCode: request.currencyCode
                         )
                     )
-                    .font(.title2.weight(.semibold))
+                    .font(.andemos(.title2).weight(.semibold))
 
                     Text(
                         "of \(MoneyFormatter.string(cents: request.goalCents, currencyCode: request.currencyCode))"
                     )
-                    .font(.subheadline)
+                    .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
                 }
 
@@ -229,17 +229,17 @@ struct FundingCard: View {
                 Text(
                     "\(MoneyFormatter.string(cents: request.remainingCents, currencyCode: request.currencyCode)) remaining"
                 )
-                .font(.subheadline.weight(.medium))
+                .font(.andemos(.subheadline).weight(.medium))
             }
             .accessibilityElement(children: .combine)
 
             Label(deadlineText, systemImage: "calendar")
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
 
             if let onOpenDetails {
                 Button("See details", action: onOpenDetails)
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .tint(AndemosColors.accent)
             }
         }
@@ -267,7 +267,7 @@ struct AndemosPlaceholderRow: View {
             Label(title, systemImage: systemImage)
             if let detail {
                 Text(detail)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -538,7 +538,7 @@ struct SettingsRowLabel: View {
                 .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
                 Text(subtitle)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

@@ -44,15 +44,15 @@ struct PrototypeTestingView: View {
                     ForEach(store.insights) { insight in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
-                                Text(insight.category.title).font(.headline)
+                                Text(insight.category.title).font(.andemos(.headline))
                                 Spacer()
                                 Text("\(insight.count)")
-                                    .font(.headline.monospacedDigit())
+                                    .font(.andemos(.headline).monospacedDigit())
                                     .foregroundStyle(AndemosColors.accent)
                             }
-                            Text(insight.category.meaning).font(.caption).foregroundStyle(.secondary)
+                            Text(insight.category.meaning).font(.andemos(.caption)).foregroundStyle(.secondary)
                             Text("In \(insight.areas.map(\.title).formatted(.list(type: .and))) · Revisit: \(insight.category.phaseToRevisit)")
-                                .font(.caption)
+                                .font(.andemos(.caption))
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -138,7 +138,7 @@ struct PrototypeTestingView: View {
             SettingsIcon(symbol: summary.area.symbolName)
             VStack(alignment: .leading, spacing: 2) {
                 Text(summary.area.title)
-                Text(summaryDetail(summary)).font(.caption).foregroundStyle(.secondary)
+                Text(summaryDetail(summary)).font(.andemos(.caption)).foregroundStyle(.secondary)
             }
             Spacer()
             // A word as well as a color, so meaning never rests on color
@@ -147,7 +147,7 @@ struct PrototypeTestingView: View {
                 Label(summary.meetsValidationBar ? "Passed" : "In progress",
                       systemImage: summary.meetsValidationBar ? "checkmark.seal.fill" : "circle.dashed")
                     .labelStyle(.titleAndIcon)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(summary.meetsValidationBar ? AndemosColors.success : .secondary)
             }
         }
@@ -179,14 +179,14 @@ struct PrototypeTaskView: View {
         List {
             Section {
                 Text(area.testTask)
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
             } header: {
                 Text("Read this to your tester")
             }
 
             Section {
-                Text(area.expectedSteps).font(.callout)
+                Text(area.expectedSteps).font(.andemos(.callout))
             } header: {
                 Text("What success looks like")
             } footer: {
@@ -200,7 +200,7 @@ struct PrototypeTaskView: View {
                     startTask()
                 } label: {
                     Label("Start: go to \(area.startingPlaceTitle)", systemImage: "play.circle.fill")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                 }
                 .accessibilityIdentifier("testing.start")
 
@@ -250,9 +250,9 @@ struct PrototypeTaskView: View {
             HStack {
                 Label(response.completedTask ? "Finished without help" : "Needed help",
                       systemImage: response.completedTask ? "checkmark.circle" : "xmark.circle")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                 Spacer()
-                Text("Ease \(response.ease)/5").font(.caption.monospacedDigit())
+                Text("Ease \(response.ease)/5").font(.andemos(.caption).monospacedDigit())
             }
             Text([
                 response.hesitated ? String(localized: "Hesitated") : nil,
@@ -260,10 +260,10 @@ struct PrototypeTaskView: View {
                 response.colorShown.title,
                 response.recordedAt.formatted(date: .abbreviated, time: .shortened)
             ].compactMap(\.self).joined(separator: " · "))
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
             if !response.note.isEmpty {
-                Text(response.note).font(.callout)
+                Text(response.note).font(.andemos(.callout))
             }
         }
         .accessibilityElement(children: .combine)

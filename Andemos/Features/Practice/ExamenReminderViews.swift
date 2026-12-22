@@ -25,10 +25,10 @@ struct ExamenReminderRow: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Examen reminder")
-                                .font(.body.weight(.medium))
+                                .font(.andemos(.body).weight(.medium))
                                 .foregroundStyle(.primary)
                             Text("\(time.repeatDescription) · \(Self.timeText(minutes: time.minutes))")
-                                .font(.footnote)
+                                .font(.andemos(.footnote))
                                 .foregroundStyle(.secondary)
                         }
                         .fixedSize(horizontal: false, vertical: true)
@@ -59,7 +59,7 @@ struct ExamenReminderRow: View {
 
             if isDenied {
                 Label("Notifications are off for Andemos. Turn them on in the Settings app.", systemImage: "bell.slash")
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(AndemosColors.warning)
             }
         }

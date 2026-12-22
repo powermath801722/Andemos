@@ -296,7 +296,7 @@ nonisolated struct FeastMarker: View {
                     )
                 }
             Text("\(day.plainRankTitle) · \(day.color.vestmentPhrase)")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(.secondary)
         }
         .padding(.horizontal, AndemosSpacing.medium)
@@ -325,7 +325,7 @@ nonisolated struct PenitentialObservanceNote: View {
             let theme = LiturgicalTheme.resolve(day.color)
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Label(observance, systemImage: "circle.lefthalf.filled")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(theme.accent)
                 Text(explanation).andemosSupporting()
                 Text(FastingGuidance.disclosure).andemosDisclosure()

@@ -177,7 +177,7 @@ struct FormationHero: View {
     var body: some View {
         HStack(alignment: .center, spacing: AndemosSpacing.medium) {
             Image(systemName: theme.symbol)
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(.white)
                 .frame(width: 38, height: 38)
                 .background(.white.opacity(0.16), in: Circle())
@@ -185,10 +185,10 @@ struct FormationHero: View {
 
             VStack(alignment: .leading, spacing: 0) {
                 Text(title ?? theme.title)
-                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title3).weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
                 Text(tagline ?? theme.subtitle)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .opacity(0.9)
                     // Wraps in full: a tagline cut short at large sizes
                     // loses the very words that explain the theme.
@@ -229,7 +229,7 @@ struct FormationDetailHeader: View {
                         )
                     )
                 Image(systemName: symbol ?? theme.symbol)
-                    .font(.body.weight(.medium))
+                    .font(.andemos(.body).weight(.medium))
                     .foregroundStyle(.white)
                     .offset(y: 4)
             }
@@ -238,11 +238,11 @@ struct FormationDetailHeader: View {
 
             VStack(alignment: .leading, spacing: 0) {
                 Text(title)
-                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title3).weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
                 if let subtitle {
                     Text(subtitle)
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         // Never cut short: at large sizes the line wraps.
                         .fixedSize(horizontal: false, vertical: true)
@@ -330,7 +330,7 @@ struct StudyBlock<Content: View>: View {
                     Text(eyebrow).andemosEyebrow()
                 }
                 Text(title)
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Capsule()
@@ -368,7 +368,7 @@ struct StudyParagraphs: View {
                     withAnimation(.easeInOut(duration: 0.2)) { isExpanded.toggle() }
                 } label: {
                     Label(isExpanded ? "Show less" : "Read more", systemImage: isExpanded ? "chevron.up" : "chevron.down")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(AndemosColors.accent)
@@ -419,11 +419,11 @@ struct CitationLabel: View {
             Label(text, systemImage: "book.closed")
             if showsMenuHint {
                 Image(systemName: "arrow.up.right")
-                    .font(.caption2.weight(.bold))
+                    .font(.andemos(.caption2).weight(.bold))
                     .accessibilityHidden(true)
             }
         }
-        .font(.footnote.weight(.medium))
+        .font(.andemos(.footnote).weight(.medium))
         .foregroundStyle(showsMenuHint ? AndemosColors.accent : AndemosColors.mutedText)
         .padding(.horizontal, AndemosSpacing.medium)
         .padding(.vertical, AndemosSpacing.xSmall + 2)
@@ -514,17 +514,17 @@ struct ExpandableStudySection: View {
                 HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.medium) {
                     if let index {
                         Text(String(format: "%02d", index))
-                            .font(.caption.weight(.bold))
+                            .font(.andemos(.caption).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(tint)
                     }
                     Text(section.title)
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: AndemosSpacing.small)
                     Image(systemName: "chevron.down")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(isExpanded ? 180 : 0))
                         .accessibilityHidden(true)
@@ -577,7 +577,7 @@ struct NumberedSteps: View {
                 HStack(alignment: .top, spacing: AndemosSpacing.standard) {
                     VStack(spacing: 0) {
                         Text("\(offset + 1)")
-                            .font(.subheadline.weight(.bold))
+                            .font(.andemos(.subheadline).weight(.bold))
                             .monospacedDigit()
                             .foregroundStyle(.white)
                             // Capped, so the number always fits its circle.
@@ -595,11 +595,11 @@ struct NumberedSteps: View {
 
                     VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                         Text(step.title)
-                            .font(.body.weight(.semibold))
+                            .font(.andemos(.body).weight(.semibold))
                             .fixedSize(horizontal: false, vertical: true)
                         ForEach(Array(step.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                             Text(paragraph)
-                                .font(.subheadline)
+                                .font(.andemos(.subheadline))
                                 .foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -625,11 +625,11 @@ struct StatTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
             Text(value)
-                .font(.system(.title, design: .serif).weight(.semibold))
+                .font(.andemosSerif(.title).weight(.semibold))
                 .foregroundStyle(tint)
                 .monospacedDigit()
             Text(label)
-                .font(.caption.weight(.medium))
+                .font(.andemos(.caption).weight(.medium))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -729,9 +729,9 @@ struct FormationChip: View {
     var body: some View {
         HStack(spacing: AndemosSpacing.xSmall) {
             if let symbol {
-                Image(systemName: symbol).font(.caption)
+                Image(systemName: symbol).font(.andemos(.caption))
             }
-            Text(text).font(.footnote.weight(.medium))
+            Text(text).font(.andemos(.footnote).weight(.medium))
         }
         .padding(.horizontal, AndemosSpacing.medium)
         .padding(.vertical, AndemosSpacing.small - 2)
@@ -888,17 +888,17 @@ private struct FlipStudyCard: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack {
                 Text(isAnswer ? "Answer" : "Question")
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .textCase(nil)
                 Spacer()
                 Text("\(position) / \(total)")
-                    .font(.caption.weight(.medium))
+                    .font(.andemos(.caption).weight(.medium))
                     .monospacedDigit()
             }
             .foregroundStyle(isAnswer ? Color.white.opacity(0.85) : AndemosColors.mutedText)
 
             Text(isAnswer ? card.answer : card.question)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(isAnswer ? Color.white : Color.primary)
 
@@ -906,11 +906,11 @@ private struct FlipStudyCard: View {
 
             if isAnswer {
                 Label(card.citation, systemImage: "book.closed")
-                    .font(.footnote.weight(.medium))
+                    .font(.andemos(.footnote).weight(.medium))
                     .foregroundStyle(.white.opacity(0.85))
             } else {
                 Label("Tap to reveal", systemImage: "hand.tap")
-                    .font(.footnote.weight(.medium))
+                    .font(.andemos(.footnote).weight(.medium))
                     .foregroundStyle(tint)
             }
         }
@@ -942,7 +942,7 @@ struct StudySourcesList: View {
                 LibraryView()
             } label: {
                 Label("Every source, in the Library", systemImage: "books.vertical")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(AndemosColors.accent)
             }
             .accessibilityIdentifier("sources.library")
@@ -979,18 +979,18 @@ struct StudySourcesList: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Text(source.detail)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
             }
             Spacer(minLength: 0)
             if isLink {
                 Image(systemName: "doc.text")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
             }
@@ -1014,19 +1014,19 @@ struct ScripturePassageList: View {
                 } label: {
                     ShelfCard(width: 220, tint: tint) {
                         Text(passage.reference)
-                            .font(.caption.weight(.bold))
+                            .font(.andemos(.caption).weight(.bold))
                             .foregroundStyle(tint)
                         Text(passage.title)
-                            .font(.system(.headline, design: .serif))
+                            .font(.andemosSerif(.headline))
                             .foregroundStyle(.primary)
                             .multilineTextAlignment(.leading)
                         Text(passage.note)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                         Label("Pray with it", systemImage: "text.book.closed")
-                            .font(.caption.weight(.semibold))
+                            .font(.andemos(.caption).weight(.semibold))
                             .foregroundStyle(tint)
                     }
                 }
@@ -1064,16 +1064,16 @@ struct SuggestedPracticeList: View {
 
                 HStack(alignment: .center, spacing: AndemosSpacing.medium) {
                     Image(systemName: practice.category.symbolName)
-                        .font(.body)
+                        .font(.andemos(.body))
                         .foregroundStyle(tint)
                         .frame(width: 36, height: 36)
                         .background(tint.opacity(0.1), in: Circle())
                         .accessibilityHidden(true)
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(practice.title).font(.subheadline.weight(.semibold))
+                        Text(practice.title).font(.andemos(.subheadline).weight(.semibold))
                         Text(practice.detail)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -1083,14 +1083,14 @@ struct SuggestedPracticeList: View {
                     if appEnvironment != nil {
                         if isInRule {
                             Label("Added", systemImage: "checkmark")
-                                .font(.footnote.weight(.semibold))
+                                .font(.andemos(.footnote).weight(.semibold))
                                 .foregroundStyle(AndemosColors.success)
                         } else {
                             Button {
                                 add(practice)
                             } label: {
                                 Label("Add", systemImage: "plus")
-                                    .font(.footnote.weight(.semibold))
+                                    .font(.andemos(.footnote).weight(.semibold))
                             }
                             .buttonStyle(.bordered)
                             .tint(tint)
@@ -1172,7 +1172,7 @@ struct FormationLinkRow: View {
 
     private var icon: some View {
         Image(systemName: symbol)
-            .font(.body.weight(.medium))
+            .font(.andemos(.body).weight(.medium))
             .foregroundStyle(tint)
             .frame(width: 40, height: 40)
             .background(tint.opacity(0.1), in: RoundedRectangle(cornerRadius: AndemosRadius.small - 2))
@@ -1183,13 +1183,13 @@ struct FormationLinkRow: View {
     private var labels: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.body.weight(.semibold))
+                .font(.andemos(.body).weight(.semibold))
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail {
                 Text(detail)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1201,12 +1201,12 @@ struct FormationLinkRow: View {
     private var accessories: some View {
         if let trailing {
             Text(trailing)
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(tint)
                 .fixedSize()
         }
         Image(systemName: "chevron.right")
-            .font(.footnote.weight(.semibold))
+            .font(.andemos(.footnote).weight(.semibold))
             .foregroundStyle(.tertiary)
             .accessibilityHidden(true)
     }

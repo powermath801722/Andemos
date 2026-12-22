@@ -261,7 +261,7 @@ struct CalendarSettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Move solemnities to Sunday")
                             Text("Epiphany, Ascension, and Corpus Christi")
-                                .font(.caption)
+                                .font(.andemos(.caption))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -280,7 +280,7 @@ struct CalendarSettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Match the Home Screen icon to the day")
                         Text("Changes with the season")
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -289,7 +289,7 @@ struct CalendarSettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Seasonal drawings")
                         Text("A faint drawing for each season")
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -368,7 +368,7 @@ struct PrivacySettingsView: View {
                         Label("Share export", systemImage: "square.and.arrow.up")
                     }
                     Text("Ready to save or share.")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                 } else {
                     Button("Export my data", systemImage: "doc.text") {
@@ -440,7 +440,7 @@ struct AboutSettingsView: View {
                         Link(destination: url) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(source.title)
-                                Text(source.detail).font(.caption).foregroundStyle(.secondary)
+                                Text(source.detail).font(.andemos(.caption)).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -502,7 +502,7 @@ struct PrayerTimesView: View {
                         isAdding = true
                     } label: {
                         Label("New reminder", systemImage: "plus.circle.fill")
-                            .font(.body.weight(.semibold))
+                            .font(.andemos(.body).weight(.semibold))
                     }
                     .accessibilityIdentifier("prayerTimes.add")
                 } footer: {
@@ -512,7 +512,7 @@ struct PrayerTimesView: View {
 
             if isDenied {
                 Label("Notifications are off for Andemos. Turn them on in the Settings app.", systemImage: "bell.slash")
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(AndemosColors.warning)
             }
         }
@@ -558,7 +558,7 @@ struct PrayerTimesView: View {
             } label: {
                 HStack(spacing: AndemosSpacing.medium) {
                     Image(systemName: value.prayer.symbolName)
-                        .font(.body)
+                        .font(.andemos(.body))
                         .foregroundStyle(value.isOn ? AndemosColors.accent : .secondary)
                         .frame(width: 34, height: 34)
                         .background((value.isOn ? AndemosColors.accent : Color.secondary).opacity(0.12), in: Circle())
@@ -568,7 +568,7 @@ struct PrayerTimesView: View {
                             .foregroundStyle(value.isOn ? Color.primary : Color.secondary)
                             .multilineTextAlignment(.leading)
                         Text("\(value.repeatDescription) · \(Self.clock(value))")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 0)
@@ -696,7 +696,7 @@ private struct PrayerTimeEditor: View {
                                     if isOn { weekdays.remove(weekday) } else { weekdays.insert(weekday) }
                                 } label: {
                                     Text(Calendar.current.veryShortWeekdaySymbols[weekday - 1])
-                                        .font(.subheadline.weight(.semibold))
+                                        .font(.andemos(.subheadline).weight(.semibold))
                                         .frame(width: 36, height: 36)
                                         .foregroundStyle(isOn ? AndemosColors.onAccent : AndemosColors.accent)
                                         .background(isOn ? AndemosColors.accent : AndemosColors.accent.opacity(0.1), in: Circle())

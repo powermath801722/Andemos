@@ -247,10 +247,10 @@ struct PracticeView: View {
                     .rotationEffect(.degrees(-90))
                 VStack(spacing: 0) {
                     Text("\(done)")
-                        .font(.system(.title, design: .serif).weight(.semibold))
+                        .font(.andemosSerif(.title).weight(.semibold))
                         .monospacedDigit()
                     Text("of \(total)")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                 }
                 // Capped to fit inside the ring; VoiceOver reads it in full.
@@ -264,7 +264,7 @@ struct PracticeView: View {
                 Text(today.formatted(.dateTime.weekday(.wide).month(.wide).day()))
                     .andemosEyebrow()
                 Text(done == total && total > 0 ? "Everything you chose, recorded." : "Your rule of life today")
-                    .font(.system(.headline, design: .serif))
+                    .font(.andemosSerif(.headline))
                     .fixedSize(horizontal: false, vertical: true)
                 // A summary, so it reads as text — not chips that look tappable.
                 Text(PracticeCategory.allCases
@@ -274,12 +274,12 @@ struct PracticeView: View {
                         return "\(category.title) \(items.count(where: \.isCompleted))/\(items.count)"
                     }
                     .joined(separator: " · "))
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if preferences.effectivelyShowsStreaks, streak > 0 {
                     Label("\(streak)-day rhythm", systemImage: "calendar.badge.checkmark")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(AndemosColors.success)
                 }
             }
@@ -307,10 +307,10 @@ struct PracticeView: View {
                     }
                     .frame(width: 22, height: 60)
                     Text(day.date.formatted(.dateTime.weekday(.narrow)))
-                        .font(.caption2.weight(isToday ? .bold : .regular))
+                        .font(.andemos(.caption2).weight(isToday ? .bold : .regular))
                         .foregroundStyle(isToday ? .primary : .secondary)
                     Text("\(day.recordedCount)")
-                        .font(.caption2)
+                        .font(.andemos(.caption2))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                 }
@@ -338,8 +338,8 @@ struct PracticeView: View {
                 .frame(width: 32, height: 32)
                 .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.body.weight(.medium))
-                Text(detail).font(.footnote).foregroundStyle(.secondary)
+                Text(title).font(.andemos(.body).weight(.medium))
+                Text(detail).font(.andemos(.footnote)).foregroundStyle(.secondary)
             }
         }
     }

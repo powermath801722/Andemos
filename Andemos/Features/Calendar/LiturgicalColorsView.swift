@@ -19,7 +19,7 @@ struct LiturgicalColorsView: View {
         FormationPage(title: "Liturgical colors") {
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                 Text("Why the colors change")
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .fixedSize(horizontal: false, vertical: true)
                 Text("The color of the priest’s vestments tells the faithful, before a word is spoken, what the Church is celebrating and how — in waiting, in sorrow, or in joy.")
                     .andemosSupporting()
@@ -69,12 +69,12 @@ struct LiturgicalColorsView: View {
         return VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text(previewedOccasion == nil ? "Today" : "Today, outside the preview").andemosEyebrow()
             Text(LiturgicalColorGuide.name(of: day.color))
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
             Text(LiturgicalColorGuide.reason(for: day))
-                .font(.body)
+                .font(.andemos(.body))
                 .fixedSize(horizontal: false, vertical: true)
             Text(day.occasion.artworkDescription)
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .opacity(0.85)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -99,13 +99,13 @@ struct LiturgicalColorsView: View {
                     }
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(note.name).font(.system(.title3, design: .serif))
-                    Text(note.signifies).font(.subheadline).foregroundStyle(.secondary)
+                    Text(note.name).font(.andemosSerif(.title3))
+                    Text(note.signifies).font(.andemos(.subheadline)).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-                Text("Worn").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text("Worn").font(.andemos(.caption).weight(.semibold)).foregroundStyle(.secondary)
                 StudyBulletList(items: note.worn, tint: theme.accent)
             }
             Text(note.why)

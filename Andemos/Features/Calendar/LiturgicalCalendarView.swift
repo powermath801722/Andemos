@@ -129,17 +129,17 @@ struct LiturgicalCalendarView: View {
                 // Always one line: a long month shrinks a little rather
                 // than breaking as "No-vember" when Today appears.
                 Text(displayedMonth.formatted(.dateTime.month(.wide)))
-                    .font(.system(.title, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title).weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text(displayedMonth.formatted(.dateTime.year()))
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .foregroundStyle(AndemosColors.accent)
                     .lineLimit(1)
                     .fixedSize()
                 Image(systemName: "chevron.down")
-                    .font(.footnote.weight(.bold))
+                    .font(.andemos(.footnote).weight(.bold))
                     .foregroundStyle(.secondary)
             }
         }
@@ -152,7 +152,7 @@ struct LiturgicalCalendarView: View {
         if !gregorian.isDate(displayedMonth, equalTo: Date(), toGranularity: .month)
             || !gregorian.isDateInToday(selectedDate) {
             Button("Today") { show(Date(), selecting: true) }
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .lineLimit(1)
                 .fixedSize()
                 .buttonStyle(.bordered)
@@ -184,7 +184,7 @@ struct LiturgicalCalendarView: View {
         HStack(spacing: 0) {
             ForEach(Array(MonthGrid.weekdaySymbols(gregorian).enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)
             }
@@ -241,7 +241,7 @@ struct LiturgicalCalendarView: View {
                         .frame(width: 7, height: 7)
                     Text("Dot — a saint or feast · Star — a solemnity · Ring — optional")
                 }
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(.secondary)
             }
         }
@@ -261,7 +261,7 @@ struct LiturgicalCalendarView: View {
                 }
             Text(title)
         }
-        .font(.caption.weight(.semibold))
+        .font(.andemos(.caption).weight(.semibold))
         .foregroundStyle(.secondary)
     }
 
@@ -272,16 +272,16 @@ struct LiturgicalCalendarView: View {
                 .foregroundStyle(AndemosColors.accent)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Visiting \(visit.name)").font(.subheadline.weight(.semibold))
+                Text("Visiting \(visit.name)").font(.andemos(.subheadline).weight(.semibold))
                 if let until = environment.visitingUntil {
                     Text("Until \(until.formatted(.dateTime.month(.abbreviated).day()))")
-                        .font(.caption)
+                        .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                 }
             }
             Spacer()
             Button("Back to \(environment.homeCalendar.name)") { environment.endCalendarVisit() }
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .buttonStyle(.bordered)
         }
         .padding(AndemosSpacing.medium)
@@ -294,16 +294,16 @@ struct LiturgicalCalendarView: View {
         let coverage = PublishedCalendars.usccb
         if environment.nationalCalendar.id != NationalCalendar.unitedStates.id {
             Label(CalendarSettingsView.sourceLine(for: environment.nationalCalendar), systemImage: "globe")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
         } else if coverage.contains(displayedMonth) {
             Label("Checked day by day against the \(coverage.publisher)’s calendar.", systemImage: "checkmark.seal")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
         } else {
             // How far the published calendar reaches is in the info sheet.
             Label("Worked out from the Church’s rules.", systemImage: "function")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(.secondary)
         }
     }
@@ -332,7 +332,7 @@ struct LiturgicalCalendarView: View {
             HStack(alignment: .firstTextBaseline) {
                 // Wraps at large sizes rather than shrinking or truncating.
                 Text(day.date.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                    .font(.headline)
+                    .font(.andemos(.headline))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: AndemosSpacing.small)
                 Circle()
@@ -347,11 +347,11 @@ struct LiturgicalCalendarView: View {
             }
             if !titleIsACelebration {
                 Text(day.title)
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text("\(day.plainRankTitle) · \(day.color.vestmentPhrase) · \(day.seasonLine)")
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -451,7 +451,7 @@ struct LiturgicalCalendarView: View {
                 }
                 if rememberedFeasts.isDenied {
                     Label("Notifications are off for Andemos. Turn them on in the Settings app.", systemImage: "bell.slash")
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(AndemosColors.warning)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -514,11 +514,11 @@ struct LiturgicalCalendarView: View {
                                         .overlay { Circle().strokeBorder(LiturgicalTheme.haloGold, lineWidth: dotTheme.vestmentNeedsOutline ? 1 : 0) }
                                         .frame(width: 10, height: 10)
                                     Text(entry.0)
-                                        .font(.subheadline.weight(isPast ? .regular : .semibold))
+                                        .font(.andemos(.subheadline).weight(isPast ? .regular : .semibold))
                                         .foregroundStyle(.primary)
                                     Spacer()
                                     Text(date.formatted(.dateTime.month(.abbreviated).day().year()))
-                                        .font(.subheadline)
+                                        .font(.andemos(.subheadline))
                                         .monospacedDigit()
                                         .foregroundStyle(.secondary)
                                 }
@@ -566,16 +566,16 @@ struct LiturgicalCalendarView: View {
                             }
                         }
                         Text(season.title)
-                            .font(.system(.headline, design: .serif))
+                            .font(.andemosSerif(.headline))
                             .fixedSize(horizontal: false, vertical: true)
                         Text(season.character)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                         // The Triduum is white but for Good Friday, which is red.
                         Text(season == .paschalTriduum ? String(localized: "White · red on Good Friday") : season.defaultColor.title)
-                            .font(.caption.weight(.semibold))
+                            .font(.andemos(.caption).weight(.semibold))
                             .foregroundStyle(theme.accent)
                     }
                     .padding(AndemosSpacing.medium)
@@ -609,10 +609,10 @@ struct LiturgicalCalendarView: View {
                             }
                             .accessibilityHidden(true)
                         Text(note.name)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                             .fixedSize(horizontal: false, vertical: true)
                         Text(note.signifies)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
@@ -913,7 +913,7 @@ struct LiturgicalDayHero: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             HStack {
                 Text(day.seasonLine)
-                    .font(.caption.weight(.semibold))
+                    .font(.andemos(.caption).weight(.semibold))
                     .textCase(nil)
                     .opacity(0.85)
                 Spacer()
@@ -921,11 +921,11 @@ struct LiturgicalDayHero: View {
                     .foregroundStyle(LiturgicalTheme.haloGold)
             }
             Text(day.title)
-                .font(.system(.title, design: .serif))
+                .font(.andemosSerif(.title))
                 .fixedSize(horizontal: false, vertical: true)
             if day.rank >= .memorial, day.rank != .sunday {
                 Text(day.plainRankTitle)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .opacity(0.9)
             }
             // The dot wears the vestment color itself — white with a gold
@@ -942,10 +942,10 @@ struct LiturgicalDayHero: View {
                     }
                     .frame(width: 10, height: 10)
             }
-            .font(.footnote)
+            .font(.andemos(.footnote))
             .opacity(0.85)
             Text(day.season.character)
-                .font(.system(.subheadline, design: .serif).italic())
+                .font(.andemosSerif(.subheadline).italic())
                 .opacity(0.9)
                 .padding(.top, AndemosSpacing.xSmall)
         }
@@ -1005,10 +1005,10 @@ struct CelebrationRow: View {
         if let date {
             VStack(spacing: 0) {
                 Text(date.formatted(.dateTime.month(.abbreviated)))
-                    .font(.caption2.weight(.bold))
+                    .font(.andemos(.caption2).weight(.bold))
                     .textCase(nil)
                 Text(date.formatted(.dateTime.day()))
-                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .font(.andemosSerif(.title3).weight(.semibold))
             }
             .foregroundStyle(theme.onEmphasisSurface)
             // A minimum, so large text grows the badge instead of
@@ -1032,14 +1032,14 @@ struct CelebrationRow: View {
     private var labels: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(celebration.displayTitle)
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
             Text(celebration.plainRankTitle)
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .foregroundStyle(theme.accent)
             Text(celebration.summary)
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
                 // Always in full: each summary is one sentence, and two
                 // lines cut most of them off mid-phrase.
@@ -1057,7 +1057,7 @@ struct CelebrationRow: View {
                 .accessibilityLabel("Has a saint story")
         }
         Image(systemName: "chevron.right")
-            .font(.footnote.weight(.semibold))
+            .font(.andemos(.footnote).weight(.semibold))
             .foregroundStyle(.tertiary)
             .accessibilityHidden(true)
     }
@@ -1079,14 +1079,14 @@ struct CelebrationDetailView: View {
             VStack(alignment: .leading, spacing: AndemosSpacing.large) {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(date.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                        .font(.caption.weight(.semibold))
+                        .font(.andemos(.caption).weight(.semibold))
                         .textCase(nil)
                         .opacity(0.85)
                     Text(celebration.title)
-                        .font(.system(.title, design: .serif))
+                        .font(.andemosSerif(.title))
                         .fixedSize(horizontal: false, vertical: true)
                     Text("\(celebration.plainRankTitle) · \(celebration.color.vestmentPhrase)")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .opacity(0.9)
                 }
                 .foregroundStyle(theme.onEmphasisSurface)
@@ -1098,7 +1098,7 @@ struct CelebrationDetailView: View {
 
                 if let virtue = celebration.virtue {
                     Label("Held up today: \(virtue)", systemImage: "leaf")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(theme.accent)
                 }
 

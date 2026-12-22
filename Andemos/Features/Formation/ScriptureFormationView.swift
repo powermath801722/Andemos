@@ -32,7 +32,7 @@ struct ScriptureFormationView: View {
                     ForEach(Array(ScriptureStudy.howToRead.enumerated()), id: \.offset) { offset, tip in
                         HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.medium) {
                             Text("\(offset + 1)")
-                                .font(.system(.title3, design: .serif).weight(.semibold))
+                                .font(.andemosSerif(.title3).weight(.semibold))
                                 .foregroundStyle(theme.tint)
                                 .frame(width: 22, alignment: .leading)
                             Text(tip).andemosBody()
@@ -95,7 +95,7 @@ struct ScriptureFormationView: View {
             ForEach([BibleBookGroup.Testament.old, .new], id: \.rawValue) { testament in
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(testament.rawValue)
-                        .font(.headline)
+                        .font(.andemos(.headline))
                         .foregroundStyle(theme.tint)
                         .padding(.top, AndemosSpacing.small)
                     ForEach(ScriptureStudy.bookGroups.filter { $0.testament == testament }) { group in
@@ -130,12 +130,12 @@ struct ScriptureFormationView: View {
                 ForEach(Array(ScriptureStudy.senses.enumerated()), id: \.element.id) { offset, sense in
                     ShelfCard(width: 220, tint: theme.tint) {
                         Image(systemName: symbols[offset % symbols.count])
-                            .font(.title3)
+                            .font(.andemos(.title3))
                             .foregroundStyle(theme.tint)
                         Text(sense.title.replacingOccurrences(of: "The ", with: "").capitalized)
-                            .font(.headline)
+                            .font(.andemos(.headline))
                         Text(sense.paragraphs.first ?? "")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         if let citation = sense.citation {
@@ -164,14 +164,14 @@ private struct BookGroupCard: View {
                 andemosAnimated(reduceMotion: reduceMotion) { isExpanded.toggle() }
             } label: {
                 HStack {
-                    Text(group.title).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                    Text(group.title).font(.andemos(.body).weight(.semibold)).foregroundStyle(.primary)
                     Spacer()
                     Text("\(group.books.count)")
-                        .font(.subheadline.weight(.bold))
+                        .font(.andemos(.subheadline).weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(tint)
                     Image(systemName: "chevron.down")
-                        .font(.footnote.weight(.semibold))
+                        .font(.andemos(.footnote).weight(.semibold))
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(isExpanded ? 180 : 0))
                         .accessibilityHidden(true)
@@ -228,7 +228,7 @@ private struct ReadingPlanBlock: View {
                         .stroke(theme.tint, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Text("\(done.count)/\(plan.count)")
-                        .font(.subheadline.weight(.bold))
+                        .font(.andemos(.subheadline).weight(.bold))
                         .monospacedDigit()
                 }
                 .frame(width: 72, height: 72)
@@ -249,12 +249,12 @@ private struct ReadingPlanBlock: View {
                 Button(isShowingAll ? "Show fewer" : "Show all \(plan.count) days") {
                     isShowingAll.toggle()
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .tint(theme.tint)
                 Spacer()
                 if !done.isEmpty {
                     Button("Start over", role: .destructive) { storedDays = "" }
-                        .font(.subheadline)
+                        .font(.andemos(.subheadline))
                 }
             }
         }
@@ -267,14 +267,14 @@ private struct ReadingPlanBlock: View {
             } label: {
                 HStack(spacing: AndemosSpacing.medium) {
                     Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
-                        .font(.title3)
+                        .font(.andemos(.title3))
                         .foregroundStyle(isDone ? AndemosColors.success : AndemosColors.mutedInk)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Day \(day.day) · \(day.reference)")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.andemos(.subheadline).weight(.semibold))
                             .foregroundStyle(.primary)
                         Text(day.theme)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
@@ -293,7 +293,7 @@ private struct ReadingPlanBlock: View {
                 // A labelled, full-size button rather than a small icon.
                 Link(destination: url) {
                     Text("Read")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .padding(.horizontal, AndemosSpacing.medium)
                         .frame(minHeight: 36)
                         .background(theme.tint.opacity(0.12), in: Capsule())

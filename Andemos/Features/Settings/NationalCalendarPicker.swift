@@ -97,7 +97,7 @@ struct NationalCalendarPicker: View {
                         Text(calendar.id == NationalCalendar.general.id
                              ? String(localized: "General Roman Calendar")
                              : String(localized: "\(calendar.name)’s calendar"))
-                            .font(.caption)
+                            .font(.andemos(.caption))
                             .foregroundStyle(.secondary)
                     }
                 }

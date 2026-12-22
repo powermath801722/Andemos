@@ -212,7 +212,7 @@ private struct FloatingBackButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.body.weight(.semibold))
+                .font(.andemos(.body).weight(.semibold))
                 .foregroundStyle(AndemosColors.accent)
                 .frame(width: 44, height: 44)
                 .contentShape(Circle())

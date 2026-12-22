@@ -104,15 +104,15 @@ struct VirtueFormationView: View {
     private var definitionCard: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             Image(systemName: "quote.opening")
-                .font(.title2)
+                .font(.andemos(.title2))
                 .opacity(0.6)
                 .accessibilityHidden(true)
             Text(VirtueCatalog.definitionOfVirtue)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
             Label(VirtueCatalog.definitionCitation, systemImage: "book.closed")
-                .font(.footnote.weight(.medium))
+                .font(.andemos(.footnote).weight(.medium))
                 .opacity(0.85)
         }
         .foregroundStyle(.white)
@@ -129,23 +129,23 @@ struct VirtueFormationView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             HStack(alignment: .firstTextBaseline) {
                 Text(virtue.name)
-                    .font(.system(.title, design: .serif))
+                    .font(.andemosSerif(.title))
                 Text(virtue.latinName)
-                    .font(.system(.subheadline, design: .serif).italic())
+                    .font(.andemosSerif(.subheadline).italic())
                     .foregroundStyle(.secondary)
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
             FormationChip(text: .verbatim(virtue.belongsTo ?? virtue.family.title), symbol: virtue.family.symbolName, tint: theme.tint)
             Text(virtue.definition)
-                .font(.subheadline)
+                .font(.andemos(.subheadline))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let example = virtue.examples.first {
                 Text("Today, perhaps: \(example)")
-                    .font(.subheadline.weight(.medium))
+                    .font(.andemos(.subheadline).weight(.medium))
                     .foregroundStyle(theme.tint)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -188,23 +188,23 @@ struct VirtueFormationView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             HStack(spacing: AndemosSpacing.small) {
                 Text(remedy.sin)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(AndemosColors.danger)
                 Image(systemName: "arrow.right")
-                    .font(.caption.weight(.bold))
+                    .font(.andemos(.caption).weight(.bold))
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
                 Text(virtue.name)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(theme.tint)
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }
             Text(remedy.explanation)
-                .font(.footnote)
+                .font(.andemos(.footnote))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -231,12 +231,12 @@ struct VirtueFormationView: View {
                                 .foregroundStyle(theme.tint)
                             Spacer()
                             Text("\(offset + 1) of 12")
-                                .font(.caption2.weight(.semibold))
+                                .font(.andemos(.caption2).weight(.semibold))
                                 .foregroundStyle(.secondary)
                         }
-                        Text(fruit.name).font(.system(.title3, design: .serif))
+                        Text(fruit.name).font(.andemosSerif(.title3))
                         Text(fruit.meaning)
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -253,15 +253,15 @@ struct VirtueFormationView: View {
                 ForEach(Array(VirtueCatalog.beatitudes.enumerated()), id: \.element.id) { offset, beatitude in
                     HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.medium) {
                         Text(romanNumeral(offset + 1))
-                            .font(.system(.footnote, design: .serif).weight(.bold))
+                            .font(.andemosSerif(.footnote).weight(.bold))
                             .foregroundStyle(AndemosColors.brass)
                             .frame(width: 30, alignment: .leading)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(beatitude.text)
-                                .font(.system(.body, design: .serif))
+                                .font(.andemosSerif(.body))
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(beatitude.reference)
-                                .font(.caption.weight(.semibold))
+                                .font(.andemos(.caption).weight(.semibold))
                                 .foregroundStyle(AndemosColors.mutedText)
                         }
                     }
@@ -320,7 +320,7 @@ struct VirtueFamilyView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     if let title = group.title {
                         Text(title)
-                            .font(.headline)
+                            .font(.andemos(.headline))
                             .foregroundStyle(theme.tint)
                             .padding(.top, AndemosSpacing.small)
                     }
@@ -343,7 +343,7 @@ struct VirtueLink: View {
         } label: {
             HStack(alignment: .top, spacing: AndemosSpacing.medium) {
                 Text(String(virtue.name.prefix(1)))
-                    .font(.system(.title2, design: .serif))
+                    .font(.andemosSerif(.title2))
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
                     .background(
@@ -354,20 +354,20 @@ struct VirtueLink: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.small) {
-                        Text(virtue.name).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                        Text(virtue.name).font(.andemos(.body).weight(.semibold)).foregroundStyle(.primary)
                         Text(virtue.latinName)
-                            .font(.system(.footnote, design: .serif).italic())
+                            .font(.andemosSerif(.footnote).italic())
                             .foregroundStyle(.secondary)
                     }
                     Text(virtue.definition)
-                        .font(.footnote)
+                        .font(.andemos(.footnote))
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }
@@ -408,7 +408,7 @@ struct VirtueDetailView: View {
             HStack(alignment: .top, spacing: AndemosSpacing.medium) {
                 Capsule().fill(theme.tint).frame(width: 4)
                 Text(virtue.definition)
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
@@ -427,7 +427,7 @@ struct VirtueDetailView: View {
                         ShelfCard(width: 240, tint: AndemosColors.brass, filled: true) {
                             Image(systemName: "sparkle").foregroundStyle(AndemosColors.brass)
                             Text(example)
-                                .font(.system(.body, design: .serif))
+                                .font(.andemosSerif(.body))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -442,7 +442,7 @@ struct VirtueDetailView: View {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     ForEach(remedies) { remedy in
                         Label("The tradition sets \(virtue.name.lowercased()) against \(remedy.sin.lowercased()).", systemImage: "arrow.left.arrow.right")
-                            .font(.subheadline.weight(.medium))
+                            .font(.andemos(.subheadline).weight(.medium))
                             .foregroundStyle(theme.tint)
                         Text(remedy.explanation).andemosSupporting()
                     }

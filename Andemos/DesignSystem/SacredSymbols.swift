@@ -332,7 +332,7 @@ func andemosSpring(reduceMotion: Bool, _ change: () -> Void) {
         .foregroundStyle(LiturgicalTheme.haloGold)
         ForEach([LiturgicalColor.green, .violet, .white, .red], id: \.self) { color in
             Text(verbatim: "2nd Sunday of Advent")
-                .font(.system(.title, design: .serif))
+                .font(.andemosSerif(.title))
                 .foregroundStyle(LiturgicalTheme.resolve(color).onEmphasisSurface)
                 .padding(24)
                 .frame(maxWidth: .infinity, minHeight: 110, alignment: .leading)

@@ -102,7 +102,7 @@ struct PrayerFormationView: View {
     private func rhythmRow(_ moment: PrayerRhythm, isNow: Bool) -> some View {
         HStack(spacing: AndemosSpacing.medium) {
             Image(systemName: moment.symbolName)
-                .font(.body.weight(.medium))
+                .font(.andemos(.body).weight(.medium))
                 .foregroundStyle(isNow ? Color.white : theme.tint)
                 .frame(width: 40, height: 40)
                 .background(isNow ? AnyShapeStyle(theme.tint) : AnyShapeStyle(theme.tint.opacity(0.1)), in: Circle())
@@ -113,22 +113,22 @@ struct PrayerFormationView: View {
                     Text(moment.time).andemosEyebrow(tracking: 1)
                     if isNow {
                         Text("Now")
-                            .font(.caption2.weight(.bold))
+                            .font(.andemos(.caption2).weight(.bold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 1)
                             .background(theme.tint, in: Capsule())
                     }
                 }
-                Text(moment.title).font(.body.weight(.semibold))
+                Text(moment.title).font(.andemos(.body).weight(.semibold))
                 Text(moment.detail)
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(.andemos(.footnote).weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
@@ -222,13 +222,13 @@ struct PrayerFormationView: View {
     private func expressionCard(_ section: StudySection, symbol: String) -> some View {
         HStack(alignment: .top, spacing: AndemosSpacing.standard) {
             Image(systemName: symbol)
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(theme.tint)
                 .frame(width: 44, height: 44)
                 .background(theme.tint.opacity(0.1), in: RoundedRectangle(cornerRadius: AndemosRadius.small))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: AndemosSpacing.small) {
-                Text(section.title).font(.headline)
+                Text(section.title).font(.andemos(.headline))
                 StudyParagraphs(paragraphs: section.paragraphs, citation: section.citation)
             }
         }
@@ -243,11 +243,11 @@ struct PrayerFormationView: View {
     private var battleCard: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             Label("When prayer is hard", systemImage: "cloud.sun")
-                .font(.caption.weight(.semibold))
+                .font(.andemos(.caption).weight(.semibold))
                 .textCase(nil)
                 .opacity(0.85)
             Text(PrayerStudy.battle.title)
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
             ForEach(Array(PrayerStudy.battle.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                 Text(paragraph).andemosBody()
             }
@@ -310,7 +310,7 @@ struct PrayerLibraryView: View {
                     if !prayers.isEmpty {
                         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                             Label(section.title, systemImage: section.symbolName)
-                                .font(.headline)
+                                .font(.andemos(.headline))
                                 .foregroundStyle(tint)
                             ForEach(prayers) { prayer in
                                 NavigationLink {
@@ -344,15 +344,15 @@ struct PrayerLibraryView: View {
     private func prayerRow(_ prayer: Prayer) -> some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
             HStack {
-                Text(prayer.title).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                Text(prayer.title).font(.andemos(.body).weight(.semibold)).foregroundStyle(.primary)
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.andemos(.footnote).weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }
             Text(prayer.text)
-                .font(.system(.footnote, design: .serif))
+                .font(.andemosSerif(.footnote))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
         }
@@ -389,18 +389,18 @@ struct PrayerDetailView: View {
             // A guide for parents, never a limit (Learn › Age by age).
             if let stage = FaithStage.whereOftenLearned(prayerID: prayer.id) {
                 Label("Often learned: \(stage.title), \(stage.ages).", systemImage: "figure.and.child.holdinghands")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(alignment: .leading, spacing: AndemosSpacing.standard) {
                 Image(systemName: "quote.opening")
-                    .font(.title)
+                    .font(.andemos(.title))
                     .foregroundStyle(theme.tint.opacity(0.5))
                     .accessibilityHidden(true)
                 Text(prayer.text)
-                    .font(.system(.title3, design: .serif))
+                    .font(.andemosSerif(.title3))
                     .lineSpacing(6)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
@@ -421,7 +421,7 @@ struct PrayerDetailView: View {
 
             if let source = prayer.source {
                 Label(source, systemImage: "text.book.closed")
-                    .font(.caption)
+                    .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(Text("Text from \(source)"))
@@ -429,7 +429,7 @@ struct PrayerDetailView: View {
 
             ShareLink(item: "\(prayer.title)\n\n\(prayer.text)") {
                 Label("Share this prayer", systemImage: "square.and.arrow.up")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.medium)
             }
@@ -459,9 +459,9 @@ private struct PrayerPeek: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             Text(prayer.title)
-                .font(.system(.title2, design: .serif))
+                .font(.andemosSerif(.title2))
             Text(prayer.text)
-                .font(.system(.body, design: .serif))
+                .font(.andemosSerif(.body))
                 .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -507,7 +507,7 @@ struct RosaryView: View {
                 // The argument is always a mystery-set title ("Joyful Mysteries"), so the
                 // phrase needs no plural or gender handling beyond the translator note.
                 Label(String(localized: "Pray the \(selection.title)", comment: "Rosary start button. %@ is always a mystery-set title, such as “Joyful Mysteries”."), systemImage: "play.fill")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.xSmall)
             }
@@ -520,7 +520,7 @@ struct RosaryView: View {
             VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
                 HStack {
                     Label(selection.title, systemImage: selection.symbolName)
-                        .font(.headline)
+                        .font(.andemos(.headline))
                         .foregroundStyle(theme.tint)
                     Spacer()
                     if selection == suggested {
@@ -554,16 +554,16 @@ struct RosaryView: View {
     private func mysteryRow(_ mystery: RosaryMystery, decade: Int) -> some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
             Text("\(decade)")
-                .font(.system(.title3, design: .serif).weight(.semibold))
+                .font(.andemosSerif(.title3).weight(.semibold))
                 .foregroundStyle(theme.tint)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(mystery.title).font(.body.weight(.semibold))
+                Text(mystery.title).font(.andemos(.body).weight(.semibold))
                 Text(mystery.scripture)
-                    .font(.footnote.weight(.medium))
+                    .font(.andemos(.footnote).weight(.medium))
                     .foregroundStyle(.secondary)
                 Text("Fruit: \(mystery.fruit)")
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(theme.tint)
             }
         }
@@ -638,7 +638,7 @@ struct RosaryPrayerView: View {
                         .accessibilityAction(named: "Previous bead") { move(by: -1) }
                     if index == 0 {
                         Label("Tap the prayer or Next to move to each bead.", systemImage: "hand.tap")
-                            .font(.footnote)
+                            .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -694,7 +694,7 @@ struct RosaryPrayerView: View {
                 Text(stageLabel).andemosEyebrow()
                 Spacer()
                 Text("\(index + 1) of \(steps.count)")
-                    .font(.caption.weight(.medium))
+                    .font(.andemos(.caption).weight(.medium))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .contentTransition(reduceMotion ? .identity : .numericText(value: Double(index)))
@@ -716,24 +716,24 @@ struct RosaryPrayerView: View {
                 HStack(alignment: .center, spacing: AndemosSpacing.standard) {
                     MysteryRoseWindow(set: set, decade: decade, ink: pane.onEmphasisSurface)
                     Text(set.decadeTitle(decade))
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .foregroundStyle(pane.onEmphasisSurface.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(mystery.title)
-                    .font(.system(.largeTitle, design: .serif))
+                    .font(.andemosSerif(.largeTitle))
                     .foregroundStyle(pane.onEmphasisSurface)
                     .fixedSize(horizontal: false, vertical: true)
                 GoldRule()
                 Label(mystery.scripture, systemImage: "book.closed")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(pane.onEmphasisSurface.opacity(0.9))
                 Text("Fruit of the mystery: \(mystery.fruit)")
-                    .font(.system(.body, design: .serif).italic())
+                    .font(.andemosSerif(.body).italic())
                     .foregroundStyle(pane.onEmphasisSurface)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Pause and picture the scene before beginning the decade.")
-                    .font(.footnote)
+                    .font(.andemos(.footnote))
                     .foregroundStyle(pane.onEmphasisSurface.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -749,7 +749,7 @@ struct RosaryPrayerView: View {
         } else {
             VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
                 Text(step.title)
-                    .font(.system(.title, design: .serif))
+                    .font(.andemosSerif(.title))
                     .fixedSize(horizontal: false, vertical: true)
                 if let id = step.prayerID, let prayer = PrayerLibrary.prayer(id: id) {
                     Text(prayer.text)
@@ -809,7 +809,7 @@ struct RosaryPrayerView: View {
             .buttonBorderShape(.capsule)
             .tint(theme.tint)
         }
-        .font(.body.weight(.semibold))
+        .font(.andemos(.body).weight(.semibold))
         .padding(.horizontal, AndemosSpacing.large)
         .padding(.vertical, AndemosSpacing.medium)
         // Clear of the floating tab bar, so Back and Next are fully tappable.
@@ -863,16 +863,16 @@ struct ScriptureReadingCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Label(reading.reference, systemImage: "book.closed")
-                .font(.subheadline.weight(.semibold))
+                .font(.andemos(.subheadline).weight(.semibold))
                 .foregroundStyle(onDark ? Color.white.opacity(0.85) : tint)
             Text(reading.text)
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .lineSpacing(5)
                 .foregroundStyle(onDark ? Color.white : Color.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
             Text("Douay-Rheims Bible")
-                .font(.caption)
+                .font(.andemos(.caption))
                 .foregroundStyle(onDark ? Color.white.opacity(0.7) : .secondary)
         }
         .padding(AndemosSpacing.standard)
@@ -918,7 +918,7 @@ struct GuidedPrayerView: View {
                 isPraying = true
             } label: {
                 Label("Pray step by step", systemImage: "play.fill")
-                    .font(.body.weight(.semibold))
+                    .font(.andemos(.body).weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, AndemosSpacing.standard)
                     .background(theme.tint, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
@@ -961,7 +961,7 @@ private struct GuidedPrayerSession: View {
             VStack(spacing: AndemosSpacing.large) {
                 HStack(spacing: AndemosSpacing.medium) {
                     Text(guide.title)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.andemos(.subheadline).weight(.semibold))
                         .opacity(0.85)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
@@ -978,7 +978,7 @@ private struct GuidedPrayerSession: View {
                         .buttonStyle(.glass)
                         .buttonBorderShape(.circle)
                 }
-                .font(.title3)
+                .font(.andemos(.title3))
                 .foregroundStyle(.white)
 
                 if breathes {
@@ -992,15 +992,15 @@ private struct GuidedPrayerSession: View {
                         ScrollView {
                             VStack(alignment: .leading, spacing: AndemosSpacing.large) {
                                 Text("\(offset + 1) of \(guide.steps.count)")
-                                    .font(.subheadline.weight(.semibold))
+                                    .font(.andemos(.subheadline).weight(.semibold))
                                     .monospacedDigit()
                                     .opacity(0.75)
                                 Text(step.title)
-                                    .font(.system(.largeTitle, design: .serif))
+                                    .font(.andemosSerif(.largeTitle))
                                     .fixedSize(horizontal: false, vertical: true)
                                 ForEach(Array(step.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                                     Text(paragraph)
-                                        .font(.system(.title3, design: .serif))
+                                        .font(.andemosSerif(.title3))
                                         .lineSpacing(5)
                                         .opacity(0.92)
                                         .fixedSize(horizontal: false, vertical: true)
@@ -1030,7 +1030,7 @@ private struct GuidedPrayerSession: View {
                     }
                 } label: {
                     Text(page < guide.steps.count - 1 ? "Continue" : "Amen")
-                        .font(.body.weight(.semibold))
+                        .font(.andemos(.body).weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, AndemosSpacing.standard)
                         .background(.white, in: RoundedRectangle(cornerRadius: AndemosRadius.small))
@@ -1068,7 +1068,7 @@ struct BreathingPace: View {
             .accessibilityHidden(true)
 
             Text(isBreathingIn ? LocalizedStringKey("Breathe in") : LocalizedStringKey("Breathe out"))
-                .font(.system(.title3, design: .serif))
+                .font(.andemosSerif(.title3))
                 .contentTransition(.opacity)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
