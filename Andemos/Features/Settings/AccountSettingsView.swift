@@ -316,7 +316,7 @@ struct MembershipView: View {
         .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
         // The redeemed pass arrives through `Transaction.updates`, which the
         // store already listens to; refresh in case the app missed it.
-        .offerCodeRedemption(isPresented: $isRedeemingCode) { _ in
+        .offerCodeRedemption(options: [], isPresented: $isRedeemingCode) { _ in
             Task { await store.refreshEntitlements() }
         }
         .task { await store.load() }
@@ -502,22 +502,149 @@ struct PrivacyPolicyView: View {
 
 // MARK: - Charter
 
-/// The product's commitments, in plain words.
+/// The Charter for readers: what the name means, the eight promises Andemos
+/// keeps, why each one exists and where it comes from, and how the app pays
+/// its way without breaking them. The full working Charter, with the code and
+/// tests behind each rule, is `CatholicProductCharter.md`.
 struct CharterView: View {
-    private let principles: [StudySection] = [
-        StudySection(title: "Grace is not a score", paragraphs: ["Virtue Points and streaks are optional and off by default. They record what you choose to track and never claim to measure holiness. The parish illustration never changes because of anything you did privately."]),
-        StudySection(title: "Sacraments are protected", paragraphs: ["Andemos helps you understand and prepare for the sacraments and find them at a parish. It never records, verifies, or rewards their reception."]),
-        StudySection(title: "Charity is not a competition", paragraphs: ["No donor rankings, no rewards for larger gifts, no beneficiary photographs or names. Every fee is shown before you give."]),
-        StudySection(title: "Teaching is reviewed", paragraphs: ["Study notes carry their sources and their review status. Nothing unreviewed is presented as the Church’s teaching."]),
-        StudySection(title: "Your inner life is yours", paragraphs: ["Reflections, intentions, and examinations of conscience stay on your device and are never sent to a parish or an AI service."])
+    /// One promise: what it means for the reader, why it exists, and the
+    /// Scripture, Catechism, and canon law it rests on.
+    private struct Principle: Identifiable {
+        let title: LocalizedStringResource
+        let promise: LocalizedStringResource
+        let why: LocalizedStringResource
+        /// Citations, shown as written.
+        let sources: String
+        var id: String { sources }
+    }
+
+    private let principles: [Principle] = [
+        Principle(
+            title: "Grace is not a score",
+            promise: "Virtue Points and streaks are optional and off until you turn them on. They record only practices you choose to track, and never claim to measure holiness or God’s favor. Sacraments, Mass, and gifts never earn points.",
+            why: "Grace is a free gift, not a reward we earn. A number that feels like the point can wound the scrupulous, who feel lost after a broken streak, and flatter the proud, who feel holy after a long one.",
+            sources: "Ephesians 2:8–9 · Matthew 6:1–6 · CCC 2007"
+        ),
+        Principle(
+            title: "The sacraments are protected",
+            promise: "Andemos helps you understand the sacraments, prepare for them, and find a parish that celebrates them. It never records, verifies, or rewards receiving them.",
+            why: "The sacraments are Christ’s own action, working by his power, not ours. They are received with reverence and in communion with the Church, not collected or displayed.",
+            sources: "1 Corinthians 11:27–29 · CCC 1128 · Code of Canon Law cc. 843, 916"
+        ),
+        Principle(
+            title: "Charity is not a competition",
+            promise: "Your giving is private. There are no donor rankings, no rewards that grow with a gift, and no stories that use people’s suffering. Every fee is shown before you give, and covering it is always your choice.",
+            why: "Christ asks that the left hand not know what the right is doing, and God loves a cheerful giver, not a pressured one. The poor are persons, not material for a campaign.",
+            sources: "Matthew 6:3–4 · 2 Corinthians 9:7 · CCC 2443–2449"
+        ),
+        Principle(
+            title: "Teaching is reviewed, sourced, and never generated",
+            promise: "Every study note carries its sources and its review status. Nothing unreviewed is presented as the Church’s teaching, and Andemos never uses AI to answer questions of faith.",
+            why: "The faith is handed on, not invented. You deserve to see where each line comes from and to check it yourself in the Church’s own documents.",
+            sources: "CCC 85 · Code of Canon Law cc. 823, 827, 838"
+        ),
+        Principle(
+            title: "Your inner life is yours",
+            promise: "Reflections, intentions, and examinations of conscience stay on your device. They are never sent to a parish, an advertiser, or an AI service, and you can export or delete everything at any time.",
+            why: "What you bring before God is between you and him. The Church protects every person’s privacy and good name, and holds the seal of confession absolute; an app has no business there.",
+            sources: "CCC 2477, 2489–2492 · Code of Canon Law cc. 220, 983"
+        ),
+        Principle(
+            title: "Prayer and the sacraments are never behind a paywall",
+            promise: "Free in every plan, forever: prayer and the prayer library; everything to do with the sacraments, including preparation; parish search, Mass and confession times; giving to a parish or charity; and your own data. Plans add depth of study, never access to God.",
+            why: "Freely you have received, freely give. Charging for prayer would turn the app into a toll on the way to God.",
+            sources: "Matthew 10:8 · Matthew 21:12–13 · Acts 8:18–24 · Code of Canon Law cc. 848, 1380"
+        ),
+        Principle(
+            title: "The app serves; it does not harvest",
+            promise: "No advertising, no tracking across apps, no sale of data, and no tricks to keep you scrolling. Andemos counts success by tasks you finish easily, not by time in the app.",
+            why: "Free apps usually sell your attention. Andemos would rather walk you to your parish and let you put the phone down.",
+            sources: "CCC 2184–2188, 2426, 2493–2499"
+        ),
+        Principle(
+            title: "The Church’s calendar and law are kept exactly",
+            promise: "Feasts, colors, holy days of obligation, and days of fasting and abstinence follow the Church’s own norms for your country, and are checked against the bishops’ published calendars.",
+            why: "The liturgical year belongs to the whole Church. Getting a holy day wrong could lead someone to miss Mass or fast on the wrong day.",
+            sources: "Code of Canon Law cc. 1246, 1250–1253"
+        )
     ]
 
     var body: some View {
         FormationPage(title: "Charter") {
-            Text("Five commitments")
-                .font(.system(.title2, design: .serif))
-                .fixedSize(horizontal: false, vertical: true)
-            NumberedSteps(steps: principles, tint: AndemosColors.brass)
+            VStack(alignment: .leading, spacing: AndemosSpacing.large) {
+                nameSection
+                promisesHeader
+                ForEach(Array(principles.enumerated()), id: \.element.id) { offset, principle in
+                    principleCard(number: offset + 1, principle)
+                }
+                moneySection
+                Text("This Charter has not yet been reviewed by a priest or qualified theologian. Its citations show where each rule comes from; they are not a ruling on it.")
+                    .andemosDisclosure()
+            }
+        }
+    }
+
+    // MARK: - Sections
+
+    private var nameSection: some View {
+        VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+            Text("What “Andemos” means")
+                .andemosEyebrow()
+            Text("Let us walk.")
+                .andemosHeadline()
+            Text("Andemos is Spanish for “let us walk.” On the road to Emmaus, Jesus walked beside two discouraged disciples, opened the Scriptures to them, and they knew him in the breaking of the bread. That is the whole app in one story: walking beside you where you are, opening the Scriptures, and leading you to the Eucharist and your parish. Andemos never stands in for the parish. It walks you to it.")
+                .andemosBody()
+            Text(verbatim: "Luke 24:13–35 · Isaiah 2:5 · Galatians 5:25 · John 14:6")
+                .andemosSupporting()
+        }
+    }
+
+    private var promisesHeader: some View {
+        VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+            Text("Eight promises")
+                .andemosHeadline()
+            Text("Each promise is also written as a test in the app’s code. If a change ever breaks one, the build fails, and the code has to change — never the promise.")
+                .andemosSupporting()
+        }
+    }
+
+    private func principleCard(number: Int, _ principle: Principle) -> some View {
+        VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+            HStack(alignment: .firstTextBaseline, spacing: AndemosSpacing.small) {
+                Text(verbatim: "\(number)")
+                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .foregroundStyle(AndemosColors.brass)
+                    .accessibilityHidden(true)
+                Text(principle.title)
+                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text(principle.promise)
+                .andemosBody()
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Why")
+                    .andemosEyebrow()
+                Text(principle.why)
+                    .andemosBody()
+                    .foregroundStyle(.secondary)
+            }
+            Text(verbatim: principle.sources)
+                .andemosSupporting()
+        }
+        .padding(AndemosSpacing.standard)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(AndemosColors.surface, in: .rect(cornerRadius: 18))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var moneySection: some View {
+        VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+            Text("How Andemos pays its way")
+                .andemosHeadline()
+            Text("Plus and Family plans pay for depth of study — courses, retreats, reading plans, family tracks — never for prayer or the sacraments. Parishes, schools, and dioceses can pay for program tools, or sponsor a year for their own families, who then pay nothing. Gifts let you give a year to someone else, and they are never charged when it ends.")
+                .andemosBody()
+            Text("Giving to a parish carries one published fee, the same for every parish and shown before you give. Parish giving opens only after the parish, a payment provider that pays the parish directly, legal review, and the diocese have all agreed — Andemos never acts for them.")
+                .andemosBody()
         }
     }
 }
