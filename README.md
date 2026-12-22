@@ -1,16 +1,16 @@
-# Via
+# Andemos
 
-Via is a quiet doorway into everyday Catholic life. It shows where you are in the
+Andemos is a quiet doorway into everyday Catholic life. It shows where you are in the
 Church's year, helps you keep a small rule of life you choose for yourself, connects
 you with your parish and its real needs, and gives you a place to keep learning the
 faith. It is for parishioners building a daily habit of prayer, Catholics who travel
 and need Mass or Confession times somewhere new, people who want to give or serve,
-and anyone learning the faith. Via does not turn faith into a score: there are no
+and anyone learning the faith. Andemos does not turn faith into a score: there are no
 leaderboards, no streak penalties, and nothing you do in the app is treated as a
 measure of holiness. Prayer is always free, and your reflections, intentions, and
 giving stay on your device.
 
-Via is a student project by Jacob Lain for COP 2664 (App Design) at Miami Dade
+Andemos (first called Andemos) began as a student project by Jacob Lain for COP 2664 (App Design) at Miami Dade
 College. It is a working SwiftUI prototype; parish, event, and funding data are
 illustrative, and no real money moves.
 
@@ -56,13 +56,13 @@ illustrative, and no real money moves.
 
 ## Demo
 
-Watch the demo video on YouTube: **[Via Demo Video](https://youtu.be/4yO7FtFUeN8)**
+Watch the demo video on YouTube: **[Andemos Demo Video](https://youtu.be/4yO7FtFUeN8)**
 
-[![Via Demo Video on YouTube](https://img.youtube.com/vi/4yO7FtFUeN8/maxresdefault.jpg)](https://youtu.be/4yO7FtFUeN8)
+[![Andemos Demo Video on YouTube](https://img.youtube.com/vi/4yO7FtFUeN8/maxresdefault.jpg)](https://youtu.be/4yO7FtFUeN8)
 
 ## Walkthrough
 
-How to reach each part of Via, what it is, and why it works the way it does. The
+How to reach each part of Andemos, what it is, and why it works the way it does. The
 reasons come from the [Catholic Product Charter](CatholicProductCharter.md).
 
 **Getting around.** Six tabs sit at the bottom: Home, Practice, Parish, Give, Learn,
@@ -71,12 +71,12 @@ you are back at the top; meanwhile a small round glass back button floats at the
 top left. Every tab but Home has a Home button on its first screen, and tapping the
 tab you are on returns to its first screen. Home's shortcuts (Pray, Mass readings,
 Calendar, Saints, Library, Find a parish, Confession times, Reminders, Give, Learn)
-reach the rest of Via in one tap, and the **Library** gathers every book and source
+reach the rest of Andemos in one tap, and the **Library** gathers every book and source
 on one searchable page. *Why:* reading gets the whole screen, there is always a way
 back, and nothing takes a hunt through several pages.
 
 **Information sheets (ⓘ).** Many pages have an ⓘ button in the top bar instead of
-long explanations. It opens a short sheet that ends with *Why Via does this* and the
+long explanations. It opens a short sheet that ends with *Why Andemos does this* and the
 Charter principle behind it. *Why:* pages stay short, and the reasons are there for
 anyone who asks.
 
@@ -117,7 +117,7 @@ and sources are cited throughout.
 
 **Saints** (*Learn › Explore every saint*). The Cloud of Witnesses: today's feast,
 coming feasts, and written lives. A saint page moves through witness, virtue,
-practice, and reflect, and links to Catholic Online where its feast day matches Via's.
+practice, and reflect, and links to Catholic Online where its feast day matches Andemos’.
 At the end of the list are *Saints of the nations* and *All saints, A to Z* (2,285
 saints, each page showing only what its sources say). *Why:* teaching is reviewed, so
 legend is never presented as fact.
@@ -130,19 +130,19 @@ the rhythm of the whole app.
 
 **Traveling calendar** (*More › Settings › Liturgical calendar › Visiting*). Follow
 another country's calendar until a date you choose; the Calendar shows a banner and a
-button back home. *Why:* Via follows the calendar where you will go to Mass.
+button back home. *Why:* Andemos follows the calendar where you will go to Mass.
 
 **Mass Mode and Quiet Mode** (*More › Mass Mode*, *More › Quiet Mode*). Mass Mode is a
 still, dark page on the season's background with a prayer after Communion and an
 optional private reflection afterward. Quiet Mode hides appeals and offers throughout
-Via until you turn it off. *Why:* sacraments are protected; at Mass the app should
+Andemos until you turn it off. *Why:* sacraments are protected; at Mass the app should
 disappear, and neither mode turns on by itself or by location.
 
 **Settings** (*More › Settings*). *Display, text, and haptics* sets appearance (Automatic,
 Light, Dark), text size and bold text, letter color (Standard, Warm ink, Higher
 contrast), accent, haptics, and motion. *Liturgical calendar* sets your country,
 Sunday transfers, and traveling. Other panes: Language, Practice and reflection,
-Privacy and your data, About Via, and, for testers and reviewers, Test with users and
+Privacy and your data, About Andemos, and, for testers and reviewers, Test with users and
 Review the teaching. *Why:* personal spiritual information is sensitive, so your data
 stays on the device and can be exported or deleted.
 
@@ -163,7 +163,7 @@ Light mode and the default text size, except where a screenshot is about a setti
 | Guided prayer | Practice | An ⓘ sheet |
 | --- | --- | --- |
 | <img src="docs/screenshots/07-guided-prayer-lectio.png" width="240" alt="Guided prayer"> | <img src="docs/screenshots/08-practice.png" width="240" alt="Practice"> | <img src="docs/screenshots/09-info-sheet-practice.png" width="240" alt="An ⓘ sheet"> |
-| Lectio Divina, step by step, opened from today's invitation. | Your rule of life for today. A missed day costs you nothing. | A short explanation in place of long text, with Why Via does this. |
+| Lectio Divina, step by step, opened from today's invitation. | Your rule of life for today. A missed day costs you nothing. | A short explanation in place of long text, with Why Andemos does this. |
 
 | The Rosary | Praying the Rosary | Prayer reminders |
 | --- | --- | --- |
@@ -219,23 +219,24 @@ Light mode and the default text size, except where a screenshot is about a setti
 
 ### Build and run
 
-1. Clone the repository:
+1. Clone the repository (the address of your own repository; this copy has no
+   remote yet — see `ROADMAP.md`, *Setting it up on your personal account*):
    ```sh
-   git clone https://github.com/powermath801722/Lain_Via.git
-   cd Lain_Via
+   git clone https://github.com/<you>/<repo>.git
+   cd <repo>
    ```
-2. Open `Via.xcodeproj` in Xcode.
-3. Choose the **Via** scheme and an iPhone simulator.
+2. Open `Andemos.xcodeproj` in Xcode.
+3. Choose the **Andemos** scheme and an iPhone simulator.
 4. Press **Run** (Cmd-R).
 
 To run on a physical device, select your own team under Signing & Capabilities.
-StoreKit plans are tested locally with `Via.storekit`.
+StoreKit plans are tested locally with `Andemos.storekit`.
 
 ### Running tests
 
 - In Xcode, press **Cmd-U** to run all tests, or run a single target from the Test navigator.
-- **ViaTests** — unit tests (Swift Testing) for the Charter's rules, the liturgical calendar (checked day by day against the USCCB calendar), parish visits, giving, practices, national calendars, saints, and more.
-- **ViaUITests** — UI tests that open every tab, walk through onboarding, and create an account.
+- **AndemosTests** — unit tests (Swift Testing) for the Charter's rules, the liturgical calendar (checked day by day against the USCCB calendar), parish visits, giving, practices, national calendars, saints, and more.
+- **AndemosUITests** — UI tests that open every tab, walk through onboarding, and create an account.
 
 ### Launch arguments
 
@@ -243,33 +244,33 @@ Set these in the scheme (Run › Arguments) if needed:
 
 | Argument | Effect |
 | --- | --- |
-| `-ViaUITesting` | Skips onboarding and turns off animations (used by the UI tests). |
-| `-ViaUITestingOnboarding` | Always starts at the welcome screen. |
-| `-ViaUITestingFreshStore` | Uses an empty in-memory store for that launch. |
-| `-ViaPreviewOccasion <occasion>` | Debug builds only: themes the app as on another occasion, e.g. `-ViaPreviewOccasion goodFriday`. Never saved. |
+| `-AndemosUITesting` | Skips onboarding and turns off animations (used by the UI tests). |
+| `-AndemosUITestingOnboarding` | Always starts at the welcome screen. |
+| `-AndemosUITestingFreshStore` | Uses an empty in-memory store for that launch. |
+| `-AndemosPreviewOccasion <occasion>` | Debug builds only: themes the app as on another occasion, e.g. `-AndemosPreviewOccasion goodFriday`. Never saved. |
 
 ## Project structure
 
 | Folder | Contents |
 | --- | --- |
-| `Via/` | The iOS app |
-| `Via/App/` | App entry, root view, environment, tab bar |
-| `Via/Data/` | SwiftData models and stores: practices, parish context, accounts, membership, reminders, widgets publishing |
-| `Via/DesignSystem/` | Colors, typography, liturgical theme, seasonal artwork, shared components |
-| `Via/Domain/` | Rules and content: liturgical and national calendars, saints, Virtue Point policy, giving rules, formation content |
-| `Via/Features/` | Screens, one folder per area: Home, Practice, Parish, Giving, Formation (Learn), Calendar, Saints, More, Settings, Onboarding, Account, Impact, QuietMode |
-| `Via/Intents/` | App Intents and App Shortcuts |
+| `Andemos/` | The iOS app |
+| `Andemos/App/` | App entry, root view, environment, tab bar |
+| `Andemos/Data/` | SwiftData models and stores: practices, parish context, accounts, membership, reminders, widgets publishing |
+| `Andemos/DesignSystem/` | Colors, typography, liturgical theme, seasonal artwork, shared components |
+| `Andemos/Domain/` | Rules and content: liturgical and national calendars, saints, Virtue Point policy, giving rules, formation content |
+| `Andemos/Features/` | Screens, one folder per area: Home, Practice, Parish, Giving, Formation (Learn), Calendar, Saints, More, Settings, Onboarding, Account, Impact, QuietMode |
+| `Andemos/Intents/` | App Intents and App Shortcuts |
 | `Shared/` | Code shared by the app, widgets, and Watch app |
-| `ViaWidgets/` | Widgets and the Rosary Live Activity |
-| `ViaWatch Watch App/` | Apple Watch companion |
-| `Lain_Via_Catholic_App_Design_2026Tests/` | Unit tests (ViaTests target) |
-| `Lain_Via_Catholic_App_Design_2026UITests/` | UI tests (ViaUITests target) |
+| `AndemosWidgets/` | Widgets and the Rosary Live Activity |
+| `AndemosWatch Watch App/` | Apple Watch companion |
+| `AndemosTests/` | Unit tests (AndemosTests target) |
+| `AndemosUITests/` | UI tests (AndemosUITests target) |
 | `Tools/` | Python and Swift scripts that generate or check data |
 | `docs/` | Screenshots and the demo script; the demo video is [on YouTube](https://youtu.be/4yO7FtFUeN8) |
 
 ## Sources and data honesty
 
-- **Liturgical calendar.** Via computes every day from Easter and the Church's norms rather than storing a table. The United States calendar is checked day by day in the unit tests against the USCCB's published calendars for 2026 to 2028 (`Tools/usccb`).
+- **Liturgical calendar.** Andemos computes every day from Easter and the Church's norms rather than storing a table. The United States calendar is checked day by day in the unit tests against the USCCB's published calendars for 2026 to 2028 (`Tools/usccb`).
 - **National calendars.** Calendars for other bishops' conferences are generated from GCatholic.org by `Tools/gcatholic`. Only the United States calendar is checked against an official publication; `Tools/gcatholic/REPORT.md` lists what the generator left out.
 - **Saints index.** The A to Z saints list is built by `Tools/saints` from Wikipedia's list of Catholic saints, cross-checked against vatican.va, the Catholic Encyclopedia, and other sources; saints without a reputable source are left out (`Tools/saints/REPORT.md`).
 - **Catholic Online cross-check.** `Tools/catholiconline` compares feast days with Catholic Online; disagreements are listed for a person to check, not linked (`Tools/catholiconline/REPORT.md`).
@@ -277,7 +278,7 @@ Set these in the scheme (Run › Arguments) if needed:
 
 ## Design process
 
-- [DesignProcess.md](DesignProcess.md) — how Via was designed with Apple's app design cycle (Define, Prototype, Test, Validate, Iterate), with the test plan and iteration log.
+- [DesignProcess.md](DesignProcess.md) — how Andemos was designed with Apple's app design cycle (Define, Prototype, Test, Validate, Iterate), with the test plan and iteration log.
 - [CatholicProductCharter.md](CatholicProductCharter.md) — the product rules (grace is not a score; sacraments are protected; charity is not a competition; teaching is reviewed; personal spiritual information is sensitive), each enforced in code and tested.
 
 ## Credits

@@ -1,6 +1,6 @@
-# Via — Demo Video Script
+# Andemos — Demo Video Script
 
-A full walkthrough of Via in fourteen scenes, about 15 to 18 minutes at a calm pace.
+A full walkthrough of Andemos in fourteen scenes, about 15 to 18 minutes at a calm pace.
 Each scene has three parts:
 
 - **Do** — what to tap, in order (› means "then tap").
@@ -16,7 +16,7 @@ If you need a shorter cut, the scenes marked ★ make a complete 8-minute versio
 | Check | Why |
 | --- | --- |
 | Run on the iPhone simulator (or a device) in **Light Mode**, default text size | Matches the screenshots; Dark Mode is shown on purpose in Scene 12 |
-| In Xcode, **Product › Scheme › Edit Scheme › Run › Arguments**, add `-ViaUITestingOnboarding` for the first take only | Starts at the welcome screen so you can record onboarding. Remove it afterwards |
+| In Xcode, **Product › Scheme › Edit Scheme › Run › Arguments**, add `-AndemosUITestingOnboarding` for the first take only | Starts at the welcome screen so you can record onboarding. Remove it afterwards |
 | **More › Quiet Mode** is **off** | Otherwise Give and appeals are hidden |
 | **More › Settings › Liturgical calendar**: country **United States**, not traveling | Today's day and saints match what you say |
 | Turn on Do Not Disturb on the Mac and the simulator | No notifications in the recording |
@@ -30,10 +30,10 @@ close: a good feast to show in the Calendar and Saints.
 
 ## ★ Scene 1 — Opening (30 s)
 
-**Do:** Start on the iPhone Home Screen. Point to the Via icon, then open it.
+**Do:** Start on the iPhone Home Screen. Point to the Andemos icon, then open it.
 
 **Say:**
-> This is Via, a quiet doorway into everyday Catholic life.
+> This is Andemos, a quiet doorway into everyday Catholic life.
 >
 > It shows you where you are in the Church's year, helps you keep a small rule of
 > prayer you choose for yourself, connects you with your parish, and gives you a
@@ -58,7 +58,7 @@ without an account** (or sign up, if you want to show it).
 **Say:**
 > The first screen says it plainly: prayer is always free, and you can skip.
 >
-> Via asks where you live, because the Church's calendar is a little different
+> Andemos asks where you live, because the Church's calendar is a little different
 > in each country. Each bishops' conference keeps its own saints, and some move
 > Epiphany, the Ascension, and Corpus Christi to a Sunday.
 >
@@ -86,7 +86,7 @@ the steps › show the optional **breathing pace** › go back. › Tap the
 > Today in the Church tells you the season, the day, and the color the priest
 > wears, in plain words, with the day's Scripture written out.
 >
-> Tap the verse and Via leads you through Lectio Divina, the Church's old way of
+> Tap the verse and Andemos leads you through Lectio Divina, the Church's old way of
 > praying with Scripture, one step at a time. If it helps you settle, there's an
 > optional breathing pace: in for four seconds, out for six, with a soft tap at
 > each turn.
@@ -112,7 +112,7 @@ the bar returns.
 > stays out of your way until you're back at the top, and this small glass
 > button is always there to take you back.
 >
-> These ten shortcuts reach the rest of Via in one tap: prayer, today's Mass
+> These ten shortcuts reach the rest of Andemos in one tap: prayer, today's Mass
 > readings from the U.S. bishops, the calendar, the saints, the Library, finding
 > a parish, confession times, reminders, giving, and learning.
 >
@@ -130,7 +130,7 @@ the bar returns.
 
 **Do:** Tap **Practice**. › Tap a practice to record it, tap again to undo. ›
 Swipe a practice from the left edge to record it; press and hold another. › Tap
-the **ⓘ** button in the top bar, read the sheet to *Why Via does this*, close it.
+the **ⓘ** button in the top bar, read the sheet to *Why Andemos does this*, close it.
 › Show **This week**.
 
 **Say:**
@@ -139,15 +139,15 @@ the **ⓘ** button in the top bar, read the sheet to *Why Via does this*, close 
 > Tap a practice to record it, and tap again to undo. You can also swipe, or press
 > and hold.
 >
-> And look at this line: a missed day costs you nothing. Via never turns faith
+> And look at this line: a missed day costs you nothing. Andemos never turns faith
 > into a score. There are no leaderboards, no streak penalties, and nothing here
 > measures holiness.
 >
 > Many pages have this ⓘ button. Instead of long explanations on every screen, it
-> opens a short sheet, and each one ends with *Why Via does this*, the principle
+> opens a short sheet, and each one ends with *Why Andemos does this*, the principle
 > behind the design.
 
-**Show:** Record and undo, the swipe, the ⓘ sheet with *Why Via does this*.
+**Show:** Record and undo, the swipe, the ⓘ sheet with *Why Andemos does this*.
 
 ---
 
@@ -163,7 +163,7 @@ prayer, a time, and days › save.
 > The Rosary is drawn the way you hold it: the crucifix, the centerpiece, and five
 > decades.
 >
-> Via picks today's mysteries for you, and each mystery has its Scripture and its
+> Andemos picks today's mysteries for you, and each mystery has its Scripture and its
 > fruit. Then you pray it bead by bead. The bead you're on glows gold, every
 > prayer is written out, and you swipe to go on. At the end of each decade you
 > feel a firmer tap. It also works with VoiceOver.
@@ -218,11 +218,11 @@ anywhere** › search a city (e.g. *Manila* or *Rome*) › open a church › sho
 > Parish is about belonging, serving, and giving.
 >
 > Here are your parish's Mass and confession times, each marked with who confirmed
-> it. Via is honest about what it knows.
+> it. Andemos is honest about what it knows.
 >
 > The holy days of obligation for this year are listed with Mass times. And if you
 > need a sacrament, whether that's baptism, marriage, or anointing for someone who
-> is ill, Via tells you who to ask, what to bring, and how long it usually takes,
+> is ill, Andemos tells you who to ask, what to bring, and how long it usually takes,
 > then lets you contact the parish.
 >
 > Then there are events, volunteer roles, and ministries.
@@ -275,7 +275,7 @@ giving plan** and **Gifts made elsewhere** › open the plan briefly. › Show
 theme under **Explore** (Prayer, Scripture, Virtue, Sacramental life, Charity,
 Mission) › back. › **The Catechism** › a part › a topic: show *What the Church
 teaches*, the CCC paragraphs, *A question to pray with*, *A practice to try*,
-*Go further in Via* › back to the Catechism › **The generous life** (show *A gift,
+*Go further in Andemos* › back to the Catechism › **The generous life** (show *A gift,
 never an obligation*). › Back to Learn › **Open the Library** › search
 (e.g. *Augustine* or *Lumen Gentium*) › open a result › back. › **Courses and
 retreats**, **Reading plans**, **Doctors of the Church** (each briefly).
@@ -295,7 +295,7 @@ retreats**, **Reading plans**, **Doctors of the Church** (each briefly).
 > *The generous life* is about going beyond what's required, freely and for love.
 > It's offered as a gift, never as an obligation.
 >
-> The Library gathers every book and source in Via on one searchable page:
+> The Library gathers every book and source in Andemos on one searchable page:
 > Scripture, the councils, encyclicals, the Fathers, saints, and prayers. Each is
 > one tap from its text.
 >
@@ -342,7 +342,7 @@ and the button back home › return home.
 
 **Say:**
 > The liturgical calendar shows every day of the year in its color, with its
-> celebration and its saint. Via works each day out from Easter and the Church's
+> celebration and its saint. Andemos works each day out from Easter and the Church's
 > norms. It doesn't copy a table, and the U.S. calendar is checked day by day
 > against the bishops' published calendars.
 >
@@ -350,7 +350,7 @@ and the button back home › return home.
 >
 > You can remember a friend's feast day, with an optional reminder every year.
 >
-> And when you travel, Via can follow the calendar of the country where you'll go
+> And when you travel, Andemos can follow the calendar of the country where you'll go
 > to Mass, until a date you choose, with one button to come back home.
 
 **Show:** The colored month, *Around the world*, the remembered feast, the
@@ -370,7 +370,7 @@ appeals hidden › turn Quiet Mode **off**.
 > prayer after Communion, the Anima Christi, and an optional private reflection
 > afterward.
 >
-> Quiet Mode hides every appeal and offer in Via until you turn it off.
+> Quiet Mode hides every appeal and offer in Andemos until you turn it off.
 >
 > Neither one ever turns on by itself, or because of where you are.
 
@@ -389,7 +389,7 @@ switch back to Light. › **Language** (brief). › **Privacy and your data**: s
 and a Siri/Shortcuts phrase such as *"Confession times at my parish."*
 
 **Say:**
-> Via fits the way you read. Light or dark, larger or bolder text, a warm ink
+> Andemos fits the way you read. Light or dark, larger or bolder text, a warm ink
 > for long prayers, your own accent color, and haptics and motion you can turn
 > down.
 >
@@ -397,7 +397,7 @@ and a Siri/Shortcuts phrase such as *"Confession times at my parish."*
 > on your device. You can export everything, or delete it, at any time. Nothing
 > is uploaded.
 >
-> Via also reaches beyond the app: widgets for today and your practices, a Rosary
+> Andemos also reaches beyond the app: widgets for today and your practices, a Rosary
 > Live Activity, an Apple Watch companion, and Siri shortcuts like *Today in the
 > Church* and *Confession times at my parish*.
 
@@ -410,7 +410,7 @@ and a Siri/Shortcuts phrase such as *"Confession times at my parish."*
 **Do:** Return to **Home** at the top, on Today in the Church.
 
 **Say:**
-> Via is built on five simple rules: grace is not a score, the sacraments are
+> Andemos is built on five simple rules: grace is not a score, the sacraments are
 > protected, charity is not a competition, teaching is reviewed, and your
 > spiritual life stays private.
 >
@@ -418,7 +418,7 @@ and a Siri/Shortcuts phrase such as *"Confession times at my parish."*
 > funding details are sample data. No money moves. And the teaching is awaiting
 > review by a priest or qualified theologian.
 >
-> I'm Jacob Lain. Thank you for watching. And if you'd like to help test Via,
+> I'm Jacob Lain. Thank you for watching. And if you'd like to help test Andemos,
 > the link is below.
 
 **Show:** Home, Today in the Church, in violet.

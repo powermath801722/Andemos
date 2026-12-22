@@ -1,10 +1,10 @@
-# Project Via — Design Process
+# Project Andemos — Design Process
 
 **Course:** COP 2664 · App Design Project · Jacob Lain
 **Status:** Prototype ready for testing and validation · Updated 2026-10-15
 **Companion documents:** `CatholicProductCharter.md` (the non-negotiable product rules)
 
-This document records how Via was designed using the app design cycle from Apple's
+This document records how Andemos was designed using the app design cycle from Apple's
 *Develop in Swift* tutorials, and explains how the prototype in this repository
 will be tested, validated, and iterated. Each phase points to the code, data, and
 tests where that phase is visible in the project, so a reviewer can check the claim
@@ -24,10 +24,10 @@ until it is ready for development: **Discovery**, **Prototypes**, **Validation**
 
 | Project step | Apple's phase | Apple tutorials it draws on | Where it lives in this project |
 | --- | --- | --- | --- |
-| **Define** | Discovery | *Welcome to app design*, *Organize your features* | §1 below; `CatholicProductCharter.md`; `Via/Domain/` |
-| **Prototype** | Prototypes | *Design an interface*, *Build an interactive prototype* | §2; the SwiftUI app in `Via/` |
+| **Define** | Discovery | *Welcome to app design*, *Organize your features* | §1 below; `CatholicProductCharter.md`; `Andemos/Domain/` |
+| **Prototype** | Prototypes | *Design an interface*, *Build an interactive prototype* | §2; the SwiftUI app in `Andemos/` |
 | **Test** | Validation (testing) | *Test your app* | §3; Settings › Test with users; `…Tests/`, `…UITests/` |
-| **Validate** | Validation (insight) | *Validate your app* | §4; `Via/Domain/PrototypeFeedback.swift` |
+| **Validate** | Validation (insight) | *Validate your app* | §4; `Andemos/Domain/PrototypeFeedback.swift` |
 | **Iterate** | Iteration | *Iterate on your design* | §5; the iteration log |
 
 The cycle is a loop. Every finding from Validate goes back to a specific earlier
@@ -61,12 +61,12 @@ points, and leaderboards that sit uneasily with the idea that grace is not earne
 
 ### 1.3 Goal and focus
 
-> **Via is a quiet doorway into Catholic life: today's place in the liturgical
+> **Andemos is a quiet doorway into Catholic life: today's place in the liturgical
 > year, a personal rule of life, your parish, and its real needs — without turning
 > faith into a score.**
 
 Apple's advice that "a great design focuses on solving one problem" shaped the
-scope: Via helps a person **live today well as a Catholic in a parish**. Everything
+scope: Andemos helps a person **live today well as a Catholic in a parish**. Everything
 that doesn't serve today was set aside or moved behind Learn and Settings.
 
 ### 1.4 Principles that constrain every design decision
@@ -90,7 +90,7 @@ Following *Organize your features*, every candidate feature was listed, the
 essential ones kept, and related ones grouped into five spaces. These became the
 five tabs; everything configurable sits behind a gear on every tab.
 
-| Tab | Essential features | Key screens (`Via/Features/…`) |
+| Tab | Essential features | Key screens (`Andemos/Features/…`) |
 | --- | --- | --- |
 | **Home** | Today in the Church, the daily invitation, a witness for today, quick prayer, today's practices | `Home/HomeView.swift`, `Calendar/LiturgicalCalendarView.swift`, `Saints/SaintViews.swift` |
 | **Practice** | Rule of life, recording and undoing a practice, journal, intentions, Impact | `Practice/PracticeView.swift`, `Practice/JournalViews.swift`, `Impact/ImpactView.swift` |
@@ -101,7 +101,7 @@ five tabs; everything configurable sits behind a gear on every tab.
 
 ### 1.6 The liturgical year as a design requirement
 
-Via's appearance follows the Church's year, so its color must match **today's date**:
+Andemos's appearance follows the Church's year, so its color must match **today's date**:
 
 * **Seasons set the theme.** Advent and Lent are violet; **Christmas Time and Easter
   Time are seasons, not single holidays**, and are white for their whole length
@@ -119,9 +119,9 @@ Via's appearance follows the Church's year, so its color must match **today's da
 * **The background tints, it does not repaint.** Body text stays on limestone so
   every season is equally legible.
 
-This is defined in code by `Via/Domain/LiturgicalOccasion.swift` (which occasion a
+This is defined in code by `Andemos/Domain/LiturgicalOccasion.swift` (which occasion a
 day is, and which color themes the app) on top of the calendar in
-`Via/Domain/LiturgicalCalendar.swift` and `Via/Domain/SanctoralCalendar.swift`.
+`Andemos/Domain/LiturgicalCalendar.swift` and `Andemos/Domain/SanctoralCalendar.swift`.
 
 ---
 
@@ -130,7 +130,7 @@ day is, and which color themes the app) on top of the calendar in
 ### 2.1 What the prototype is
 
 Apple's *Build an interactive prototype* describes a prototype that "looks and feels
-like a fully developed iOS app" so that testing reflects real behavior. Via's
+like a fully developed iOS app" so that testing reflects real behavior. Andemos's
 prototype goes one step further: it is a **working SwiftUI app** built with system
 components (tab bar, navigation stacks, sheets, lists, Liquid Glass bars), SF
 symbols, Dynamic Type text styles, and colors that adapt to light and dark mode. It
@@ -144,13 +144,13 @@ What is real and what is illustrative:
 | Parish context: home parish, timed visits that expire on their own | Funding requests and their balances |
 | The full liturgical calendar, seasons, principal days, saints | Account plans and memberships |
 | Quiet Mode, Mass Mode, privacy export and delete | Payments — no real money moves |
-| Plan purchases through StoreKit (tested with `Via.storekit`) | |
+| Plan purchases through StoreKit (tested with `Andemos.storekit`) | |
 | Seasonal theme and Home Screen icon | |
 | Prototype testing tools and feedback export | |
 | Courses, retreats, guides, and family tracks for the paid plans; Sunday preparation for everyone | |
 
 Data stays on the device: SwiftData for the reader's own records
-(`Via/Data/ViaModels.swift`), `UserDefaults` for small preferences and prototype
+(`Andemos/Data/AndemosModels.swift`), `UserDefaults` for small preferences and prototype
 feedback. Nothing is uploaded.
 
 ### 2.2 Navigation flow
@@ -189,28 +189,28 @@ More ────► Account ─► Plans · Quick settings · Calendar ─► D
 
 | Element | Follows | Code |
 | --- | --- | --- |
-| Tab bar tint, buttons, toggles, progress, links | Today's theme color | `ViaColors.accent` → `SeasonalColor` (`DesignSystem/LiturgicalTheme.swift`) |
-| Daily invitation and other emphasis blocks | Today's theme color | `ViaColors.emphasisSurface` |
-| Page background | A soft wash of the theme color fading into limestone, running under the navigation bar | `ViaScreenBackground` (`DesignSystem/ViaComponents.swift`) |
-| In-app Via mark | Today's theme color | `ViaIcon(variant: .seasonal)` (`DesignSystem/ViaIcon.swift`) |
+| Tab bar tint, buttons, toggles, progress, links | Today's theme color | `AndemosColors.accent` → `SeasonalColor` (`DesignSystem/LiturgicalTheme.swift`) |
+| Daily invitation and other emphasis blocks | Today's theme color | `AndemosColors.emphasisSurface` |
+| Page background | A soft wash of the theme color fading into limestone, running under the navigation bar | `AndemosScreenBackground` (`DesignSystem/AndemosComponents.swift`) |
+| In-app Andemos mark | Today's theme color | `AndemosIcon(variant: .seasonal)` (`DesignSystem/AndemosIcon.swift`) |
 | **Home Screen icon** | Today's theme color (primary green in Ordinary Time; violet, white, red, rose alternates) | `Data/SeasonalAppIcon.swift`, `Assets.xcassets/AppIcon-*.appiconset` |
-| Today card, feast marker, Settings status dot and cross | **The day's own color** | `LiturgicalDayHero`, `FeastMarker`, `ViaColors.feastAccent` |
+| Today card, feast marker, Settings status dot and cross | **The day's own color** | `LiturgicalDayHero`, `FeastMarker`, `AndemosColors.feastAccent` |
 | Calendar cells, Mass Mode | The day's own color | `LiturgicalCalendarView.swift`, `MassModeView.swift` |
-| Body text, cards, hairlines | Fixed, for legibility | `ViaColors.background`, `.surface`, `.hairline` |
-| Surfaces about the day (Home's *Today in the Church*, the day card, a Rosary mystery) | **Stained glass** in the day's own color — a soft mesh with faint lancet leading — and a **gold edge on solemnities** and Feasts of the Lord | `StainedGlass`, `viaSacredSurface(_:gold:)`, `LiturgicalDay.isMarkedInGold` (`DesignSystem/SacredSymbols.swift`) |
+| Body text, cards, hairlines | Fixed, for legibility | `AndemosColors.background`, `.surface`, `.hairline` |
+| Surfaces about the day (Home's *Today in the Church*, the day card, a Rosary mystery) | **Stained glass** in the day's own color — a soft mesh with faint lancet leading — and a **gold edge on solemnities** and Feasts of the Lord | `StainedGlass`, `andemosSacredSurface(_:gold:)`, `LiturgicalDay.isMarkedInGold` (`DesignSystem/SacredSymbols.swift`) |
 | Sacred signs | One sign per surface, in halo gold, drawn at SF-Symbol weight and scaling with text: the cross (Lent, the Triduum), the Chi-Rho (Advent, Easter, the year), the IHS (Christmas), the dove (Pentecost), the Marian monogram, the keys of Peter | `SacredSymbol`, `SacredMark`, `LiturgicalOccasion.sacredSymbol` |
 | Light | A candle's glow that breathes slowly; still with Reduce Motion and under UI tests | `CandleGlow` |
-| Type | Serif (New York) for sacred text — the day, prayers, Scripture — and SF for the interface | `viaSacredText()`, `viaDisplay()` (`DesignSystem/ViaTypography.swift`) |
-| Motion | One house spring; zoom transitions from Home's cards; all of it dropped with Reduce Motion | `ViaMotion.spring`, `viaSpring`, `viaZoomDestination` |
+| Type | Serif (New York) for sacred text — the day, prayers, Scripture — and SF for the interface | `andemosSacredText()`, `andemosDisplay()` (`DesignSystem/AndemosTypography.swift`) |
+| Motion | One house spring; zoom transitions from Home's cards; all of it dropped with Reduce Motion | `AndemosMotion.spring`, `andemosSpring`, `andemosZoomDestination` |
 
 The root view computes today's liturgical day, refreshes it when the app returns to
 the foreground and at midnight (`UIApplication.significantTimeChangeNotification`),
-and publishes it to the whole view tree (`App/ViaRootView.swift`).
+and publishes it to the whole view tree (`App/AndemosRootView.swift`).
 
 #### Seasonal Home Screen icon — one setup step in Xcode
 
 The alternate icons are in the asset catalog, but iOS only offers icons that the
-build registers. In Xcode: select the **Via** target › **General** › **App Icons
+build registers. In Xcode: select the **Andemos** target › **General** › **App Icons
 and Launch Screen**, and turn on **Include all app icon assets** (or, in Build
 Settings, set **Alternate App Icon Sets** to
 `AppIcon-Violet AppIcon-White AppIcon-Red AppIcon-Rose`). Until then the app keeps
@@ -221,8 +221,8 @@ Liturgical calendar › Appearance.
 
 ### 2.4 Previewing the prototype
 
-* **Xcode canvas:** `App/ViaRootView.swift` has previews for *today*, *Lent*, and
-  *Pentecost*; `DesignSystem/ViaIcon.swift` shows the mark in every liturgical
+* **Xcode canvas:** `App/AndemosRootView.swift` has previews for *today*, *Lent*, and
+  *Pentecost*; `DesignSystem/AndemosIcon.swift` shows the mark in every liturgical
   color; `Features/Settings/PrototypeTestingView.swift` previews the testing pane.
 * **In the app:** Settings › Test with users › **Preview** shows the app as on any
   season, Triduum day, or principal day. It is never saved — relaunching always
@@ -239,7 +239,7 @@ use a script, observe without helping, and pay attention to hesitation.
 ### 3.1 What is tested — one task per area
 
 Each task is built into the app (`PrototypeArea.testTask` in
-`Via/Domain/PrototypeFeedback.swift`) and shown in Settings › Test with users.
+`Andemos/Domain/PrototypeFeedback.swift`) and shown in Settings › Test with users.
 
 | Area | Task | Steps that should happen |
 | --- | --- | --- |
@@ -307,16 +307,16 @@ Automated tests check that the *rules* hold, while people test whether the desig
 | **`Old Testament and Compendium plans`** | Every day has a passage, a Catechism link, and a question; all 150 psalms once; every wisdom chapter; all 598 Compendium questions, one or two a day |
 | **`Doctors of the Church`**, **`Councils and source courses`** | All 38 Doctors in order of proclamation, each linked to the Vatican or New Advent; all 21 councils linked; every session on a Church document opens it |
 
-| **`Library`** | Every shelf is there and full; every link is one Via already holds (nothing invented); search reaches every shelf, the saints included |
+| **`Library`** | Every shelf is there and full; every link is one Andemos already holds (nothing invented); search reaches every shelf, the saints included |
 
 Four UI tests (`…UITests`): one launches once, opens all six tabs, and reaches
 Settings › Test with users and the Charter; one scrolls Learn to check that the top
 bar stays hidden until the top with the floating back button in its place; one
-walks onboarding; one creates an email account. Under `-ViaUITesting` the app switches off animations (including the
+walks onboarding; one creates an email account. Under `-AndemosUITesting` the app switches off animations (including the
 Advent candles and votive flames), so XCTest is never kept waiting for the app to
 go idle.
 
-**To run them quickly,** in Xcode's Test navigator run **ViaTests** (unit tests only;
+**To run them quickly,** in Xcode's Test navigator run **AndemosTests** (unit tests only;
 seconds). The UI test launches the Simulator and takes longer.
 
 ---
@@ -416,7 +416,7 @@ change, and the re-test result. Commit messages reference the iteration number.
 | Christmas, Easter, Pentecost, Palm Sunday, the Triduum, All Souls were not represented | Flow | Discovery | Added `LiturgicalOccasion`: principal days take their own color |
 | Christmas and Easter were treated as holidays rather than seasons | Flow | Discovery | Grouped occasions into Seasons / Triduum / Principal days; Christmas Time and Easter Time are white throughout |
 | The Home Screen icon didn't match the date | Interface | Prototype | Seasonal alternate icons that always follow today, never the preview |
-| A visible seam where the page wash met the navigation bar | Usability | Prototype | Moved the wash behind the scroll view (`viaScreenBackground()`) |
+| A visible seam where the page wash met the navigation bar | Usability | Prototype | Moved the wash behind the scroll view (`andemosScreenBackground()`) |
 | "VIA" wordmark nearly invisible in Dark Mode on About | Usability | Prototype | Wordmark uses `.primary` instead of fixed ink |
 | Tests seemed to hang | Usability (process) | Test | Replaced the template launch-performance test with a single-launch smoke test |
 
@@ -446,9 +446,9 @@ QA reviewer, before real testers.
 
 | Finding | Theme | Phase revisited | Change |
 | --- | --- | --- | --- |
-| The top bar came back on any small scroll up, mid-page, which was confusing | Usability | Prototype | The bar hides on scrolling down and stays hidden until the reader is back at the top (`viaHidesNavigationBarOnScroll()`); it still shows at the top, on short pages, while searching, and when a page or tab returns |
+| The top bar came back on any small scroll up, mid-page, which was confusing | Usability | Prototype | The bar hides on scrolling down and stays hidden until the reader is back at the top (`andemosHidesNavigationBarOnScroll()`); it still shows at the top, on short pages, while searching, and when a page or tab returns |
 | With the bar away, the back button went with it | Usability | Prototype | A small floating Liquid Glass back button (`floating.back`) goes back a page, or to Home on a tab's first screen; it fades with the bar and honors Reduce Motion. The edge swipe back stays |
-| Pages were interconnected and finding one book meant several hops (Learn › Saints and the Church › the Church's own texts › Encyclicals › …) | Flow | Discovery | One **Library** (`ViaLibrary`, `LibraryView`): every book and source Via already has, in shelves with counts, searchable across all of them, each one tap from its text or page. Nothing new was written; every entry is read from the existing indexes |
+| Pages were interconnected and finding one book meant several hops (Learn › Saints and the Church › the Church's own texts › Encyclicals › …) | Flow | Discovery | One **Library** (`AndemosLibrary`, `LibraryView`): every book and source Andemos already has, in shelves with counts, searchable across all of them, each one tap from its text or page. Nothing new was written; every entry is read from the existing indexes |
 | The Library had to be found to help | Flow | Prototype | Reached from Home, first on Learn, Scripture's *Open any book*, every study page's Sources, the Church's own texts, and Siri/Spotlight |
 | Home had links scattered down the page | Flow | Prototype | Ten glass shortcut tiles under the greeting (4, 3, 2, or 1 to a row by text size): Pray, Mass readings, Calendar, Saints, Library, Find a parish, Confession times, Reminders, Give, Learn. The separate Mass readings row is gone |
 
@@ -456,7 +456,7 @@ QA reviewer, before real testers.
 
 | Finding | Theme | Phase revisited | Change |
 | --- | --- | --- | --- |
-| Learn had no way through the Catechism itself | Content | Discovery | *Learn › The Catechism*: its four parts, 64 topics (the Creed article by article; the liturgy and seven sacraments; dignity, Beatitudes, freedom, conscience, virtue, sin, grace, the Church, and each commandment; prayer and the Our Father), each with a summary, CCC paragraphs, a passage, a question, a practice, and links to Via’s own pages (`CatechismStudy`, `CatechismView`). Every range checked against vatican.va |
+| Learn had no way through the Catechism itself | Content | Discovery | *Learn › The Catechism*: its four parts, 64 topics (the Creed article by article; the liturgy and seven sacraments; dignity, Beatitudes, freedom, conscience, virtue, sin, grace, the Church, and each commandment; prayer and the Our Father), each with a summary, CCC paragraphs, a passage, a question, a practice, and links to Andemos’s own pages (`CatechismStudy`, `CatechismView`). Every range checked against vatican.va |
 | Nothing on going beyond what is required | Content | Discovery | *The generous life*: 15 topics — holiness, the Beatitudes, the minimum and the more, the counsels (ST I-II q.108 a.4), heroic virtue, the gifts, penance, almsgiving, consecration to Mary, the little way, daily Mass and adoration, direction, a rule of life — each with ways to go further and the note that they are gifts, grace first (CCC 2001–2011) |
 | Plans listed features that didn’t exist; the Mass course and confession guide were behind a plan | Content | Discovery | Each plan now has content of its own (`CoursesForEveryPlan.swift`); unbuilt features moved to *Coming*; courses on prayer and the sacraments are free, with a test that keeps them so |
 
@@ -476,7 +476,7 @@ Before and after screenshots are kept with the review.
 | Recording a practice was tap-only | Interface | Prototype | Swipe from the leading edge, or press and hold, to record or undo, on Home and in Practice; press and hold a prayer to read, copy, or share it |
 | More cut the parish name short ("Saint Brigid of Ki…") | Usability | Prototype | The name sits under *My parish*, in full |
 
-All haptics go through `viaHaptic` (two new moments: `.decade`, `.breath`), so the
+All haptics go through `andemosHaptic` (two new moments: `.decade`, `.breath`), so the
 reader's settings are honored. Nothing written was changed: prayers, Scripture, and
 teaching are only shown differently.
 
@@ -510,18 +510,18 @@ built yet.
 | Item | Status | What exists | What remains | When |
 | --- | --- | --- | --- | --- |
 | Bishops’ conference | Done | Settings and the onboarding question: *Where do you live?* with every country | — | — |
-| National calendars | Built | 84 bishops’ conference calendars, the United States, its neighbors Canada and Mexico first, and every other country (the General Roman Calendar where Via has none yet); each conference’s Sunday transfers. Generated from GCatholic.org (`Tools/gcatholic`); the United States checked against the USCCB, Canada against its Missal | A check of each other calendar against its conference’s Ordo | Ongoing |
+| National calendars | Built | 84 bishops’ conference calendars, the United States, its neighbors Canada and Mexico first, and every other country (the General Roman Calendar where Andemos has none yet); each conference’s Sunday transfers. Generated from GCatholic.org (`Tools/gcatholic`); the United States checked against the USCCB, Canada against its Missal | A check of each other calendar against its conference’s Ordo | Ongoing |
 | Traveling calendar | Done | *Settings › Liturgical calendar › Visiting*: another country’s calendar until a chosen date, with a banner and *Back to home* in the Calendar | Holy days of obligation for each country | After the course |
 | Around the world | Done | On each day, what other countries keep: their own saints and feasts | — | — |
 | Saints of the nations | Built | 605 witnesses only national calendars keep, each with where and when they are kept and links to their life | Written lives in the Cloud of Witnesses’ shape, each reviewed | After the course |
-| Catholic Online | Done | *Read more at Catholic Online* on 284 saint pages, linked only where its feast day matches Via’s (`Tools/catholiconline`) | 63 name matches with other dates, listed in `Tools/catholiconline/REPORT.md` for a person to check | Before release |
+| Catholic Online | Done | *Read more at Catholic Online* on 284 saint pages, linked only where its feast day matches Andemos’s (`Tools/catholiconline`) | 63 name matches with other dates, listed in `Tools/catholiconline/REPORT.md` for a person to check | Before release |
 | Remembered feast days | Done | A friend’s or family member’s feast day, shown in the Calendar, with an optional yearly reminder at a time the reader chooses | — | — |
 | Home parish in onboarding | Done | *Find my parish anywhere* (Apple Maps) in onboarding | — | — |
 | Sign in with Apple and email | Done | Both, with sign-out and delete account | — | — |
 | Plan descriptions and content | Done | Eleven plans, each with content of its own and nothing listed that isn’t built: courses on prayer and the sacraments and Sunday preparation (free); The Creed and Life in Christ (Formation); The generous life retreat and a rule of life (Plus); the Creed and the commandments for children and teens (Family); a family rule of life (Family Plus); godparents and grandparents (Extended Family); a three-generation retreat (Extended Family Plus); classroom units (Education); small groups and a catechist’s kit (Parishes); formation pathways (Dioceses, Archdioceses) | Licenses, dashboards, verification, and cohorts, marked *Coming*; content review | Ongoing |
 | The Catechism and The generous life | Built | 64 Catechism topics in its four parts and 15 on going beyond the minimum, free, in Learn and the Library | Review by a priest or theologian; Spanish for the study text itself | Before release |
 | The Church’s own sources | Done | All 21 councils (texts of 1–7 and articles on 8–19 at New Advent, the Vatican Councils at the Vatican); encyclicals; the Fathers; the 38 Doctors, each with a major work; Canon Law and the Compendium | The Directory for Masses with Children, which is not published online | — |
-| Purchasing through StoreKit | Built | Products, purchase, restore, entitlements; family plans shareable through Family Sharing (`Via.storekit`) | App Store Connect products, the Paid Apps agreement, and Small Business Program enrollment — done by the account holder at developer.apple.com | Before TestFlight |
+| Purchasing through StoreKit | Built | Products, purchase, restore, entitlements; family plans shareable through Family Sharing (`Andemos.storekit`) | App Store Connect products, the Paid Apps agreement, and Small Business Program enrollment — done by the account holder at developer.apple.com | Before TestFlight |
 | Teaching review | Built | Content shows as teaching only with a reviewer, a date, and sources; *Settings › Review the teaching* lets a reviewer record a verdict per area and send it | The review itself, by a priest or qualified theologian | Before release |
 | Parish staff publishing | Built (prototype) | *Parish staff? Post your times* — every post marked Unverified, kept on the device | A server and verified sign-in for parish staff, so posts are shared and confirmed | After the course |
 | Usability testing | Built | *Test with users*: tasks with Start, recording, CSV export | A first round with five or more testers per area (§3.2) — not yet held | Before Dec. 11 |
@@ -530,7 +530,7 @@ built yet.
 | Apple Watch Rosary | Done | Crown or tap to move bead by bead, with haptics; Angelus and Examen reminders | — | — |
 | Siri and Shortcuts | Done | Pray the Angelus, today’s Mass readings, today in the Church, confession times, Mass Mode, record a practice, open the Library | — | — |
 | Navigation | Done | The top bar stays hidden until the top, with a floating back button meanwhile; Home’s ten shortcuts; one searchable Library of every book and source, linked from Home, Learn, and the study pages | Watch for it in the first usability round (§3): whether testers find the Library and the floating back button unprompted | Before Dec. 11 |
-| Library | Done | Scripture, Catechism, Canon Law, councils, encyclicals, Fathers, Doctors, liturgy, prayers, plans, courses, saints, organizations, and the other cited sources, each linked as Via already had it | Deep links for the Old Testament books Via has no address for (they open the Bible’s contents) | After the course |
+| Library | Done | Scripture, Catechism, Canon Law, councils, encyclicals, Fathers, Doctors, liturgy, prayers, plans, courses, saints, organizations, and the other cited sources, each linked as Andemos already had it | Deep links for the Old Testament books Andemos has no address for (they open the Bible’s contents) | After the course |
 | VoiceOver and large text | Built | Every control labelled; text styles throughout; tabs keep their back button to Home | A pass with VoiceOver users and the largest sizes (§3.4) — not yet held | Before Dec. 11 |
 | Languages | To come | A language picker; English only | Translations, each reviewed, beginning with the prayers | After the course |
 | Real giving | To come, on purpose | The Donate button is disabled | Legal, payment-provider, and fundraising review | After review |
@@ -590,7 +590,7 @@ prayer, ranks donors, or sends a reader’s inner life anywhere.
 
 **Iterate — then reach further**
 
-* Via for Parishes, the server and verified staff sign-in, so posted Mass times are
+* Andemos for Parishes, the server and verified staff sign-in, so posted Mass times are
   shared and confirmed.
 * Spanish, then Vietnamese, Tagalog, Korean, and Polish, the languages of many U.S.
   parishes, each reviewed before release.
@@ -603,8 +603,8 @@ prayer, ranks donors, or sends a reader’s inner life anywhere.
 
 | Requirement | Defined in | Built in | Verified by |
 | --- | --- | --- | --- |
-| Theme matches today's season or principal day | §1.6 | `Domain/LiturgicalOccasion.swift`, `App/ViaRootView.swift` | `Liturgical occasions` tests; previews |
-| Day-specific components keep the feast color | §1.6 | `FeastMarker`, `ViaColors.feastAccent`, `LiturgicalDayHero` | Visual review; seasonal task |
+| Theme matches today's season or principal day | §1.6 | `Domain/LiturgicalOccasion.swift`, `App/AndemosRootView.swift` | `Liturgical occasions` tests; previews |
+| Day-specific components keep the feast color | §1.6 | `FeastMarker`, `AndemosColors.feastAccent`, `LiturgicalDayHero` | Visual review; seasonal task |
 | Home Screen icon matches today | §2.3 | `Data/SeasonalAppIcon.swift`, `AppIcon-*` sets | `homeScreenIconCoversEveryColor` test; device check |
 | Testers can preview any season without affecting today | §2.4 | `AppEnvironment.seasonPreview` (not persisted) | Seasonal task; UI test reaches the pane |
 | Feedback captured, summarized, exported | §3–4 | `Domain/PrototypeFeedback.swift`, `Data/PrototypeFeedbackStore.swift`, `Settings/PrototypeTestingView.swift` | `Prototype feedback` tests |
