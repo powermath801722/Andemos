@@ -102,7 +102,7 @@ nonisolated extension PrayerLibrary {
 
                 Then, with chalk — blessed by a priest, if you can — write above the door the year, split around the initials of the three Magi:
 
-                \(epiphanyInscription(year: epiphanyYear(for: .now)))
+                \(epiphanyInscription(year: epiphanyYear(for: AndemosClock.now)))
 
                 The letters stand for Caspar, Melchior, and Balthasar, and for the prayer Christus mansionem benedicat: “May Christ bless this house.”
 

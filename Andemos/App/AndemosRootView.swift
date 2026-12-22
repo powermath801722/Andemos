@@ -66,14 +66,20 @@ struct AndemosRootView: View {
 
     @Environment(\.scenePhase) private var scenePhase
 
+    /// The day the app shows: the tester's date if one is set, else today.
     private var liturgicalDay: LiturgicalDay? {
+        environment.liturgicalCalendar.day(for: environment.testDate == nil ? now : AndemosClock.now)
+    }
+
+    /// The real day, for the Home Screen icon, which never follows a test date.
+    private var realLiturgicalDay: LiturgicalDay? {
         environment.liturgicalCalendar.day(for: now)
     }
 
     /// The color the Home Screen icon should wear: today's theme color, or the
     /// primary green icon when the reader has turned matching off.
     private var homeScreenIconColor: LiturgicalColor {
-        environment.matchesAppIconToDay ? (liturgicalDay?.themeColor ?? .green) : .green
+        environment.matchesAppIconToDay ? (realLiturgicalDay?.themeColor ?? .green) : .green
     }
 
     var body: some View {
@@ -114,7 +120,9 @@ struct AndemosRootView: View {
                     }
                     // Tapping the tab you're on goes back to its first screen,
                     // as in Apple's apps: a new identity rebuilds the stack.
-                    .id(stackResets[tab, default: 0])
+                    // A new test date rebuilds it too, so every page
+                    // recomputes its day.
+                    .id(TabStackIdentity(resets: stackResets[tab, default: 0], testDate: environment.testDate))
                     // The floating back button on a tab's first screen goes
                     // to Home, as the bar's does — on every tab but Home.
                     .environment(\.andemosTabOffersHome, tab != .home)
@@ -143,9 +151,15 @@ struct AndemosRootView: View {
         // A preview is never mistaken for today: while one is on, every tab
         // says so and offers the way back.
         .safeAreaInset(edge: .top, spacing: 0) {
-            if let preview = environment.seasonPreview {
-                SeasonPreviewBanner(occasion: preview) { environment.seasonPreview = nil }
-                    .transition(.move(edge: .top).combined(with: .opacity))
+            VStack(spacing: 0) {
+                if let testDate = environment.testDate {
+                    TestDateBanner(date: testDate) { environment.testDate = nil }
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+                if let preview = environment.seasonPreview {
+                    SeasonPreviewBanner(occasion: preview) { environment.seasonPreview = nil }
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
             }
         }
         // Floats over the content, which scrolls beneath the glass and stops
@@ -243,7 +257,7 @@ struct AndemosRootView: View {
             NavigationStack {
                 DevotionDetailView(
                     devotion: devotion,
-                    day: DevotionCalendar.novenaDay(of: devotion, on: Date(), options: environment.liturgicalCalendar.options)
+                    day: DevotionCalendar.novenaDay(of: devotion, on: AndemosClock.now, options: environment.liturgicalCalendar.options)
                 )
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
@@ -364,6 +378,41 @@ struct SeasonPreviewBanner: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("preview.banner")
     }
+}
+
+/// Says, on every tab, that the app is showing a test date, with the way back.
+struct TestDateBanner: View {
+    let date: Date
+    let onReturnToToday: () -> Void
+
+    var body: some View {
+        HStack(spacing: AndemosSpacing.small) {
+            Image(systemName: "calendar.badge.clock")
+                .accessibilityHidden(true)
+            Text("Testing \(date.formatted(date: .abbreviated, time: .omitted)) — not today")
+                .font(.andemos(.footnote).weight(.semibold))
+                .lineLimit(2)
+            Spacer(minLength: AndemosSpacing.small)
+            Button("Today", action: onReturnToToday)
+                .font(.andemos(.footnote).weight(.bold))
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .tint(AndemosColors.onEmphasisSurface)
+                .accessibilityIdentifier("testDate.returnToToday")
+        }
+        .foregroundStyle(AndemosColors.onEmphasisSurface)
+        .padding(.horizontal, AndemosSpacing.standard)
+        .padding(.vertical, AndemosSpacing.small)
+        .background(AndemosColors.emphasisSurface)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("testDate.banner")
+    }
+}
+
+/// A tab's navigation stack identity: rebuilt on a re-tap and on a new test date.
+private struct TabStackIdentity: Hashable {
+    let resets: Int
+    let testDate: Date?
 }
 
 // MARK: - Previews

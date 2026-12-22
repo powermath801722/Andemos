@@ -20,8 +20,8 @@ struct LiturgicalCalendarView: View {
     @Bindable var environment: AppEnvironment
 
     /// The first day of the month on screen.
-    @State private var displayedMonth = Calendar.liturgical.startOfMonth(for: Date())
-    @State private var selectedDate = Calendar.liturgical.startOfDay(for: Date())
+    @State private var displayedMonth = Calendar.liturgical.startOfMonth(for: AndemosClock.now)
+    @State private var selectedDate = Calendar.liturgical.startOfDay(for: AndemosClock.now)
     @State private var isChoosingMonth = false
     @State private var editingFeast: RememberedFeast?
 
@@ -86,8 +86,8 @@ struct LiturgicalCalendarView: View {
         // never on a day left over from another month.
         .onChange(of: displayedMonth) { _, month in
             guard !gregorian.isDate(selectedDate, equalTo: month, toGranularity: .month) else { return }
-            selectedDate = gregorian.isDate(Date(), equalTo: month, toGranularity: .month)
-                ? gregorian.startOfDay(for: Date())
+            selectedDate = gregorian.isDate(AndemosClock.now, equalTo: month, toGranularity: .month)
+                ? gregorian.startOfDay(for: AndemosClock.now)
                 : gregorian.startOfDay(for: month)
         }
         .sheet(isPresented: $isChoosingMonth) {
@@ -149,9 +149,9 @@ struct LiturgicalCalendarView: View {
 
     @ViewBuilder
     private var monthControls: some View {
-        if !gregorian.isDate(displayedMonth, equalTo: Date(), toGranularity: .month)
+        if !gregorian.isDate(displayedMonth, equalTo: AndemosClock.now, toGranularity: .month)
             || !gregorian.isDateInToday(selectedDate) {
-            Button("Today") { show(Date(), selecting: true) }
+            Button("Today") { show(AndemosClock.now, selecting: true) }
                 .font(.andemos(.subheadline).weight(.semibold))
                 .lineLimit(1)
                 .fixedSize()
@@ -463,7 +463,7 @@ struct LiturgicalCalendarView: View {
 
     /// Shows a remembered feast's next date in the grid.
     private func show(_ feast: RememberedFeast) {
-        let today = gregorian.startOfDay(for: Date())
+        let today = gregorian.startOfDay(for: AndemosClock.now)
         let next = gregorian.nextDate(after: gregorian.date(byAdding: .day, value: -1, to: today) ?? today,
                                       matching: DateComponents(month: feast.month, day: feast.day),
                                       matchingPolicy: .strict)
@@ -473,7 +473,7 @@ struct LiturgicalCalendarView: View {
     // MARK: - Year
 
     private var keyDatesBlock: some View {
-        let today = gregorian.startOfDay(for: Date())
+        let today = gregorian.startOfDay(for: AndemosClock.now)
 
         return StudyBlock(eyebrow: "This liturgical year", title: "Principal dates", tint: AndemosColors.brass) {
             if let year = calendar.year(containing: displayedMonth) {
@@ -547,7 +547,7 @@ struct LiturgicalCalendarView: View {
     }
 
     private var seasonsBlock: some View {
-        let currentSeason = calendar.day(for: Date())?.season
+        let currentSeason = calendar.day(for: AndemosClock.now)?.season
 
         return StudyBlock(eyebrow: "The shape of the year", title: "The seasons", tint: AndemosColors.brass) {
             HorizontalShelf(spacing: AndemosSpacing.small) {
@@ -1175,6 +1175,6 @@ struct CelebrationDetailView: View {
             LiturgicalCalendarView(environment: environment)
         }
         .environment(environment)
-        .liturgicalEnvironment(environment.liturgicalCalendar.day(for: Date()))
+        .liturgicalEnvironment(environment.liturgicalCalendar.day(for: AndemosClock.now))
     }
 }

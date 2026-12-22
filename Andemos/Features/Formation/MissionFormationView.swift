@@ -159,10 +159,10 @@ struct MissionFormationView: View {
 struct MissionSundayCard: View {
     let theme: FormationTheme
 
-    private var today: Date { Calendar.current.startOfDay(for: Date()) }
+    private var today: Date { Calendar.current.startOfDay(for: AndemosClock.now) }
 
     var body: some View {
-        if let sunday = MissionStudy.nextWorldMissionSunday(after: Date()) {
+        if let sunday = MissionStudy.nextWorldMissionSunday(after: AndemosClock.now) {
             let days = Calendar.current.dateComponents([.day], from: today, to: Calendar.current.startOfDay(for: sunday)).day ?? 0
 
             HStack(alignment: .center, spacing: AndemosSpacing.large) {

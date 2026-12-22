@@ -32,7 +32,7 @@ struct CloudOfWitnessesView: View {
     @State private var query = ""
 
     private var today: LiturgicalDay? {
-        (appEnvironment?.liturgicalCalendar ?? LiturgicalCalendar()).day(for: Date())
+        (appEnvironment?.liturgicalCalendar ?? LiturgicalCalendar()).day(for: AndemosClock.now)
     }
 
     var body: some View {
@@ -56,7 +56,7 @@ struct CloudOfWitnessesView: View {
             Text(SaintLibrary.introduction).andemosSupporting()
         }
 
-        if let witness = SaintLibrary.witness(for: today, date: Date()) {
+        if let witness = SaintLibrary.witness(for: today, date: AndemosClock.now) {
             let isFeast = today.map { day in
                 (day.celebrations + day.optionalMemorials).contains { witness.celebrationIDs.contains($0.id) }
             } ?? false
@@ -127,7 +127,7 @@ struct CloudOfWitnessesView: View {
     @ViewBuilder
     private var upcomingStrip: some View {
         let upcoming = SaintLibrary.upcoming(
-            from: Date(), days: 45,
+            from: AndemosClock.now, days: 45,
             liturgicalCalendar: appEnvironment?.liturgicalCalendar ?? LiturgicalCalendar()
         )
         if !upcoming.isEmpty {

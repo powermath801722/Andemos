@@ -268,8 +268,8 @@ struct GivingPlanView: View {
     /// The year of the next Lent not yet over.
     private var nextLentYear: Int {
         let calendar = Calendar.liturgical
-        let year = calendar.component(.year, from: Date())
-        if let last = LentenAlms.days(in: year).last, calendar.startOfDay(for: Date()) <= last { return year }
+        let year = calendar.component(.year, from: AndemosClock.now)
+        if let last = LentenAlms.days(in: year).last, calendar.startOfDay(for: AndemosClock.now) <= last { return year }
         return year + 1
     }
 }

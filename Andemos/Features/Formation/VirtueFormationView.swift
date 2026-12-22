@@ -56,7 +56,7 @@ struct VirtueFormationView: View {
 
         definitionCard
 
-        if let today = VirtueCatalog.virtue(for: Date()) {
+        if let today = VirtueCatalog.virtue(for: AndemosClock.now) {
             StudyBlock(eyebrow: "Consider today", title: "Virtue of the day", tint: theme.tint) {
                 NavigationLink {
                     VirtueDetailView(virtue: today)

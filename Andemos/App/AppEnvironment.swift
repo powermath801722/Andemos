@@ -141,6 +141,16 @@ final class AppEnvironment {
     /// which always follows the real date.
     var seasonPreview: LiturgicalOccasion?
 
+    /// A day to test the app on, as if it were today: the season, the saint,
+    /// the prayers, devotions, and novenas of that day (`AndemosClock`).
+    ///
+    /// Set in More › Settings › Test with users › Test date, or in Debug builds
+    /// at launch with `-AndemosTestDate 2027-03-26`. Never saved; the Home
+    /// Screen icon and widgets keep the real date.
+    var testDate: Date? {
+        didSet { AndemosClock.setTestDate(testDate) }
+    }
+
     /// Whether the welcome, bishops' conference, and sign-in steps have been
     /// seen. Deleting all data shows them again, as on a fresh install.
     var hasCompletedOnboarding: Bool {
@@ -193,6 +203,11 @@ final class AppEnvironment {
         // Launch arguments of the form `-Key value` arrive in the argument domain.
         if let raw = UserDefaults.standard.string(forKey: "AndemosPreviewOccasion") {
             self.seasonPreview = LiturgicalOccasion(rawValue: raw)
+        }
+        if let raw = UserDefaults.standard.string(forKey: "AndemosTestDate"),
+           let date = try? Date(raw, strategy: .iso8601.year().month().day()) {
+            self.testDate = date
+            AndemosClock.setTestDate(date)
         }
         #endif
     }

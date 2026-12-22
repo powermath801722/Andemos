@@ -110,6 +110,7 @@ struct PrototypeTestingView: View {
 
     // MARK: - Season preview
 
+    @ViewBuilder
     private var previewSection: some View {
         Section {
             Picker(selection: $environment.seasonPreview) {
@@ -130,6 +131,39 @@ struct PrototypeTestingView: View {
             Text("Season preview")
         } footer: {
             Text("Reopening Andemos always returns to today.")
+        }
+
+        Section {
+            Toggle(isOn: Binding(
+                get: { environment.testDate != nil },
+                set: { environment.testDate = $0 ? (environment.testDate ?? Date()) : nil }
+            )) {
+                Label("Test another day", systemImage: "calendar.badge.clock")
+            }
+            .accessibilityIdentifier("testing.testDate.toggle")
+
+            if let testDate = environment.testDate {
+                DatePicker(
+                    "Day",
+                    selection: Binding(get: { testDate }, set: { environment.testDate = $0 }),
+                    displayedComponents: .date
+                )
+                .accessibilityIdentifier("testing.testDate.picker")
+
+                // The days testers most often need, one tap away.
+                ForEach(TestDateShortcut.all(around: Date(), calendar: environment.liturgicalCalendar)) { shortcut in
+                    Button {
+                        environment.testDate = shortcut.date
+                    } label: {
+                        LabeledContent(shortcut.title, value: shortcut.date.formatted(date: .abbreviated, time: .omitted))
+                    }
+                    .foregroundStyle(.primary)
+                }
+            }
+        } header: {
+            Text("Test date")
+        } footer: {
+            Text("The whole app behaves as if it were that day: the season and its colors, the saint, the prayers, devotions, novenas, fasting, and holy days. The Home Screen icon and widgets keep the real date. Reopening Andemos returns to today.")
         }
     }
 
@@ -270,6 +304,48 @@ struct PrototypeTaskView: View {
     }
 }
 
+// MARK: - Test date shortcuts
+
+/// A principal day of the coming year, for testing the app on it.
+struct TestDateShortcut: Identifiable {
+    let title: String
+    let date: Date
+    var id: String { title }
+
+    /// The next of each day testers most often check, from `date`.
+    static func all(around date: Date, calendar: LiturgicalCalendar) -> [TestDateShortcut] {
+        let wanted: [(String, LiturgicalOccasion)] = [
+            (String(localized: "First Sunday of Advent"), .advent),
+            (String(localized: "Christmas"), .christmasDay),
+            (String(localized: "Ash Wednesday"), .ashWednesday),
+            (String(localized: "Good Friday"), .goodFriday),
+            (String(localized: "Easter Sunday"), .easterSunday),
+            (String(localized: "Pentecost"), .pentecost),
+            (String(localized: "All Souls"), .allSouls)
+        ]
+        let gregorian = Calendar.liturgical
+        var found: [LiturgicalOccasion: Date] = [:]
+        var day = gregorian.startOfDay(for: date)
+        // A year ahead covers every one of them.
+        let wantedOccasions = Set(wanted.map(\.1))
+        for _ in 0..<400 where found.count < wanted.count {
+            if let liturgicalDay = calendar.day(for: day) {
+                let occasion = liturgicalDay.occasion
+                // Advent by its first Sunday, not whichever Advent day comes first.
+                let isStart = occasion != .advent || (liturgicalDay.isSunday && liturgicalDay.weekOfSeason == 1)
+                if wantedOccasions.contains(occasion), isStart, found[occasion] == nil {
+                    found[occasion] = day
+                }
+            }
+            day = gregorian.date(byAdding: .day, value: 1, to: day) ?? day
+        }
+        return wanted.compactMap { title, occasion in
+            found[occasion].map { TestDateShortcut(title: title, date: $0) }
+        }
+        .sorted { $0.date < $1.date }
+    }
+}
+
 // MARK: - Recording
 
 private struct PrototypeResponseForm: View {
@@ -286,7 +362,7 @@ private struct PrototypeResponseForm: View {
     /// The color the app is wearing right now, preview included.
     private var colorShown: LiturgicalColor {
         environment.seasonPreview?.color
-            ?? environment.liturgicalCalendar.day(for: Date())?.themeColor
+            ?? environment.liturgicalCalendar.day(for: AndemosClock.now)?.themeColor
             ?? .green
     }
 

@@ -248,7 +248,7 @@ final class PracticeEngine {
         return all.filter { !$0.isAnswered } + all.filter(\.isAnswered)
     }
 
-    func addIntention(_ text: String, at date: Date = Date()) throws(PracticeEngineError) {
+    func addIntention(_ text: String, at date: Date = AndemosClock.now) throws(PracticeEngineError) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         context.insert(StoredIntention(text: trimmed, createdAt: date))
@@ -256,7 +256,7 @@ final class PracticeEngine {
     }
 
     /// Marks an intention answered, or reopens it.
-    func toggleAnswered(_ intentionID: UUID, at date: Date = Date()) throws(PracticeEngineError) {
+    func toggleAnswered(_ intentionID: UUID, at date: Date = AndemosClock.now) throws(PracticeEngineError) {
         guard let row = try storedIntention(intentionID) else { return }
         row.answeredAt = row.answeredAt == nil ? date : nil
         try save()
@@ -275,7 +275,7 @@ final class PracticeEngine {
     func recordFormationSession(
         _ kind: FormationSessionKind,
         title: String,
-        at date: Date = Date()
+        at date: Date = AndemosClock.now
     ) throws(PracticeEngineError) {
         let start = calendar.startOfDay(for: date)
         let end = calendar.date(byAdding: .day, value: 1, to: start) ?? date
@@ -310,7 +310,7 @@ final class PracticeEngine {
         quantity: Int,
         currencyCode: String? = nil,
         note: String,
-        on date: Date = Date()
+        on date: Date = AndemosClock.now
     ) throws(PracticeEngineError) {
         guard quantity > 0 else { return }
         context.insert(

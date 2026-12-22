@@ -248,8 +248,8 @@ extension View {
 
 #Preview("Today in the Church") {
     ScrollView {
-        if let day = LiturgicalCalendar().day(for: Date()) {
-            TodayInTheChurchHero(day: day, invitation: DailyInvitationLibrary.invitation(for: Date()))
+        if let day = LiturgicalCalendar().day(for: AndemosClock.now) {
+            TodayInTheChurchHero(day: day, invitation: DailyInvitationLibrary.invitation(for: AndemosClock.now))
                 .padding()
         }
     }

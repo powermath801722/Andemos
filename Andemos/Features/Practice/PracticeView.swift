@@ -19,7 +19,7 @@ struct PracticeView: View {
     @State private var newDetail = ""
     @State private var newCategory: PracticeCategory = .prayer
 
-    private var today: Date { Date() }
+    private var today: Date { AndemosClock.now }
 
     private var practices: [DailyPractice] {
         (try? environment.practiceEngine.dailyPractices(on: today)) ?? []

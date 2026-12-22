@@ -28,8 +28,8 @@ struct YourAndemosSection: View {
                         Label("Patron saint", systemImage: "person.crop.circle.badge.checkmark")
                     }
                 }
-                if let saint = members.patronSaint, let feast = saint.nextFeast(after: Date()) {
-                    let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: feast).day ?? 0
+                if let saint = members.patronSaint, let feast = saint.nextFeast(after: AndemosClock.now) {
+                    let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: AndemosClock.now), to: feast).day ?? 0
                     Label(days == 0 ? String(localized: "Today is \(saint.name)’s feast")
                                     : String(localized: "\(saint.name)’s feast is in \(days) days, on \(feast.formatted(.dateTime.month(.wide).day()))"),
                           systemImage: "calendar.badge.clock")

@@ -21,7 +21,7 @@ struct DevotionsView: View {
     @Environment(AppEnvironment.self) private var appEnvironment: AppEnvironment?
 
     private let theme = FormationTheme.prayer
-    private var now: Date { Date() }
+    private var now: Date { AndemosClock.now }
 
     private var options: LiturgicalCalendarOptions {
         appEnvironment?.liturgicalCalendar.options ?? .universal
@@ -543,7 +543,7 @@ struct OAntiphonsView: View {
             ], citation: "Isaiah 7:14; 11:1; 22:22 · CCC 524", collapses: false)
 
             ForEach(OAntiphon.allCases) { antiphon in
-                let isToday = antiphon == (highlighted ?? OAntiphon.of(Date()))
+                let isToday = antiphon == (highlighted ?? OAntiphon.of(AndemosClock.now))
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     HStack {
                         Text(antiphon.dateTitle).andemosEyebrow()
@@ -603,7 +603,7 @@ struct MonthDedicationsView: View {
             )
 
             ForEach(MonthDedication.all) { month in
-                let isCurrent = month == (highlighted ?? MonthDedication.of(Date()))
+                let isCurrent = month == (highlighted ?? MonthDedication.of(AndemosClock.now))
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(month.monthName).andemosEyebrow()
                     Text(month.title).font(.andemosSerif(.title3))
@@ -680,7 +680,7 @@ struct SeasonGuideView: View {
 
             StudyBlock(eyebrow: "Chaplets and novenas", title: "Prayed step by step", tint: theme.tint) {
                 ForEach(guide.devotions) { devotion in
-                    let day = DevotionCalendar.novenaDay(of: devotion, on: Date(), options: options)
+                    let day = DevotionCalendar.novenaDay(of: devotion, on: AndemosClock.now, options: options)
                     NavigationLink {
                         DevotionDetailView(devotion: devotion, day: day)
                     } label: {
@@ -744,7 +744,7 @@ struct WeekdayDedicationsView: View {
             )
 
             ForEach(WeekdayDedication.all) { dedication in
-                let isCurrent = dedication == (highlighted ?? WeekdayDedication.of(Date()))
+                let isCurrent = dedication == (highlighted ?? WeekdayDedication.of(AndemosClock.now))
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(dedication.dayName).andemosEyebrow()
                     Text(dedication.title).font(.andemosSerif(.title3))

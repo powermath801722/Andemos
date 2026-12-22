@@ -44,7 +44,7 @@ final class MemberStore {
     }
 
     /// The patron saint, when today is their feast.
-    func patronFeastToday(_ date: Date = Date(), calendar: Calendar = .current) -> SaintProfile? {
+    func patronFeastToday(_ date: Date = AndemosClock.now, calendar: Calendar = .current) -> SaintProfile? {
         guard let saint = patronSaint, let next = saint.nextFeast(after: date, calendar: calendar),
               calendar.isDate(next, inSameDayAs: date)
         else { return nil }

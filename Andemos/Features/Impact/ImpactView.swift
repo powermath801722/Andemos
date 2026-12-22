@@ -99,7 +99,7 @@ struct ImpactView: View {
     private func rangeText(_ interval: DateInterval) -> String {
         let end = Calendar.current.date(byAdding: .day, value: -1, to: interval.end) ?? interval.end
         let style = Date.FormatStyle.dateTime.month(.abbreviated).day()
-        let season = period == .season ? (environment.liturgicalCalendar.day(for: Date())?.season.title).map { "\($0) · " } ?? "" : ""
+        let season = period == .season ? (environment.liturgicalCalendar.day(for: AndemosClock.now)?.season.title).map { "\($0) · " } ?? "" : ""
         return "\(season)\(interval.start.formatted(style)) – \(end.formatted(style))"
     }
 
@@ -108,7 +108,7 @@ struct ImpactView: View {
     private func lensCard(_ summary: ImpactSummary) -> some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             ParishIllustration(
-                liturgicalDay: environment.liturgicalCalendar.day(for: Date()),
+                liturgicalDay: environment.liturgicalCalendar.day(for: AndemosClock.now),
                 participation: summary.participation
             )
             .frame(height: 210)

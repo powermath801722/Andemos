@@ -67,7 +67,7 @@ struct AccountSummaryCard: View {
 
     var body: some View {
         let profile = (try? environment.accountStore.profile()) ?? nil
-        let day = environment.liturgicalCalendar.day(for: Date())
+        let day = environment.liturgicalCalendar.day(for: AndemosClock.now)
 
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             HStack(spacing: AndemosSpacing.medium) {

@@ -17,7 +17,7 @@ struct ParishView: View {
 
     @Environment(\.andemosReduceMotion) private var reduceMotion
 
-    private var today: Date { Date() }
+    private var today: Date { AndemosClock.now }
 
     private var activeContext: ActiveParishContext {
         (try? environment.parishStore.activeContext(at: today)) ?? .none

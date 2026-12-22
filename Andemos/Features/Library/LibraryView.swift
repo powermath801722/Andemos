@@ -205,7 +205,7 @@ struct LibraryView: View {
 
     /// Today's day of a novena under way, so it opens where the reader is.
     private func novenaDay(_ devotion: Devotion) -> Int? {
-        DevotionCalendar.novenaDay(of: devotion, on: Date(), options: appEnvironment?.liturgicalCalendar.options ?? .universal)
+        DevotionCalendar.novenaDay(of: devotion, on: AndemosClock.now, options: appEnvironment?.liturgicalCalendar.options ?? .universal)
     }
 
     /// The page in Andemos that holds an entry.

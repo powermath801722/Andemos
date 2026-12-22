@@ -36,7 +36,7 @@ struct ParishHolyDaysCard: View {
 
     var body: some View {
         let conference = HolyDayContext.conference(for: calendar, environment: environment)
-        let upcoming = HolyDaysOfObligation.upcoming(from: Date(), conference: conference, count: 3)
+        let upcoming = HolyDaysOfObligation.upcoming(from: AndemosClock.now, conference: conference, count: 3)
         NavigationLink {
             HolyDaysView(environment: environment, parish: parish)
         } label: {
@@ -134,8 +134,8 @@ struct HolyDaysView: View {
 
     var body: some View {
         let conference = HolyDayContext.conference(for: shownCalendar, environment: environment)
-        let upcoming = HolyDaysOfObligation.upcoming(from: Date(), conference: conference, count: 12)
-            .filter { $0.date < Calendar.liturgical.date(byAdding: .year, value: 1, to: Date()) ?? .distantFuture }
+        let upcoming = HolyDaysOfObligation.upcoming(from: AndemosClock.now, conference: conference, count: 12)
+            .filter { $0.date < Calendar.liturgical.date(byAdding: .year, value: 1, to: AndemosClock.now) ?? .distantFuture }
 
         FormationPage(title: String(localized: "Holy days")) {
             FormationDetailHeader(

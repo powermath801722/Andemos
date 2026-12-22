@@ -28,7 +28,7 @@ struct MassModeView: View {
     @State private var reflection = ""
     @State private var isShowingPrayer = false
 
-    private var day: LiturgicalDay? { environment.liturgicalCalendar.day(for: Date()) }
+    private var day: LiturgicalDay? { environment.liturgicalCalendar.day(for: AndemosClock.now) }
 
     var body: some View {
         ZStack {

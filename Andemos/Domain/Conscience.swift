@@ -616,7 +616,7 @@ nonisolated struct ConscienceStore: Sendable {
 
     /// The marks, cleared first if the reader's auto-clear time has passed
     /// since the first mark.
-    func load(now: Date = .now) -> ConscienceRecord {
+    func load(now: Date = AndemosClock.now) -> ConscienceRecord {
         guard let data = try? Data(contentsOf: fileURL),
               var record = try? JSONDecoder().decode(ConscienceRecord.self, from: data)
         else { return ConscienceRecord() }
@@ -647,7 +647,7 @@ nonisolated struct ConscienceStore: Sendable {
 
     /// Marks or unmarks one question.
     @discardableResult
-    func toggle(_ question: ExaminationQuestion, now: Date = .now) -> ConscienceRecord {
+    func toggle(_ question: ExaminationQuestion, now: Date = AndemosClock.now) -> ConscienceRecord {
         var record = load(now: now)
         if record.marks[question.id] == nil {
             record.marks[question.id] = now

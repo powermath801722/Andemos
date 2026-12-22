@@ -34,7 +34,7 @@ struct HomeView: View {
     /// How many practices Home shows before deferring to the Practice tab.
     private let previewCount = 3
 
-    private var today: Date { Date() }
+    private var today: Date { AndemosClock.now }
 
     /// Reads use `try?` because they run during view-body evaluation, where
     /// recording an error would mutate observable state mid-update.

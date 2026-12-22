@@ -18,7 +18,7 @@ extension PenanceAge {
 struct FastingView: View {
     let conference: PenanceConference
     let liturgicalCalendar: LiturgicalCalendar
-    var today: Date = .now
+    var today: Date = AndemosClock.now
 
     @AppStorage(PenanceAge.storageKey) private var ageRaw = PenanceAge.unspecified.rawValue
 

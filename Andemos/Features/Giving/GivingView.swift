@@ -26,7 +26,7 @@ struct GivingView: View {
 
     @Environment(AppEnvironment.self) private var appEnvironment: AppEnvironment?
 
-    private var today: Date { Date() }
+    private var today: Date { AndemosClock.now }
 
     /// The reader's parish, for its pantry list and volunteer needs.
     private var activeParish: ParishReference? {

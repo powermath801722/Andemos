@@ -129,7 +129,7 @@ struct HomeShortcutGrid: View {
         Group {
             switch shortcut {
             case .massReadings:
-                if let url = HomeView.massReadingsURL(for: Date()) {
+                if let url = HomeView.massReadingsURL(for: AndemosClock.now) {
                     Link(destination: url) { label }
                 }
             case .give:
