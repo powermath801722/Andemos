@@ -13,8 +13,8 @@ struct PrayerFormationView: View {
 
     @Environment(AppEnvironment.self) private var appEnvironment: AppEnvironment?
 
-    private var currentHour: Int { Calendar.current.component(.hour, from: Date()) }
-    private var todaysMysteries: RosaryMysterySet { .suggested(for: Date()) }
+    private var currentHour: Int { Calendar.current.component(.hour, from: AndemosClock.now) }
+    private var todaysMysteries: RosaryMysterySet { .suggested(for: AndemosClock.now) }
 
     var body: some View {
         FormationPage(title: theme.title) {
@@ -24,6 +24,20 @@ struct PrayerFormationView: View {
             // and every prayer are the first thing here, one tap from Home.
             guidesBlock
             rhythmBlock
+
+            // Time before the Blessed Sacrament, guided at your own pace.
+            NavigationLink {
+                AdorationGuideView()
+            } label: {
+                FormationLinkRow(
+                    title: "Eucharistic Adoration",
+                    detail: "Stay a few minutes, an hour, or as long as you like — with what to pray",
+                    symbol: "sun.max",
+                    tint: theme.tint
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("prayer.adoration")
 
             StudyStatusNote()
 
@@ -210,7 +224,7 @@ struct PrayerFormationView: View {
 
     /// Novenas under way and the season's prayers, in a line.
     private var todaysDevotionsDetail: String {
-        let novenas = DevotionCalendar.novenasUnderWay(on: Date(), options: appEnvironment?.liturgicalCalendar.options ?? .universal)
+        let novenas = DevotionCalendar.novenasUnderWay(on: AndemosClock.now, options: appEnvironment?.liturgicalCalendar.options ?? .universal)
         if let first = novenas.first {
             return String(localized: "Today: day \(first.day) of the \(first.devotion.title). Chaplets, novenas, and the Stations.")
         }
@@ -476,9 +490,9 @@ private struct PrayerPeek: View {
 struct RosaryView: View {
     let theme: FormationTheme
 
-    @State private var selection: RosaryMysterySet = .suggested(for: Date())
+    @State private var selection: RosaryMysterySet = .suggested(for: AndemosClock.now)
 
-    private var suggested: RosaryMysterySet { .suggested(for: Date()) }
+    private var suggested: RosaryMysterySet { .suggested(for: AndemosClock.now) }
 
     var body: some View {
         FormationPage(title: "The Rosary") {
@@ -593,7 +607,7 @@ struct RosaryPrayerView: View {
 
     /// Today's color, so the Lock Screen matches the app.
     private var colorName: String {
-        appEnvironment?.liturgicalCalendar.day(for: Date())?.themeColor.rawValue ?? "green"
+        appEnvironment?.liturgicalCalendar.day(for: AndemosClock.now)?.themeColor.rawValue ?? "green"
     }
     private var step: RosaryStep { steps[min(index, steps.count - 1)] }
 
@@ -847,7 +861,7 @@ struct ScriptureReading: Hashable, Sendable {
     let text: String
 
     /// Today's passage from the daily invitations.
-    static func today(_ date: Date = Date()) -> ScriptureReading? {
+    static func today(_ date: Date = AndemosClock.now) -> ScriptureReading? {
         guard let invitation = DailyInvitationLibrary.invitation(for: date),
               let text = invitation.passageText else { return nil }
         return ScriptureReading(reference: invitation.scriptureReference, text: text)
