@@ -1,4 +1,4 @@
-"""Via's own saints, read from its Swift sources, so the index can link to
+"""Andemos's own saints, read from its Swift sources, so the index can link to
 them instead of repeating them: the SaintLibrary profiles (with the dates of
 their celebrations and their Roman Martyrology day) and the NationalWitness
 saints of the national calendars (with the dates they are kept)."""
@@ -6,7 +6,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT
 
-DOMAIN = os.path.join(ROOT, "Via", "Domain")
+DOMAIN = os.path.join(ROOT, "Andemos", "Domain")
 
 
 def read(name):

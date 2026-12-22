@@ -1,4 +1,4 @@
-// caption.swift — burns captions into a screen recording of Via.
+// caption.swift — burns captions into a screen recording of Andemos.
 //
 // Usage:
 //   swift Tools/demo/caption.swift <input.mov|mp4> <captions.json> <output.mp4> [width] [segments]

@@ -159,7 +159,7 @@ def martyrology_days():
     txt = os.path.join(CACHE, "rm", "rm.txt")
     if not os.path.exists(pdf):
         os.makedirs(os.path.dirname(pdf), exist_ok=True)
-        subprocess.run(["curl", "-sL", "-A", "ViaSaintsIndex/1.0", "-o", pdf, RM_URL])
+        subprocess.run(["curl", "-sL", "-A", "AndemosSaintsIndex/1.0", "-o", pdf, RM_URL])
     if not os.path.exists(txt):
         subprocess.run(["swift", os.path.join(HERE, "pdf_text.swift"), pdf])
     t = open(txt, encoding="utf-8").read()

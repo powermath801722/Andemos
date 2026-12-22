@@ -1,8 +1,8 @@
-"""Match GCatholic's USA entries to Via's own celebration ids."""
+"""Match GCatholic's USA entries to Andemos's own celebration ids."""
 import re, unicodedata, collections
 from parse import parse
 
-CYCLE = "../../Via/Domain/SanctoralCycle.swift"
+CYCLE = "../../Andemos/Domain/SanctoralCycle.swift"
 STOP = set("saint saints blessed the of and a an bishop bishops priest priests martyr martyrs virgin virgins doctor doctors religious pope deacon abbot apostle apostles companions church our lady mary blessed virgin hermit monk founder founders first holy most".split())
 
 def norm(t):
@@ -34,7 +34,7 @@ def build(us_entries):
         if best and score(best["title"], e["title"]) > 0.2:
             mapping[e["key"]] = best["id"]
         else:
-            # Not on the same date in Via (e.g. a feast Via computes): match by name anywhere.
+            # Not on the same date in Andemos (e.g. a feast Andemos computes): match by name anywhere.
             best = max(mine, key=lambda c: score(c["title"], e["title"]))
             if score(best["title"], e["title"]) >= 0.99 and len(set(norm(e["title"])) - STOP) >= 2:
                 mapping[e["key"]] = best["id"]

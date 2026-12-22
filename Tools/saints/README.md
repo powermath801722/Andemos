@@ -1,6 +1,6 @@
 # Tools/saints — "All saints, A to Z"
 
-Builds `Via/Domain/SaintIndex+Data*.swift`, the entries behind the app's
+Builds `Andemos/Domain/SaintIndex+Data*.swift`, the entries behind the app's
 **All saints, A to Z** list (Saints › Cloud of Witnesses). The Mass calendar
 is not touched: a feast day here is only the date the sources give.
 
@@ -17,7 +17,7 @@ python3 -I Tools/saints/build.py           # step 3: match, check, write Swift +
 `OFFLINE=1 python3 -I Tools/saints/build.py` reruns step 3 from the cache only.
 Downloads are cached in `/tmp/saints_dl` (one folder per site; failures are
 remembered as `.fail`), working JSON in `/tmp/saints_work`. Requests are one at
-a time per site, 0.3 s apart, with a `ViaSaintsIndex/1.0` user agent, and back
+a time per site, 0.3 s apart, with a `AndemosSaintsIndex/1.0` user agent, and back
 off when a site answers 429/503. The Roman Martyrology PDF is turned into text
 with `swift Tools/saints/pdf_text.swift` (PDFKit), run automatically.
 
@@ -47,13 +47,13 @@ with `swift Tools/saints/pdf_text.swift` (PDFKit), run automatically.
 - **Included** only with at least one reputable source; the rest are listed
   in REPORT.md as excluded. Catholic Online and CatholicSaints.Info alone
   never make an entry.
-- **Linked to Via**: an entry is linked to a `SaintProfile` (SaintLibrary) or a
+- **Linked to Andemos**: an entry is linked to a `SaintProfile` (SaintLibrary) or a
   `NationalWitness` when the name matches and a date, the death year, or the
   Catholic Online page is shared; it then opens that page. Profiles and
   witnesses the index doesn't name are added to the A–Z list in Swift
-  (`SaintIndex.rows`), so each of Via's saints appears once.
+  (`SaintIndex.rows`), so each of Andemos's saints appears once.
 
 Files: `common.py` (fetching, names, which hosts count), `gather.py`,
 `candidates.py`, `prefetch.py`, `sources.py` (what each page states),
-`existing.py` (Via's own saints, read from the Swift sources), `build.py`,
+`existing.py` (Andemos's own saints, read from the Swift sources), `build.py`,
 `pdf_text.swift`.

@@ -1,10 +1,10 @@
 # What the generator left out
 
-Days whose date moves each year, and entries it could not match to Via's own.
+Days whose date moves each year, and entries it could not match to Andemos's own.
 
 ## AD
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## AO
@@ -13,7 +13,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## AR
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): Our Lady of the Valley
 - left out (date moves each year): The Annunciation of the Lord
 
@@ -30,7 +30,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## AT
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## AU
@@ -39,7 +39,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## BA
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## BE
@@ -52,7 +52,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## BO
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## BR
@@ -73,7 +73,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## CH
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## CL
@@ -94,13 +94,13 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## CZ
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## DE
 
-- left out (computed by Via): The Epiphany of the Lord
-- left out (computed by Via): The Immaculate Heart of the Blessed Virgin Mary
+- left out (computed by Andemos): The Epiphany of the Lord
+- left out (computed by Andemos): The Immaculate Heart of the Blessed Virgin Mary
 - left out (date moves each year): The Annunciation of the Lord
 
 ## DK
@@ -122,12 +122,12 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## ES
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## FI
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): All Saints
 - left out (date moves each year): The Annunciation of the Lord
 
@@ -137,7 +137,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## GB-ENG
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## GB-SCT
@@ -146,12 +146,12 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## GB-WLS
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## GT
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## GU
@@ -165,12 +165,12 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## HOLYLAND
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## HR
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## HT
@@ -179,7 +179,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## HU
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## ID
@@ -189,7 +189,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## IE
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## IN
@@ -198,7 +198,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## IT
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## JP
@@ -215,23 +215,23 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## LI
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## LT
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## LU
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): Our Lady Consoler of the Afflicted
 - left out (date moves each year): The Annunciation of the Lord
 
 ## MC
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## MO
@@ -266,7 +266,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## NO
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## NZ
@@ -275,7 +275,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## PA
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## PE
@@ -289,12 +289,12 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## PL
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## PR
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## PT
@@ -303,7 +303,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## RU
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## RW
@@ -318,7 +318,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## SE
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 - left out (date moves each year): The Presentation of the Lord
 
@@ -328,17 +328,17 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## SI
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## SK
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## SM
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 - left out (date moves each year): our lady mother of graces
 
@@ -371,7 +371,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## UA
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 
 ## UG
@@ -380,7 +380,7 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## VE
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): Our Lady Mother of the Good Shepherd
 - left out (date moves each year): The Annunciation of the Lord
 
@@ -400,6 +400,6 @@ Days whose date moves each year, and entries it could not match to Via's own.
 
 ## general
 
-- left out (computed by Via): The Epiphany of the Lord
+- left out (computed by Andemos): The Epiphany of the Lord
 - left out (date moves each year): The Annunciation of the Lord
 

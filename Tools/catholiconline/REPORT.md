@@ -1,8 +1,8 @@
 # Catholic Online cross-check
 
-Saints whose name matches a Catholic Online page whose feast day differs from the date Via keeps. Not linked; for a person to check.
+Saints whose name matches a Catholic Online page whose feast day differs from the date Andemos keeps. Not linked; for a person to check.
 
-- Abraham: Via keeps 10/9; Catholic Online gives 2/5 (id 1079)
+- Abraham: Andemos keeps 10/9; Catholic Online gives 2/5 (id 1079)
 - Blessed Adolph Kolping: kept on 12/4; Catholic Online gives 12/6 (id 7008)
 - Blessed Charles the Good: kept on 10/21; Catholic Online gives 3/2 (id 483)
 - Blessed Diego Luis de San Vitores: kept on 1/13; Catholic Online gives 10/6 (id 7140)
@@ -12,9 +12,9 @@ Saints whose name matches a Catholic Online page whose feast day differs from th
 - Saint Aidan of Ferns: kept on 1/30; Catholic Online gives 1/31 (id 1193)
 - Saint Alban: kept on 6/20; Catholic Online gives 6/22 (id 329)
 - Saint Albert of Jerusalem: kept on 9/17; Catholic Online gives 9/25 (id 1211)
-- Saint Alphonsus Rodríguez: Via keeps 10/31; Catholic Online gives 10/30 (id 1285)
-- Saint Andrew: Via keeps 11/30; Catholic Online gives 5/15 (id 1386)
-- Saint Apollinaris: Via keeps 7/20; Catholic Online gives 1/8 (id 448)
+- Saint Alphonsus Rodríguez: Andemos keeps 10/31; Catholic Online gives 10/30 (id 1285)
+- Saint Andrew: Andemos keeps 11/30; Catholic Online gives 5/15 (id 1386)
+- Saint Apollinaris: Andemos keeps 7/20; Catholic Online gives 1/8 (id 448)
 - Saint Artémides Zatti: kept on 11/13; Catholic Online gives 3/15 (id 46103)
 - Saint Asaph: kept on 5/5; Catholic Online gives 5/1 (id 1568)
 - Saint Benedict the Moor: kept on 10/5; Catholic Online gives 4/4 (id 871)
@@ -26,8 +26,8 @@ Saints whose name matches a Catholic Online page whose feast day differs from th
 - Saint Cuthbert: kept on 9/4; Catholic Online gives 3/20 (id 491)
 - Saint David: kept on 12/15; Catholic Online gives 3/1 (id 220)
 - Saint Dismas: kept on 10/12; Catholic Online gives 3/25 (id 114)
-- Saint Dominic Savio: Via keeps 3/9; Catholic Online gives 5/6 (id 43)
-- Saint Elizabeth of Portugal: Via keeps 7/5; Catholic Online gives 7/4 (id 116)
+- Saint Dominic Savio: Andemos keeps 3/9; Catholic Online gives 5/6 (id 43)
+- Saint Elizabeth of Portugal: Andemos keeps 7/5; Catholic Online gives 7/4 (id 116)
 - Saint Eulogius of Cordoba: kept on 1/9; Catholic Online gives 3/11 (id 3226)
 - Saint Fiacre: kept on 8/30; Catholic Online gives 9/1 (id 276)
 - Saint Francis Borgia: kept on 10/3; Catholic Online gives 10/10 (id 643)
@@ -38,7 +38,7 @@ Saints whose name matches a Catholic Online page whose feast day differs from th
 - Saint Jan Sarkander: kept on 5/30, 5/6; Catholic Online gives 3/17 (id 3910)
 - Saint John Roberts: kept on 12/10; Catholic Online gives 10/25 (id 4035)
 - Saint John of Dukla: kept on 7/8; Catholic Online gives 9/28 (id 7290)
-- Saint Joseph of Arimathea: Via keeps 8/31; Catholic Online gives 3/17 (id 4081)
+- Saint Joseph of Arimathea: Andemos keeps 8/31; Catholic Online gives 3/17 (id 4081)
 - Saint José Manyanet y Vives: kept on 12/16; Catholic Online gives 12/17 (id 7314)
 - Saint José Maria de Yermo y Parres: kept on 9/19; Catholic Online gives 9/20 (id 7315)
 - Saint Justin de Jacobis: kept on 7/30; Catholic Online gives 7/31 (id 701)

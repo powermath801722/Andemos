@@ -9,7 +9,7 @@ import hashlib, html, json, os, re, subprocess, time, unicodedata, calendar as c
 
 CACHE = os.environ.get("SAINTS_CACHE", "/tmp/saints_dl")
 WORK = os.environ.get("SAINTS_WORK", "/tmp/saints_work")
-USER_AGENT = "ViaSaintsIndex/1.0 (Via Catholic app student project; polite cached crawler)"
+USER_AGENT = "AndemosSaintsIndex/1.0 (Via Catholic app student project; polite cached crawler)"
 SLEEP = 0.3
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))

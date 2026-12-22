@@ -1,12 +1,12 @@
 # USCCB calendar check
 
-Via never stores a table of dates. It computes every liturgical day — for any
+Andemos never stores a table of dates. It computes every liturgical day — for any
 year, past or future — from Easter and the Church's norms (see
-`Via/Domain/LiturgicalCalendar.swift` and `SanctoralCalendar.swift`).
+`Andemos/Domain/LiturgicalCalendar.swift` and `SanctoralCalendar.swift`).
 
 What lives here is the *check*: the USCCB's published Liturgical Calendar for
 the Dioceses of the United States, turned into a test fixture so that the unit
-tests compare Via's computed color, rank, and optional memorials against the
+tests compare Andemos's computed color, rank, and optional memorials against the
 published calendar for every single day.
 
 Currently ingested: **2026, 2027, 2028** (30 November 2025 – 31 December 2028).
@@ -35,7 +35,7 @@ The USCCB posts each year's calendar about eighteen months ahead at
    python3 make_fixture.py 2026cal.txt 2027cal.txt 2028cal.txt 2029cal.txt
    ```
 
-4. Update `PublishedCalendars.usccb` in `Via/Domain/PublishedCalendars.swift`
+4. Update `PublishedCalendars.usccb` in `Andemos/Domain/PublishedCalendars.swift`
    to the new first and last dates the script prints. A test fails until the
    two agree, so the app never claims a year has been checked when it has not.
 

@@ -1,6 +1,6 @@
 //
 //  RosaryActivity.swift
-//  Shared by Via and ViaWidgetsExtension
+//  Shared by Andemos and AndemosWidgetsExtension
 //
 //  The Live Activity for a Rosary in progress: which mysteries, which decade,
 //  and which bead, on the Lock Screen and in the Dynamic Island. It carries

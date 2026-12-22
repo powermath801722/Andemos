@@ -1,7 +1,7 @@
 """Compare each GCatholic national calendar with GCatholic's USA calendar and
 list what differs: celebrations added or moved, removed, or ranked differently.
 
-Via's own calendar is the USA calendar, checked day by day against the USCCB,
+Andemos's own calendar is the USA calendar, checked day by day against the USCCB,
 so a nation is that calendar plus these differences. Only fixed-date
 celebrations are kept; anything whose date moves from year to year (a
 Thursday after Pentecost, a Monday in September) is left out and listed."""
