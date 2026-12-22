@@ -338,6 +338,8 @@ struct AndemosScreenBackground: View {
     var body: some View {
         ZStack(alignment: .top) {
             AndemosColors.seasonalBackground
+            // The season's glow and its faint pattern, under everything else.
+            SeasonalBackdrop(occasion: showsArtwork ? occasion : nil)
             LinearGradient(
                 colors: [AndemosColors.seasonalWash, AndemosColors.seasonalWash.opacity(0)],
                 startPoint: .top,
