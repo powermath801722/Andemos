@@ -316,7 +316,7 @@ struct FundingDetailView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            AndemosList {
                 Section {
                     VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                         Text(request.status.title)

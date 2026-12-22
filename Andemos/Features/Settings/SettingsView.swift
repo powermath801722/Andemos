@@ -15,7 +15,7 @@ struct SettingsView: View {
 
     /// Pushed from the More tab, which owns the navigation stack.
     var body: some View {
-        List {
+        AndemosList {
             if query.trimmingCharacters(in: .whitespaces).isEmpty {
                 ForEach(SettingsSection.allCases) { section in
                     if !section.panes.isEmpty {
@@ -100,7 +100,7 @@ struct PracticeSettingsView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 Toggle("Count Virtue Points", isOn: binding(\.recordsVirtuePoints))
                     .tint(AndemosColors.accent)
@@ -174,7 +174,7 @@ struct WorshipSettingsView: View {
     let environment: AppEnvironment
 
     var body: some View {
-        List {
+        AndemosList {
             QuietAndMassModeSections(environment: environment)
         }
         .andemosListBackground()
@@ -248,7 +248,7 @@ struct CalendarSettingsView: View {
     @AppStorage(SeasonalArtwork.settingKey) private var showsSeasonalArtwork = true
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 NavigationLink {
                     NationalCalendarPicker(title: "Your country", selection: $environment.nationalCalendarID)
@@ -344,7 +344,7 @@ struct PrivacySettingsView: View {
     @State private var exportText: String?
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 ForEach([
                     ("checkmark.circle", "Your rule of life and practice records"),
@@ -420,7 +420,7 @@ struct AboutSettingsView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 AndemosLockup(size: 48).padding(.vertical, AndemosSpacing.small)
                 LabeledContent("Version", value: appVersion)
@@ -479,7 +479,7 @@ struct PrayerTimesView: View {
     @State private var isDenied = false
 
     var body: some View {
-        List {
+        AndemosList {
             if times.isEmpty {
                 ContentUnavailableView {
                     Label("No reminders yet", systemImage: "list.bullet.circle")
@@ -662,7 +662,7 @@ private struct PrayerTimeEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     Picker(selection: $prayer) {
                         ForEach(PrayerReminder.allCases) { option in

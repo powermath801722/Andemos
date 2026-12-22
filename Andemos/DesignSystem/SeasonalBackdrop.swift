@@ -24,8 +24,11 @@ import SwiftUI
 
 struct SeasonalBackdrop: View {
     let occasion: LiturgicalOccasion?
+    /// A celebration the page is about; its companions replace today's.
+    var honoring: Celebration? = nil
 
     @Environment(\.liturgicalTheme) private var theme
+    @Environment(\.liturgicalPalette) private var todaysPalette
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -38,7 +41,7 @@ struct SeasonalBackdrop: View {
             ZStack(alignment: .top) {
                 glow
                 if let occasion {
-                    SeasonalPattern(motif: SeasonalMotif(occasion), ink: patternInk(for: occasion))
+                    SeasonalPattern(motif: SeasonalMotif(occasion), inks: patternInks(for: occasion))
                         .mask {
                             // Strongest at the head of the page, gone by its
                             // middle, so the body of the text sits on plain color.
@@ -55,40 +58,53 @@ struct SeasonalBackdrop: View {
         }
     }
 
-    /// A soft wash of the season's color and gold across the head of the
-    /// page, uneven like light through a window, fading to nothing.
+    /// The companions of the page's color: the honored celebration's, or today's.
+    private var palette: LiturgicalPalette {
+        honoring.flatMap(LiturgicalPalette.forCelebration) ?? todaysPalette
+    }
+
+    /// A soft wash of the season's color and its companions across the head
+    /// of the page — in Advent, violet with midnight and candle gold; for a
+    /// martyr, crimson with the palm's green — uneven like light through a
+    /// window, and fading to nothing well before the text below.
     private var glow: some View {
         let strength = colorScheme == .dark ? 1.25 : 1.0
         let accent = theme.accent
-        let gold = LiturgicalTheme.haloGold
+        let first = palette.primary
+        let second = palette.secondary
+        let third = palette.tertiary
         return MeshGradient(
             width: 3,
-            height: 3,
+            height: 4,
             points: [
-                [0, 0], [0.55, 0], [1, 0],
-                [0, 0.32], [0.62, 0.26], [1, 0.36],
+                [0, 0], [0.5, 0], [1, 0],
+                [0, 0.2], [0.58, 0.16], [1, 0.24],
+                [0, 0.46], [0.42, 0.42], [1, 0.5],
                 [0, 1], [0.5, 1], [1, 1]
             ],
             colors: [
-                accent.opacity(0.16 * strength), gold.opacity(0.10 * strength), accent.opacity(0.20 * strength),
-                accent.opacity(0.05 * strength), gold.opacity(0.04 * strength), accent.opacity(0.07 * strength),
+                first.opacity(0.20 * strength), second.opacity(0.14 * strength), accent.opacity(0.20 * strength),
+                second.opacity(0.10 * strength), third.opacity(0.12 * strength), first.opacity(0.12 * strength),
+                third.opacity(0.04 * strength), first.opacity(0.04 * strength), second.opacity(0.05 * strength),
                 .clear, .clear, .clear
             ]
         )
-        .frame(height: 520)
+        .frame(height: 600)
         .frame(maxHeight: .infinity, alignment: .top)
     }
 
-    /// Gold for the feasts of light, the season's color the rest of the year.
-    private func patternInk(for occasion: LiturgicalOccasion) -> Color {
+    /// Gold for the feasts of light, the season's color the rest of the year,
+    /// with every other row in its first companion, as damask is woven in two.
+    private func patternInks(for occasion: LiturgicalOccasion) -> [Color] {
         // Faint enough that the page's darkest words keep their contrast,
         // visible enough to be felt.
         let opacity = colorScheme == .dark ? 0.09 : 0.08
+        let companion = palette.secondary.opacity(opacity)
         switch occasion {
         case .christmasDay, .christmasSeason, .easterSunday, .easterSeason, .solemnity:
-            return LiturgicalTheme.haloGold.opacity(opacity * 1.2)
+            return [LiturgicalTheme.haloGold.opacity(opacity * 1.2), companion]
         default:
-            return theme.accent.opacity(opacity)
+            return [theme.accent.opacity(opacity), companion]
         }
     }
 }
@@ -116,7 +132,17 @@ enum SeasonalMotif: Equatable {
 /// The motif repeated across the page on a half-drop grid, as damask is woven.
 struct SeasonalPattern: View {
     let motif: SeasonalMotif
-    let ink: Color
+    /// The inks, taken in turn row by row.
+    let inks: [Color]
+
+    init(motif: SeasonalMotif, inks: [Color]) {
+        self.motif = motif
+        self.inks = inks.isEmpty ? [.clear] : inks
+    }
+
+    init(motif: SeasonalMotif, ink: Color) {
+        self.init(motif: motif, inks: [ink])
+    }
 
     /// The distance between motifs.
     private let spacing: CGFloat = 46
@@ -129,7 +155,7 @@ struct SeasonalPattern: View {
                 // Every other row shifts half a step, so the motifs interlock.
                 var x: CGFloat = row.isMultiple(of: 2) ? spacing * 0.5 : spacing
                 while x < size.width + spacing {
-                    draw(motif, at: CGPoint(x: x, y: y), in: context)
+                    draw(motif, at: CGPoint(x: x, y: y), ink: inks[row % inks.count], in: context)
                     x += spacing
                 }
                 y += spacing * 0.866
@@ -139,7 +165,7 @@ struct SeasonalPattern: View {
         .accessibilityHidden(true)
     }
 
-    private func draw(_ motif: SeasonalMotif, at c: CGPoint, in context: GraphicsContext) {
+    private func draw(_ motif: SeasonalMotif, at c: CGPoint, ink: Color, in context: GraphicsContext) {
         let fill = GraphicsContext.Shading.color(ink)
         let line = StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round)
         switch motif {

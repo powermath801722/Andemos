@@ -23,6 +23,14 @@ struct AndemosTabBar: View {
     var onReselect: (AndemosTab) -> Void = { _ in }
 
     @Environment(\.andemosReduceMotion) private var reduceMotion
+    @Environment(\.liturgicalPalette) private var palette
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    /// The glass, faintly stained with the season's companion color, like
+    /// light through a church window. Plain glass under Increase Contrast.
+    private var stainedGlass: Glass {
+        contrast == .increased ? .regular.interactive() : .regular.tint(palette.primary.opacity(0.12)).interactive()
+    }
     @Namespace private var glassNamespace
 
     var body: some View {
@@ -80,7 +88,7 @@ struct AndemosTabBar: View {
             }
         }
         .clipShape(.capsule)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .glassEffect(stainedGlass, in: .capsule)
         .glassEffectID("tabBar", in: glassNamespace)
     }
 
@@ -114,8 +122,17 @@ struct AndemosTabBar: View {
             .frame(height: 46)
             .background {
                 if isSelected {
+                    // The season's color running into its companion, edged
+                    // in the companion, so the chosen tab is plainly lit.
                     Capsule()
-                        .fill(AndemosColors.accent.opacity(0.14))
+                        .fill(LinearGradient(
+                            colors: [AndemosColors.accent.opacity(0.16), palette.secondary.opacity(0.18)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ))
+                        .overlay {
+                            Capsule().strokeBorder(palette.secondary.opacity(0.45), lineWidth: 0.75)
+                        }
                 }
             }
             .contentShape(.capsule)
@@ -158,7 +175,7 @@ struct AndemosTabBar: View {
                 .contentShape(.capsule)
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .capsule)
+            .glassEffect(stainedGlass, in: .capsule)
             .glassEffectID("tabBar", in: glassNamespace)
             .accessibilityLabel("\(selection.title). Show all destinations")
 

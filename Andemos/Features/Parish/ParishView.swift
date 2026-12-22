@@ -474,7 +474,7 @@ struct PostParishTimesSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     Picker("What", selection: $kind) {
                         Text("Mass").tag(LiturgicalSchedule.Kind.mass)

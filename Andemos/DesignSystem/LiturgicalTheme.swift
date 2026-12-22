@@ -38,6 +38,9 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
     let wash: Color
     /// The full-screen background in this color, behind every page.
     let background: Color
+    /// Cards and list rows: a parchment tinted with the color, so nothing on
+    /// the page is the system's plain white. Body text stays ink on it.
+    let surface: Color
 
     static func resolve(_ color: LiturgicalColor) -> LiturgicalTheme {
         switch color {
@@ -49,7 +52,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(35, 61, 49), dark: rgb(30, 48, 40)),
                 onEmphasisSurface: dynamic(light: rgb(250, 249, 244), dark: rgb(236, 238, 232)),
                 wash: dynamic(light: rgb(234, 240, 232), dark: rgb(28, 40, 34)),
-                background: dynamic(light: rgb(228, 237, 229), dark: rgb(17, 28, 23))
+                background: dynamic(light: rgb(228, 237, 229), dark: rgb(17, 28, 23)),
+                surface: dynamic(light: rgb(246, 248, 241), dark: rgb(24, 36, 30))
             )
         case .violet:
             LiturgicalTheme(
@@ -59,7 +63,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(60, 42, 78), dark: rgb(44, 32, 58)),
                 onEmphasisSurface: dynamic(light: rgb(243, 238, 248), dark: rgb(234, 228, 240)),
                 wash: dynamic(light: rgb(238, 232, 243), dark: rgb(38, 30, 48)),
-                background: dynamic(light: rgb(234, 227, 241), dark: rgb(26, 19, 34))
+                background: dynamic(light: rgb(234, 227, 241), dark: rgb(26, 19, 34)),
+                surface: dynamic(light: rgb(247, 243, 250), dark: rgb(36, 28, 46))
             )
         case .white:
             // A darker shade of white, so white reads as white: pearl cards on
@@ -72,7 +77,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(225, 221, 211), dark: rgb(230, 227, 219)),
                 onEmphasisSurface: dynamic(light: rgb(30, 29, 26), dark: rgb(28, 27, 24)),
                 wash: dynamic(light: rgb(236, 233, 226), dark: rgb(40, 39, 36)),
-                background: dynamic(light: rgb(243, 241, 236), dark: rgb(25, 25, 24))
+                background: dynamic(light: rgb(243, 241, 236), dark: rgb(25, 25, 24)),
+                surface: dynamic(light: rgb(253, 251, 245), dark: rgb(34, 33, 31))
             )
         case .red:
             LiturgicalTheme(
@@ -82,7 +88,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(106, 30, 29), dark: rgb(74, 26, 25)),
                 onEmphasisSurface: dynamic(light: rgb(252, 240, 238), dark: rgb(245, 228, 226)),
                 wash: dynamic(light: rgb(247, 232, 230), dark: rgb(48, 24, 23)),
-                background: dynamic(light: rgb(245, 228, 226), dark: rgb(34, 17, 17))
+                background: dynamic(light: rgb(245, 228, 226), dark: rgb(34, 17, 17)),
+                surface: dynamic(light: rgb(252, 244, 242), dark: rgb(44, 24, 23))
             )
         case .rose:
             LiturgicalTheme(
@@ -92,7 +99,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(126, 64, 82), dark: rgb(88, 46, 58)),
                 onEmphasisSurface: dynamic(light: rgb(253, 243, 245), dark: rgb(248, 234, 238)),
                 wash: dynamic(light: rgb(250, 237, 240), dark: rgb(52, 30, 37)),
-                background: dynamic(light: rgb(248, 231, 236), dark: rgb(37, 21, 27))
+                background: dynamic(light: rgb(248, 231, 236), dark: rgb(37, 21, 27)),
+                surface: dynamic(light: rgb(253, 244, 246), dark: rgb(46, 28, 34))
             )
         case .gold:
             LiturgicalTheme(
@@ -102,7 +110,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(102, 76, 20), dark: rgb(68, 51, 16)),
                 onEmphasisSurface: dynamic(light: rgb(254, 248, 232), dark: rgb(249, 240, 216)),
                 wash: dynamic(light: rgb(251, 243, 222), dark: rgb(50, 39, 16)),
-                background: dynamic(light: rgb(247, 237, 211), dark: rgb(35, 28, 13))
+                background: dynamic(light: rgb(247, 237, 211), dark: rgb(35, 28, 13)),
+                surface: dynamic(light: rgb(253, 248, 235), dark: rgb(44, 36, 18))
             )
         case .black:
             LiturgicalTheme(
@@ -112,7 +121,8 @@ nonisolated struct LiturgicalTheme: Equatable, Sendable {
                 emphasisSurface: dynamic(light: rgb(34, 34, 34), dark: rgb(26, 26, 26)),
                 onEmphasisSurface: dynamic(light: rgb(242, 242, 242), dark: rgb(232, 232, 232)),
                 wash: dynamic(light: rgb(236, 236, 236), dark: rgb(34, 34, 34)),
-                background: dynamic(light: rgb(229, 229, 229), dark: rgb(13, 13, 13))
+                background: dynamic(light: rgb(229, 229, 229), dark: rgb(13, 13, 13)),
+                surface: dynamic(light: rgb(246, 246, 246), dark: rgb(26, 26, 26))
             )
         }
     }
@@ -216,6 +226,15 @@ extension View {
     ) -> some View {
         environment(\.liturgicalDay, day)
             .environment(\.liturgicalOccasionOverride, occasionOverride)
+            // The companions of the day's color: a previewed season's own, or
+            // today's honored saint or feast, else the season's.
+            .environment(
+                \.liturgicalPalette,
+                LiturgicalPalette.resolve(
+                    occasion: occasionOverride ?? day?.occasion,
+                    celebration: occasionOverride == nil ? day?.honoredCelebration : nil
+                )
+            )
             .environment(
                 \.liturgicalTheme,
                 (colorOverride ?? day?.themeColor).map(LiturgicalTheme.resolve) ?? .fallback
@@ -239,6 +258,7 @@ nonisolated struct SeasonalColor: ShapeStyle, Hashable {
         case onEmphasisSurface
         case wash
         case background
+        case surface
         /// The accent of *today's celebration* — white for a memorial in
         /// Ordinary Time, red for a martyr — independent of the season's theme.
         case feastAccent
@@ -258,6 +278,7 @@ nonisolated struct SeasonalColor: ShapeStyle, Hashable {
         case .onEmphasisSurface: theme.onEmphasisSurface
         case .wash: theme.wash
         case .background: theme.background
+        case .surface: theme.surface
         case .feastAccent: LiturgicalTheme.resolve(environment.liturgicalDay?.color ?? theme.color).accent
         }
         return color.resolveHDR(in: environment)

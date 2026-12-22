@@ -15,7 +15,7 @@ struct SaintIndexView: View {
     private var isSearching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
 
     var body: some View {
-        List {
+        AndemosList {
             if isSearching {
                 let results = SaintIndex.search(query)
                 if results.isEmpty {
@@ -91,7 +91,7 @@ struct SaintIndexEntryView: View {
     let entry: SaintIndexEntry
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(entry.name)

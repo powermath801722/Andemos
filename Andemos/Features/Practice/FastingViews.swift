@@ -36,7 +36,7 @@ struct FastingView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 FastingTodaySummary(day: todayDay, age: age, tint: tint)
                     .padding(.vertical, AndemosSpacing.small)

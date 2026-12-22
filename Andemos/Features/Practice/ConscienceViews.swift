@@ -26,7 +26,7 @@ struct ExaminationOfConscienceView: View {
     private var examination: ConscienceExamination { ConscienceGuide.examination(for: state) }
 
     var body: some View {
-        List {
+        AndemosList {
             mercySection
             stateSection
             marksSection

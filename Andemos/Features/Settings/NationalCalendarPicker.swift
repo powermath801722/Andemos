@@ -40,7 +40,7 @@ struct NationalCalendarPicker: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             if query.isEmpty {
                 Section("Nearby") {
                     ForEach(["US", "CA", "MX"], id: \.self) { id in

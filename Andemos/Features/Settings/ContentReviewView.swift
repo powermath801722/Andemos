@@ -18,7 +18,7 @@ struct ContentReviewView: View {
 
     var body: some View {
         let _ = revision
-        List {
+        AndemosList {
             Section {
                 TextField("Your name", text: $reviewerName)
                     .textContentType(.name)
@@ -133,7 +133,7 @@ private struct ReviewVerdictSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     Text(area.title).font(.andemos(.headline))
                 }

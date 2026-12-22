@@ -31,7 +31,7 @@ struct LibraryView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            List {
+            AndemosList {
                 if isSearching {
                     if sections.isEmpty {
                         ContentUnavailableView.search(text: query)

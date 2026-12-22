@@ -59,7 +59,7 @@ struct ParishEventDetailView: View {
     let event: ParishEvent
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Label(event.kind.title, systemImage: event.kind.symbolName)
@@ -140,7 +140,7 @@ struct VolunteerDetailView: View {
     @State private var hasNotedInterest = false
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(opportunity.title).andemosHeadline()
@@ -215,7 +215,7 @@ struct ParishSearchView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             // An Apple Map that fills with a pin for every church found.
             Section {
                 Map(position: $mapPosition) {
@@ -442,7 +442,7 @@ struct ParishListingDetailView: View {
     @State private var didChoose: String?
 
     var body: some View {
-        List {
+        AndemosList {
             if let latitude = reference.latitude, let longitude = reference.longitude {
                 let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
                 Section {

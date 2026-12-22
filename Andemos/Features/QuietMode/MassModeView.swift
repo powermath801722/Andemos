@@ -243,7 +243,7 @@ struct MassModeView: View {
 
     private var reflectionSheet: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     TextField(
                         "Anything you want to remember",

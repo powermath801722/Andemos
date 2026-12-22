@@ -34,18 +34,18 @@ nonisolated enum AndemosColors {
         dark: uiColor(16, 22, 20)
     )
 
-    /// Cards and raised surfaces.
-    static let surface = dynamic(
-        light: uiColor(255, 255, 255),
-        dark: uiColor(28, 37, 34)
-    )
+    /// Cards, list rows, and raised surfaces: a parchment tinted with the
+    /// season's color — green-white in Ordinary Time, violet-white in Advent
+    /// and Lent — never the system's plain white.
+    static let surface = Color(SeasonalColor(role: .surface))
 
     // The tokens below follow `LiturgicalDay.themeColor` (see
     // `LiturgicalOccasion`): the brand forest in Ordinary Time; violet in Advent
     // and Lent; white — pearl and pewter, never gold — through Christmas Time
     // and Easter Time; and the day's own color on principal days — red for Palm
     // Sunday, Good Friday, and Pentecost, rose for Gaudete and Laetare, black
-    // for All Souls. Cards and body text deliberately stay fixed.
+    // for All Souls. Cards take a parchment tinted with the season; body text
+    // deliberately stays fixed.
 
     /// The deep editorial block used for the daily invitation.
     static let emphasisSurface = Color(SeasonalColor(role: .emphasisSurface))

@@ -439,7 +439,7 @@ private struct RecordContributionSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 switch kind {
                 case .service:
                     Section("How long") {

@@ -22,7 +22,7 @@ struct AccountSettingsView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             profileSection
 
             // Only rows that do something: the patron saint and saved prayers
@@ -167,7 +167,7 @@ private struct ProfileEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     TextField("Name", text: $name)
                         .textContentType(.name)

@@ -165,7 +165,7 @@ struct NationalWitnessListView: View {
     }()
 
     var body: some View {
-        List {
+        AndemosList {
             if query.trimmingCharacters(in: .whitespaces).isEmpty {
                 Section {
                     Text("Saints and feasts kept in a country’s own calendar.")

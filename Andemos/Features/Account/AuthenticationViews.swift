@@ -79,7 +79,7 @@ struct AuthenticationForm: View {
     }
 
     var body: some View {
-        Form {
+        AndemosForm {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text(isCreating ? "Create your account" : "Welcome back")

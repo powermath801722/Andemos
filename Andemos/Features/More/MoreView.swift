@@ -17,7 +17,7 @@ struct MoreView: View {
     @Bindable var environment: AppEnvironment
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 // The card is the link, so the whole card is one real button
                 // for touch, VoiceOver, and Switch Control. It draws its own

@@ -41,7 +41,7 @@ struct GiftRecordsView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             if records.isEmpty {
                 ContentUnavailableView {
                     Label("No gifts written down", systemImage: "doc.text")
@@ -168,7 +168,7 @@ private struct GiftRecordEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     TextField("Given to", text: $record.recipient)
                     if record.recipient.isEmpty, !suggestions.isEmpty {

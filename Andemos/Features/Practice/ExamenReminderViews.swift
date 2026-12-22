@@ -104,7 +104,7 @@ private struct ExamenReminderSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     DatePicker("Time", selection: $date, displayedComponents: .hourAndMinute)
                         .datePickerStyle(.wheel)

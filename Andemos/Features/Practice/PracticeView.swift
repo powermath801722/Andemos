@@ -47,7 +47,7 @@ struct PracticeView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 summaryHeader
                     .listRowInsets(EdgeInsets(top: AndemosSpacing.standard, leading: AndemosSpacing.standard, bottom: AndemosSpacing.standard, trailing: AndemosSpacing.standard))
@@ -348,7 +348,7 @@ struct PracticeView: View {
 
     private var addPracticeSheet: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 // Kind first, as a dropdown: choosing it suggests what to
                 // write, and "Something else" covers anything that doesn't fit.
                 Section {

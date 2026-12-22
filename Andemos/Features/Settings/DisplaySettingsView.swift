@@ -33,7 +33,7 @@ struct DisplaySettingsView: View {
     @State private var isConfirmingReset = false
 
     var body: some View {
-        List {
+        AndemosList {
             appearanceSection
             textSection
             inkSection

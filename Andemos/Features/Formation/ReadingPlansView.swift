@@ -114,7 +114,7 @@ struct ReadingPlanDetailView: View {
     private var members: MemberStore { environment.memberStore }
 
     var body: some View {
-        List {
+        AndemosList {
             if let day = members.nextDay(in: plan), let reading = plan.assignment(forDay: day) {
                 Section {
                     VStack(alignment: .leading, spacing: AndemosSpacing.small) {

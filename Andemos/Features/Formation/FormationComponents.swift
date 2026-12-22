@@ -934,6 +934,8 @@ struct StudySourcesList: View {
     let sources: [StudySource]
     var tint: Color = AndemosColors.accent
 
+    @Environment(\.liturgicalPalette) private var palette
+
     var body: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             list
@@ -954,9 +956,9 @@ struct StudySourcesList: View {
             ForEach(Array(sources.enumerated()), id: \.element.id) { offset, source in
                 Group {
                     if let url = source.url {
-                        Link(destination: url) { row(source, isLink: true) }
+                        Link(destination: url) { row(source, at: offset, isLink: true) }
                     } else {
-                        row(source, isLink: false)
+                        row(source, at: offset, isLink: false)
                     }
                 }
                 if offset < sources.count - 1 {
@@ -971,15 +973,31 @@ struct StudySourcesList: View {
         }
     }
 
-    private func row(_ source: StudySource, isLink: Bool) -> some View {
+    /// The spine of a bound book: the page's tint, then the season's
+    /// companions in turn, with two gilt bands — a shelf, not a list.
+    private func spine(at offset: Int) -> some View {
+        let colors = [tint] + palette.colors
+        let color = colors[offset % colors.count]
+        return RoundedRectangle(cornerRadius: 3, style: .continuous)
+            .fill(LinearGradient(colors: [color, color.opacity(0.75)], startPoint: .leading, endPoint: .trailing))
+            .overlay(alignment: .top) {
+                VStack(spacing: 2) {
+                    Rectangle().fill(LiturgicalTheme.haloGold).frame(height: 1.5)
+                    Rectangle().fill(LiturgicalTheme.haloGold).frame(height: 1)
+                }
+                .padding(.top, 5)
+            }
+            .frame(width: 12, height: 36)
+            .padding(.horizontal, 6)
+            .accessibilityHidden(true)
+    }
+
+    private func row(_ source: StudySource, at offset: Int, isLink: Bool) -> some View {
         HStack(alignment: .top, spacing: AndemosSpacing.medium) {
-            Image(systemName: "books.vertical")
-                .foregroundStyle(tint)
-                .frame(width: 24)
-                .accessibilityHidden(true)
+            spine(at: offset)
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.title)
-                    .font(.andemos(.subheadline).weight(.semibold))
+                    .font(.andemosSerif(.body).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Text(source.detail)

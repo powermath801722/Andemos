@@ -73,7 +73,7 @@ struct PatronSaintPicker: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             if environment.memberStore.patronSaint != nil {
                 Section {
                     Button("No patron saint", systemImage: "xmark.circle", role: .destructive) {
@@ -119,7 +119,7 @@ struct SavedPrayersView: View {
     let environment: AppEnvironment
 
     var body: some View {
-        List {
+        AndemosList {
             let prayers = environment.memberStore.savedPrayers
             if prayers.isEmpty {
                 ContentUnavailableView(

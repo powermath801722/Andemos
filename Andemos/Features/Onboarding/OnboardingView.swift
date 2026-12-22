@@ -75,7 +75,7 @@ struct OnboardingView: View {
     // MARK: - Bishops' conference
 
     private var conference: some View {
-        List {
+        AndemosList {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text("Your bishops’ conference").andemosEyebrow()
@@ -172,7 +172,7 @@ struct OnboardingView: View {
     }
 
     private var parish: some View {
-        List {
+        AndemosList {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Text("Your home parish").andemosEyebrow()

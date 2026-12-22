@@ -21,7 +21,7 @@ struct JournalView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 HStack(spacing: AndemosSpacing.medium) {
                     Image(systemName: "lock.fill")
@@ -76,7 +76,7 @@ struct JournalView: View {
         }
         .sheet(isPresented: $isWriting) {
             NavigationStack {
-                Form {
+                AndemosForm {
                     Section {
                         TextField("What do you want to remember?", text: $draft, axis: .vertical)
                             .lineLimit(6...16)
@@ -142,7 +142,7 @@ struct IntentionsView: View {
         let open = intentions.filter { !$0.isAnswered }
         let answered = intentions.filter(\.isAnswered)
 
-        List {
+        AndemosList {
             Section {
                 HStack {
                     TextField("Pray for…", text: $draft)

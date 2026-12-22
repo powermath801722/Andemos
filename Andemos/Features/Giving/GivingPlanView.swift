@@ -38,7 +38,7 @@ struct GivingPlanView: View {
     }
 
     var body: some View {
-        Form {
+        AndemosForm {
             amountSection
             destinationsSection
             remindersSection
@@ -311,7 +311,7 @@ private struct GivingReminderEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     TextField("What to remember, e.g. Parish envelope", text: $note, axis: .vertical)
                         .lineLimit(1...3)

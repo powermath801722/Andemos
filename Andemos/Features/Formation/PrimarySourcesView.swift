@@ -32,7 +32,7 @@ struct PrimarySourcesView: View {
     }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
                     Text("The Church’s own texts")

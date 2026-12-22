@@ -18,7 +18,7 @@ struct LanguageSettingsView: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 languageRow(nil, title: "Same as my device", detail: LanguagePreference.deviceLanguageName)
                 ForEach(LanguagePreference.available, id: \.self) { code in

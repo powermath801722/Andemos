@@ -19,7 +19,7 @@ struct PrototypeTestingView: View {
     private var store: PrototypeFeedbackStore { environment.feedbackStore }
 
     var body: some View {
-        List {
+        AndemosList {
             previewSection
 
             Section {
@@ -176,7 +176,7 @@ struct PrototypeTaskView: View {
     private var store: PrototypeFeedbackStore { environment.feedbackStore }
 
     var body: some View {
-        List {
+        AndemosList {
             Section {
                 Text(area.testTask)
                     .font(.andemosSerif(.title3))
@@ -292,7 +292,7 @@ private struct PrototypeResponseForm: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            AndemosForm {
                 Section {
                     Toggle("Finished without help", isOn: $completedTask)
                     Toggle("Hesitated or tapped the wrong thing", isOn: $hesitated)
