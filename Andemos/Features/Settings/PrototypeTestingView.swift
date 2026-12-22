@@ -337,6 +337,7 @@ private struct PrototypeResponseForm: View {
                     Text("Saved with the response.")
                 }
             }
+            .andemosListBackground()
             .navigationTitle("New response")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

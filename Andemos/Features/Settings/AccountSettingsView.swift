@@ -186,6 +186,7 @@ private struct ProfileEditor: View {
                          : "Up to \(AccountValidation.maximumNameLength) characters. Your email is not verified or used until Andemos has a server.")
                 }
             }
+            .andemosListBackground()
             .navigationTitle("Edit profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

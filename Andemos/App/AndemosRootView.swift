@@ -126,6 +126,11 @@ struct AndemosRootView: View {
                     // margin is inherited through the stack, unlike a safe-area
                     // inset, which the stack's pages did not receive.
                     .contentMargins(.bottom, AndemosTabBar.reservedHeight + AndemosSpacing.large, for: .scrollContent)
+                    // The scroll indicator ends there too, so the reader can
+                    // see how far the page runs — top to bottom — without the
+                    // indicator sliding under the tab bar.
+                    .contentMargins(.bottom, AndemosTabBar.reservedHeight, for: .scrollIndicators)
+                    .scrollIndicators(.visible, axes: .vertical)
                     // Pages scroll up and down only; a card a fraction too wide
                     // must never let a page drift sideways under the thumb.
                     .scrollBounceBehavior(.basedOnSize, axes: .horizontal)

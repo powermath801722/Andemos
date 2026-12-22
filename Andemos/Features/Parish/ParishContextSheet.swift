@@ -97,6 +97,7 @@ struct ParishContextSheet: View {
                     visitLengthSection
                 }
             }
+            .andemosListBackground()
             .navigationTitle("Change parish")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

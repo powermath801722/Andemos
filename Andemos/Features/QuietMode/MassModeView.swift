@@ -263,6 +263,7 @@ struct MassModeView: View {
                     }
                 }
             }
+            .andemosHidesNavigationBarOnScroll()
             .navigationTitle("Afterward")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

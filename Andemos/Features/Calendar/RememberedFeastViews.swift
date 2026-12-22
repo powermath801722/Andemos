@@ -115,6 +115,7 @@ struct RememberFeastSheet: View {
                     }
                 }
             }
+            .andemosListBackground()
             .navigationTitle(isNew ? "Remember a feast day" : "Feast day")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

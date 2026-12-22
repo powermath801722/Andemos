@@ -361,6 +361,7 @@ private struct GivingReminderEditor: View {
                     }
                 }
             }
+            .andemosListBackground()
             .navigationTitle(original == nil ? "New reminder" : "Edit reminder")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

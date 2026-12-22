@@ -188,6 +188,7 @@ private struct GiftRecordEditor: View {
                         .lineLimit(1...3)
                 }
             }
+            .andemosListBackground()
             .navigationTitle(original == nil ? "Add a gift" : "Edit gift")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -370,6 +370,7 @@ struct PracticeView: View {
                     TextField("A short note to yourself (optional)", text: $newDetail, axis: .vertical)
                 }
             }
+            .andemosListBackground()
             .navigationTitle("New practice")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -84,6 +84,7 @@ struct JournalView: View {
                         Text("Only you can read it.")
                     }
                 }
+                .andemosListBackground()
                 .navigationTitle("New reflection")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

@@ -490,6 +490,7 @@ struct PostParishTimesSheet: View {
                     Text("Shown as Unverified, and kept on this device for now.")
                 }
             }
+            .andemosListBackground()
             .navigationTitle("Post times")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

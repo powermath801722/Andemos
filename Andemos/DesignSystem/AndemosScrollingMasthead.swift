@@ -71,6 +71,7 @@ private struct HidesNavigationBarOnScroll: ViewModifier {
     @Environment(\.andemosTabOffersHome) private var offersHome
     @Environment(\.andemosTabIsSelected) private var tabIsSelected
     @Environment(AppEnvironment.self) private var appEnvironment: AppEnvironment?
+    @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
         content
@@ -130,6 +131,15 @@ private struct HidesNavigationBarOnScroll: ViewModifier {
                         .transition(.opacity)
                 }
             }
+            // A sheet's way out, floating while its bar is away.
+            .overlay(alignment: .topTrailing) {
+                if isHidden, let close = closeAction {
+                    FloatingBackButton(label: "Close", systemImage: "xmark", identifier: "floating.close", action: close)
+                        .padding(.trailing, AndemosSpacing.standard)
+                        .padding(.top, AndemosSpacing.xSmall)
+                        .transition(.opacity)
+                }
+            }
             // The system's swipe back takes no touches while its bar is
             // hidden, so a drag that starts at the leading edge stands in for
             // it until the bar returns — alongside the page's own scrolling,
@@ -149,6 +159,14 @@ private struct HidesNavigationBarOnScroll: ViewModifier {
             return ("Back to Home", { appEnvironment.requestedTab = .home })
         }
         return nil
+    }
+
+    /// On a sheet's first screen the bar's Done or Cancel is away with it, so
+    /// a floating close button stands in — unless the sheet refuses to be
+    /// swiped away, where closing could lose the reader's work.
+    private var closeAction: (() -> Void)? {
+        guard stack.isPresented, !stack.isPushed, !stack.isModalInPresentation else { return nil }
+        return { dismiss() }
     }
 
     /// A swipe from the leading edge, mostly sideways and far enough to mean
@@ -187,11 +205,13 @@ private struct HidesNavigationBarOnScroll: ViewModifier {
 /// A small round Liquid Glass back button, just below the status bar.
 private struct FloatingBackButton: View {
     let label: LocalizedStringResource
+    var systemImage = "chevron.backward"
+    var identifier = "floating.back"
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: "chevron.backward")
+            Image(systemName: systemImage)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(AndemosColors.accent)
                 .frame(width: 44, height: 44)
@@ -203,7 +223,7 @@ private struct FloatingBackButton: View {
         // meaning for VoiceOver and Voice Control.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityLabel(Text(label))
-        .accessibilityIdentifier("floating.back")
+        .accessibilityIdentifier(identifier)
     }
 }
 
@@ -219,6 +239,17 @@ private final class StackReference {
 
     /// Whether the stack is in a sheet or cover rather than a tab.
     var isPresented: Bool { navigation?.presentingViewController != nil }
+
+    /// Whether the sheet refuses an interactive dismissal
+    /// (`interactiveDismissDisabled`), checked up the chain of containers.
+    var isModalInPresentation: Bool {
+        var controller: UIViewController? = navigation
+        while let current = controller {
+            if current.isModalInPresentation { return true }
+            controller = current.parent
+        }
+        return navigation?.presentingViewController?.presentedViewController?.isModalInPresentation ?? false
+    }
 
     /// Goes back one page, if the page was pushed; a tab's first screen or a
     /// sheet's stays where it is.

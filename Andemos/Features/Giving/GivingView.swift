@@ -404,6 +404,7 @@ struct FundingDetailView: View {
                     }
                 }
             }
+            .andemosListBackground()
             .navigationTitle("Details")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

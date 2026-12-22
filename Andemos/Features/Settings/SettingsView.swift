@@ -721,6 +721,7 @@ private struct PrayerTimeEditor: View {
                     }
                 }
             }
+            .andemosListBackground()
             .navigationTitle(original == nil ? "New reminder" : "Reminder")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

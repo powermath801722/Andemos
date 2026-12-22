@@ -133,9 +133,11 @@ struct AndemosInfoSheet<Content: View>: View {
                 .andemosPage()
             }
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            // The bar slides away on scrolling down, as on every page; while
+            // it is away a floating close button stands in for Done.
+            .andemosHidesNavigationBarOnScroll()
             // The season's color, without the drawing that would sit under
-            // the text, and without the page containers' sliding bar: a sheet
-            // keeps its Done button in view.
+            // the text.
             .background { AndemosScreenBackground(usesToday: false, drawsArtwork: false) }
             // Named for VoiceOver and the app switcher; the bar itself shows
             // a small cross, and the serif title opens the sheet.

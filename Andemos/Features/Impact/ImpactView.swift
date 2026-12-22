@@ -470,6 +470,7 @@ private struct RecordContributionSheet: View {
                     Text("Only you can see this.")
                 }
             }
+            .andemosListBackground()
             .navigationTitle(kind.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

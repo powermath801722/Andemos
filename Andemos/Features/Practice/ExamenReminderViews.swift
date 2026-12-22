@@ -122,6 +122,7 @@ private struct ExamenReminderSheet: View {
                     }
                 }
             }
+            .andemosListBackground()
             .navigationTitle("Examen reminder")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

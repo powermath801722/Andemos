@@ -151,6 +151,7 @@ private struct ReviewVerdictSheet: View {
                     Text("Notes")
                 }
             }
+            .andemosListBackground()
             .navigationTitle("Review")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

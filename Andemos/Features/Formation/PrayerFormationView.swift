@@ -1012,7 +1012,7 @@ private struct GuidedPrayerSession: View {
                             .padding(.vertical, AndemosSpacing.large)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .scrollIndicators(.hidden)
+                        .scrollIndicators(.visible, axes: .vertical)
                         .foregroundStyle(.white)
                         .tag(offset)
                     }
