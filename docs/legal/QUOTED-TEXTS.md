@@ -134,4 +134,3 @@ The bulk of the content is public domain: the Catholic Encyclopedia (about 382,0
 - **Localized Scripture.** Whether the Spanish and other drafts of the 9 localized quoted strings follow a copyrighted national Bible or Catechism translation.
 - **Public domain outside the US.** Life-plus-70 status of the Catholic Encyclopedia contributors and of Lings (1897).
 - **Current terms.** Current LEV fees and contacts. LEV's page lists no contact, and fees are negotiated case by case. The USCCB says digital licences for the Catechism are "not currently available", so it is unclear when an app licence can be had.
-- **Factual note** (not copyright, but relevant to the "sourced" rule). `PrayerLibrary.swift:302` says the Guardian Angel prayer was "Composed by Pope Leo XIII". The prayer is usually dated to the Middle Ages, so this note should be checked against a source.
