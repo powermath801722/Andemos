@@ -43,10 +43,11 @@ struct ParishSacramentsSection: View {
         }
     }
 
-    /// Someone gravely ill: the call is one tap from the Parish page.
+    /// Someone gravely ill: the call is one tap from the Parish page — for a
+    /// real parish only, never a sample one whose number reaches no one.
     @ViewBuilder
     private var urgentRow: some View {
-        if let url = office?.emergencyCallURL {
+        if let office, office.offersUrgentCall, let url = office.emergencyCallURL {
             Link(destination: url) {
                 HStack(spacing: AndemosSpacing.medium) {
                     Image(systemName: "phone.fill")
@@ -58,14 +59,11 @@ struct ParishSacramentsSection: View {
                         Text("Someone gravely ill?")
                             .font(.andemos(.body).weight(.semibold))
                             .foregroundStyle(.primary)
-                        Text("Call the parish for a priest now. In a medical emergency, call 911 first.")
+                        Text("Call the parish for a priest now. In a medical emergency, call your local emergency number first.")
                             .font(.andemos(.footnote))
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
-                        if office?.isSample == true {
-                            Text("Sample number").font(.andemos(.caption).weight(.medium)).foregroundStyle(AndemosColors.warning)
-                        }
                     }
                     Spacer(minLength: 0)
                 }
@@ -136,6 +134,7 @@ struct SacramentRequestView: View {
                     Label("\(ocia.name) meets \(ocia.meets)", systemImage: "calendar")
                         .font(.andemos(.subheadline).weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
+                    ExampleTag()
                 }
             }
 
@@ -163,8 +162,10 @@ struct SacramentRequestView: View {
                 AndemosInfoButton("About sacrament requests", title: "About sacrament requests") {
                     AndemosInfoSection("What Andemos does", symbol: "arrow.right.circle",
                         "Andemos gathers what dioceses commonly ask for and gives you the parish’s phone, email, and directions. You make the request with the parish yourself.")
-                    AndemosInfoSection("Sample parishes", symbol: "testtube.2",
-                        "Phone numbers, emails, and addresses for Saint Brigid, Holy Redeemer, and Saint Monica are samples and reach no one.")
+                    if SampleContent.isSample(parish) {
+                        AndemosInfoSection("Example parishes", symbol: "testtube.2",
+                            "Phone numbers, emails, and addresses for Saint Brigid, Holy Redeemer, and Saint Monica are made up and reach no one.")
+                    }
                     AndemosInfoWhy(.sacramentsAreProtected, "Sacraments are received in the parish, never tracked or rewarded in an app.")
                 }
             }
@@ -189,10 +190,7 @@ struct ParishContactCard: View {
                 let office = ParishOffice.office(for: parish)
                 Text(parish.name).font(.andemos(.headline))
                 if office.isSample {
-                    Label("Sample parish — these details reach no one", systemImage: "testtube.2")
-                        .font(.andemos(.caption).weight(.medium))
-                        .foregroundStyle(AndemosColors.warning)
-                        .fixedSize(horizontal: false, vertical: true)
+                    ExampleTag("Example parish — these details reach no one")
                 }
                 if let hours = office.officeHours {
                     Label(hours, systemImage: "clock")
@@ -201,8 +199,12 @@ struct ParishContactCard: View {
                 }
 
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
-                    if let url = isUrgent ? office.emergencyCallURL : office.callURL, let phone = isUrgent ? (office.emergencyPhone ?? office.phone) : office.phone {
-                        contactButton(isUrgent ? "Call now · \(phone)" : "Call · \(phone)", symbol: "phone", url: url)
+                    // An urgent "Call now" only where it reaches a real
+                    // parish; a sample parish keeps its ordinary, labeled
+                    // office number.
+                    let urgent = isUrgent && office.offersUrgentCall
+                    if let url = urgent ? office.emergencyCallURL : office.callURL, let phone = urgent ? (office.emergencyPhone ?? office.phone) : office.phone {
+                        contactButton(urgent ? "Call now · \(phone)" : "Call · \(phone)", symbol: "phone", url: url)
                     }
                     if let url = office.emailURL, let email = office.email {
                         contactButton("Email · \(email)", symbol: "envelope", url: url)

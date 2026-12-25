@@ -68,7 +68,9 @@ struct HomeView: View {
                 }
                 practiceZone
                 parishZone
-                if !isQuiet {
+                // Sample appeals only, so only where samples may appear
+                // (development and TestFlight); never in an App Store copy.
+                if !isQuiet && environment.distribution.showsSampleContent {
                     needZone
                 }
             }
@@ -270,7 +272,38 @@ struct HomeView: View {
 
     // MARK: - Zone 4 · The living parish
 
+    @ViewBuilder
     private var parishZone: some View {
+        if activeParish == nil {
+            noParishZone
+        } else {
+            chosenParishZone
+        }
+    }
+
+    /// No parish yet — every App Store reader's first launch. One clear way
+    /// to find it, rather than an empty card.
+    private var noParishZone: some View {
+        VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
+            AndemosSectionLabel(text: "Your parish")
+            AndemosCard {
+                Text("Find your parish")
+                    .andemosHeadline()
+                Text("Search by city or neighborhood on Apple Maps, then make your church your home parish. Andemos shows its contact details and the holy days kept there.")
+                    .andemosSupporting()
+                NavigationLink {
+                    ParishSearchView(environment: environment)
+                } label: {
+                    Label("Find my parish", systemImage: "magnifyingglass")
+                        .font(.andemos(.body).weight(.semibold))
+                }
+                .tint(AndemosColors.accent)
+                .accessibilityIdentifier("home.findParish")
+            }
+        }
+    }
+
+    private var chosenParishZone: some View {
         VStack(alignment: .leading, spacing: AndemosSpacing.medium) {
             AndemosSectionLabel(text: "Your parish")
 
@@ -286,7 +319,9 @@ struct HomeView: View {
                             .font(.andemos(.title3).weight(.semibold))
                             .foregroundStyle(.primary)
                             .fixedSize(horizontal: false, vertical: true)
-
+                        if SampleContent.isSample(activeParish) {
+                            ExampleTag("Example parish — not a real church")
+                        }
 
                     }
                 }
@@ -352,9 +387,12 @@ struct HomeView: View {
         return "\(salutation), \(firstName)"
     }
 
+    private var activeParish: ParishReference? {
+        (try? environment.parishStore.activeParish(at: today)) ?? nil
+    }
+
     private var parishName: String {
-        let parish = (try? environment.parishStore.activeParish(at: today)) ?? nil
-        return parish?.name ?? "Life around the parish"
+        activeParish?.name ?? "Life around the parish"
     }
 
     /// Records or undoes a practice, then saves. A personal practice deliberately

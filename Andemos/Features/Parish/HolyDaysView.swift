@@ -195,7 +195,7 @@ struct HolyDaysView: View {
                     AndemosInfoSection("Canada", symbol: "flag",
                         "Christmas and Mary, Mother of God, besides Sundays.")
                     AndemosInfoSection("Mass times", symbol: "clock",
-                        "Holy-day times for the sample parishes are samples. For a real parish, call the office or check its bulletin.")
+                        "Holy-day times for the example parishes are made up. For a real parish, call the office or check its bulletin.")
                     AndemosInfoWhy(.graceIsNotAScore, "Andemos shows the calendar and never asks or records whether you went to Mass.")
                 }
             }
@@ -214,9 +214,7 @@ struct HolyDaysView: View {
                     Text(time).font(.andemos(.footnote)).fixedSize(horizontal: false, vertical: true)
                 }
                 if office.isSample {
-                    Label("Sample times", systemImage: "testtube.2")
-                        .font(.andemos(.caption).weight(.medium))
-                        .foregroundStyle(AndemosColors.warning)
+                    ExampleTag("Example times")
                 }
             }
             .accessibilityElement(children: .combine)

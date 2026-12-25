@@ -212,7 +212,7 @@ It doesn't beat them by copying them. It makes their models look wrong.
 
 | Competitor kind | Their weakness | Andemos's answer |
 | --- | --- | --- |
-| Subscription prayer apps (Hallow, Via Catholic, and others) | Prayer behind a paywall; streaks; AI answering questions of faith | **Prayer and the sacraments free forever** (Charter, Principle 6), plus the Mass guide, saints, and calendar no one else has at this depth. Priests can recommend it to everyone, including the poor. |
+| Subscription prayer apps (Hallow, Via Catholic, and others) | Prayer behind a paywall; streaks; AI answering questions of faith | **Every prayer and the guides to the sacraments free forever** (Charter, Principle 6), plus the Mass guide, saints, and calendar no one else has at this depth. Priests can recommend it to everyone, including the poor. |
 | Parish management software (ParishSOFT, Flocknote, and others) | Old, office-only, nothing for families | **The family app is the front door.** The parish platform comes with a congregation already using it. |
 | Giving platforms (Pushpay, Givelify, OSV) | Giving is all they offer; fees are often unclear | **Giving built into the app families already open daily**, with one published fee and an opt-in to cover it. |
 | Formation libraries (FORMED, Ascension) | Video catalogs, without daily prayer or parish life | **Formation built into daily prayer and the liturgical year**, sponsored by the parish. |

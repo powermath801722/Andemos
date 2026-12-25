@@ -37,6 +37,12 @@ final class MembershipStore {
     /// Who gave the active pass: a parish (or school or diocese) or a person.
     private(set) var currentPassSource: CodeSource?
 
+    /// Whether the App Store would give this Apple Account an introductory
+    /// offer (the free trial). Plus and Family share one subscription group,
+    /// so one answer covers every plan. False until the App Store says so,
+    /// so trial wording is never shown to someone who has already had one.
+    private(set) var isEligibleForIntroOffer = false
+
     /// Set by the offer-code sheet's completion.
     var redemptionMessage: String?
 
@@ -106,6 +112,12 @@ final class MembershipStore {
             }
             entitled.append(transaction.productID)
         }
+        // Eligibility changes once someone subscribes, so ask again here.
+        if let subscription = products.values.compactMap(\.subscription).first {
+            isEligibleForIntroOffer = await subscription.isEligibleForIntroOffer
+        } else {
+            isEligibleForIntroOffer = false
+        }
         let tier = MembershipProduct.tier(forEntitledProductIDs: entitled)
         currentTier = tier
         currentProductID = entitled
@@ -155,5 +167,19 @@ final class MembershipStore {
             errorMessage = String(localized: "Purchases could not be restored. Check that you are signed in to the App Store and try again.")
         }
         await refreshEntitlements()
+    }
+}
+
+extension BillingPeriod {
+    /// The App Store's period, in the terms the disclosure wording uses.
+    init(_ period: Product.SubscriptionPeriod) {
+        let unit: Unit = switch period.unit {
+        case .day: .day
+        case .week: .week
+        case .month: .month
+        case .year: .year
+        @unknown default: .day
+        }
+        self.init(value: period.value, unit: unit)
     }
 }

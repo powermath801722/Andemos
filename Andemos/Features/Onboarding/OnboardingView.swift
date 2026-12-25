@@ -208,7 +208,9 @@ struct OnboardingView: View {
                 } header: {
                     Text("Parishes on this device")
                 } footer: {
-                    Text("Saint Brigid, Holy Redeemer, and Saint Monica are samples.")
+                    if cached.contains(where: { SampleContent.isSample($0) }) {
+                        Text("Saint Brigid, Holy Redeemer, and Saint Monica are made-up examples, in test builds only.")
+                    }
                 }
             }
         }
@@ -220,7 +222,7 @@ struct OnboardingView: View {
                 AndemosInfoButton("About the parish", title: "About your parish") {
                     AndemosInfoSection("Finding it", symbol: "magnifyingglass",
                         "Search a city or neighborhood, open your church, and tap “Make this my home parish.” Parishes you find are added to this list.")
-                    ParishInfo()
+                    ParishInfo(showsSamples: environment.distribution.showsSampleContent)
                 }
             }
         }
@@ -242,6 +244,9 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: reference.name).foregroundStyle(.primary)
                     Text(verbatim: reference.locationDescription).font(.andemos(.caption)).foregroundStyle(.secondary)
+                    if SampleContent.isSample(reference) {
+                        ExampleTag("Example parish")
+                    }
                 }
                 Spacer()
                 // A trailing checkmark, as in iOS Settings, rather than

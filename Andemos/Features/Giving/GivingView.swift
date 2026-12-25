@@ -33,8 +33,16 @@ struct GivingView: View {
         (try? appEnvironment?.parishStore.activeParish(at: today)) ?? nil
     }
 
+    /// Every funding request so far is a sample, so they appear only in
+    /// development and TestFlight builds. An App Store copy shows none —
+    /// nor the section that would hold them — until real giving opens.
+    private var showsFundingRequests: Bool {
+        (appEnvironment?.distribution ?? AppDistribution.launchDefault()).showsSampleContent
+    }
+
     private var visible: [FundingRequest] {
-        SampleContent.fundingRequests.filter(\.status.isPubliclyVisible)
+        guard showsFundingRequests else { return [] }
+        return SampleContent.fundingRequests.filter(\.status.isPubliclyVisible)
     }
 
     private var requests: [FundingRequest] {
@@ -50,32 +58,34 @@ struct GivingView: View {
                 GivingPlanLinks()
                 ChurchCollectionsBlock()
 
-                VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-                    Text("Needs you can support").andemosEyebrow()
-                    Text("Funding requests")
-                        .font(.andemosSerif(.title2))
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Examples for now. Giving in Andemos isn’t open yet.")
-                        .andemosSupporting()
-                }
-                filterChips
+                if showsFundingRequests {
+                    VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                        Text("Needs you can support").andemosEyebrow()
+                        Text("Funding requests")
+                            .font(.andemosSerif(.title2))
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Examples in this test build. Giving in Andemos isn’t open yet.")
+                            .andemosSupporting()
+                    }
+                    filterChips
 
-                Picker("Show", selection: $filter) {
-                    ForEach(Filter.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
+                    Picker("Show", selection: $filter) {
+                        ForEach(Filter.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
 
-                if requests.isEmpty {
-                    ContentUnavailableView(
-                        "Nothing here",
-                        systemImage: "line.3.horizontal.decrease.circle",
-                        description: Text(filter == .open ? "No open requests match these filters." : "No completed requests match these filters.")
-                    )
-                }
+                    if requests.isEmpty {
+                        ContentUnavailableView(
+                            "Nothing here",
+                            systemImage: "line.3.horizontal.decrease.circle",
+                            description: Text(filter == .open ? "No open requests match these filters." : "No completed requests match these filters.")
+                        )
+                    }
 
-                ForEach(requests) { request in
-                    FundingCard(request: request) {
-                        detailRequest = request
+                    ForEach(requests) { request in
+                        FundingCard(request: request) {
+                            detailRequest = request
+                        }
                     }
                 }
 
@@ -96,7 +106,9 @@ struct GivingView: View {
                     principlesBlock
                     feesBlock
                     lifecycleBlock
-                    prerequisiteNotice
+                    if showsFundingRequests {
+                        prerequisiteNotice
+                    }
                     AndemosInfoWhy(.charityIsNotACompetition, "Giving is between you and God. Andemos shows each need plainly, ranks no one, and shows every fee before you give.")
                 }
             }
@@ -167,26 +179,28 @@ struct GivingView: View {
                 "Plain order: open requests first, then by deadline, never by how urgent a request can be made to sound.",
                 "Beneficiaries are described without names, photographs, or medical details.",
                 "Every request shows who verified it and what that means.",
-                "Fees are shown before you give, in the request’s own arrangement."
+                "One published fee, the same for every request, shown before you give — and covering it is your choice."
             )
             CitationLabel(text: "Matthew 6:3–4 · CCC 2447")
         }
     }
 
     private var feesBlock: some View {
-        let deducted = try? makeDonationQuote(totalCents: 2_500, feeBasisPoints: 200)
-        let added = try? makeDonationQuoteAddingFee(donationCents: 2_500, feeBasisPoints: 200)
+        // The same published rate every gift uses (`ParishGivingTerms`).
+        let rate = ParishGivingTerms.platformFeeBasisPoints
+        let deducted = try? makeDonationQuote(totalCents: 2_500, feeBasisPoints: rate)
+        let added = try? makeDonationQuoteAddingFee(donationCents: 2_500, feeBasisPoints: rate)
 
         return AndemosInfoSection("Where the fee comes from", symbol: "percent") {
-            Text("A request uses one of two arrangements.")
+            Text("Andemos plans one published fee, the same for every request and every parish. It is taken from your gift unless you choose to cover it. Giving isn’t available yet: the fee is subject to legal review and App Store approval.")
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: AndemosSpacing.small) { feeCards(deducted: deducted, added: added) }
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) { feeCards(deducted: deducted, added: added) }
             }
             // The amount and rate are formatted values, so no bare % sits in the
             // localized string where it could be read as a format specifier.
-            Text("Example: a \(Decimal(25).formatted(.currency(code: "USD"))) gift at a \((0.02).formatted(.percent)) platform fee. Payment-provider fees are separate and not included.",
-                 comment: "Fee example. First %@: the gift amount ($25.00); second %@: the fee rate (2%).")
+            Text("Example: a \(Decimal(25).formatted(.currency(code: "USD"))) gift at a \(ParishGivingTerms.platformFeeFraction.formatted(.percent)) platform fee. Payment-provider fees are separate and not included.",
+                 comment: "Fee example. First %@: the gift amount ($25.00); second %@: the fee rate (1%).")
                 .andemosSupporting()
         }
     }
@@ -194,10 +208,10 @@ struct GivingView: View {
     @ViewBuilder
     private func feeCards(deducted: DonationQuote?, added: DonationQuote?) -> some View {
         if let deducted {
-            feeCard("Deducted", explanation: .verbatim(PlatformFeeDisposition.deductedFromDonation.donorExplanation), quote: deducted)
+            feeCard("Taken from your gift", explanation: .verbatim(PlatformFeeDisposition.deductedFromDonation.donorExplanation), quote: deducted)
         }
         if let added {
-            feeCard("Added", explanation: .verbatim(PlatformFeeDisposition.addedToPayment.donorExplanation), quote: added)
+            feeCard("If you cover the fee", explanation: .verbatim(PlatformFeeDisposition.addedToPayment.donorExplanation), quote: added)
         }
     }
 
@@ -303,15 +317,21 @@ struct GivingView: View {
 struct FundingDetailView: View {
     let request: FundingRequest
 
+    /// Every request so far is a sample, shown only in test builds.
+    private var isExample: Bool { SampleContent.isSample(request) }
+
     @Environment(\.dismiss) private var dismiss
 
     /// Amounts in minor units. The donor can adjust before seeing the split.
     @State private var amountCents: Int64 = 2_500
 
+    /// The giver chose to cover the fee. Never preselected (Charter, Principle 3).
+    @State private var coversFee = false
+
     private let presets: [Int64] = [1_000, 2_500, 5_000, 10_000]
 
     private var quote: DonationQuote? {
-        try? makeDonationQuote(forDonationOf: amountCents, to: request)
+        try? makeDonationQuote(forDonationOf: amountCents, to: request, coversFee: coversFee)
     }
 
     var body: some View {
@@ -319,6 +339,9 @@ struct FundingDetailView: View {
             AndemosList {
                 Section {
                     VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+                        if isExample {
+                            ExampleTag("Example appeal — not a real request. No one is raising these funds.")
+                        }
                         Text(request.status.title)
                             .font(.andemos(.subheadline).weight(.semibold))
                             .foregroundStyle(request.status.acceptsDonations ? AndemosColors.accent : AndemosColors.success)
@@ -338,8 +361,9 @@ struct FundingDetailView: View {
 
                 Section("Who is responsible") {
                     LabeledContent("Organization", value: request.organizationName)
-                    VerificationBadge(level: request.verification, showsExplanation: true)
-                    if let approvedAt = request.approvedAt {
+                    VerificationBadge(level: request.verification, showsExplanation: true, isExample: isExample)
+                    // A sample was never approved by anyone, so it shows no date.
+                    if !isExample, let approvedAt = request.approvedAt {
                         LabeledContent(
                             "Approved",
                             value: approvedAt.formatted(date: .abbreviated, time: .omitted)
@@ -389,8 +413,12 @@ struct FundingDetailView: View {
 
                 Section {
                     let activation = GivingActivation.preview
-                    Button("Donate") {}
-                        .disabled(!activation.isOpen)
+                    // No Donate button that looks as if it works: an example
+                    // can never take a gift, and real giving isn't open.
+                    Label("Donating isn’t available in test builds", systemImage: "nosign")
+                        .font(.andemos(.body).weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("funding.donateUnavailable")
 
                     if !activation.isOpen {
                         // Giving opens only when every party with authority
@@ -441,6 +469,8 @@ struct FundingDetailView: View {
                 LabeledContent("Gift", value: money(amountCents))
             }
 
+            Toggle("Cover the fee, so the beneficiary receives the whole gift", isOn: $coversFee)
+
             if let quote {
                 LabeledContent("You would pay", value: money(quote.totalCents))
                 LabeledContent("Platform fee (\(feePercentage))", value: money(quote.platformFeeCents))
@@ -450,7 +480,7 @@ struct FundingDetailView: View {
         } header: {
             Text("See the split before you decide")
         } footer: {
-            Text(request.feeDisposition.donorExplanation)
+            Text(quote?.disposition.donorExplanation ?? request.feeDisposition.donorExplanation)
                 .font(.andemos(.footnote))
         }
     }

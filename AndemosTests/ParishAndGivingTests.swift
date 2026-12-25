@@ -138,7 +138,7 @@ struct SacramentRequestTests {
     }
 
     @Test func anointingAndBaptismCarryAnUrgentNote() {
-        #expect(SacramentRequests.request(.anointing).urgentNote?.contains("911") == true)
+        #expect(SacramentRequests.request(.anointing).urgentNote?.contains("local emergency number") == true)
         #expect(SacramentRequests.request(.infantBaptism).isUrgentCapable)
         #expect(!SacramentRequests.request(.marriage).isUrgentCapable)
     }

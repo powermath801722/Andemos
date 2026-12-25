@@ -47,7 +47,7 @@ struct GivingPlanView: View {
             Section {
                 Button("Clear my plan", role: .destructive) { isConfirmingDelete = true }
             } footer: {
-                Text("Your plan stays on this device. Andemos never sees it, and no one else can.")
+                Text("Your plan is kept on this device and in your own device backup. Andemos never receives it.")
             }
         }
         .andemosListBackground()
@@ -57,7 +57,7 @@ struct GivingPlanView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 AndemosInfoButton("About the giving plan", title: "About the giving plan") {
                     AndemosInfoSection("Yours alone", symbol: "lock",
-                        "The plan, your income, and your reminders are kept on this device. Andemos doesn’t send them anywhere.")
+                        "The plan, your income, and your reminders are kept on this device and in your own device backup. Andemos never receives them.")
                     AndemosInfoSection("A share or an amount", symbol: "percent",
                         "Some families give a share of income, as with a tithe; others a set amount. Choose what you can give with a glad heart.")
                     AndemosInfoSection("Collections", symbol: "basket",

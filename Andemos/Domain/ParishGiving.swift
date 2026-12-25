@@ -93,10 +93,24 @@ nonisolated struct ParishGiftPlan: Equatable, Sendable {
 }
 
 /// The terms every parish is offered alike.
+///
+/// Planned, not yet available: no money moves through Andemos today, and the
+/// fee itself is subject to legal review and App Store approval before any
+/// giving opens (see `GivingActivation`). These are the one set of terms
+/// every gift uses — a parish gift plan, a funding request, and the fee
+/// example in Give — so the app never states two different fees.
 nonisolated enum ParishGivingTerms {
     /// The platform's share of a gift: 1%, published, and the same for every
     /// parish. The payment provider's own fee is separate and shown separately.
     static let platformFeeBasisPoints: Int64 = 100
+
+    /// How the fee is applied unless the giver chooses otherwise: taken from
+    /// the gift. Covering it, so the parish receives the whole gift, is always
+    /// the giver's choice and never preselected (Charter, Principle 3).
+    static let feeDisposition: PlatformFeeDisposition = .deductedFromDonation
+
+    /// The published rate as a fraction, for display (0.01 for 1%).
+    static var platformFeeFraction: Double { Double(platformFeeBasisPoints) / 10_000 }
 }
 
 // MARK: - Who must say yes

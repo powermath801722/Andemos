@@ -12,10 +12,13 @@
 //  presented as the Church's (Charter 4).
 //
 //  Which plan includes what:
-//  • Everyone, free: Sunday preparation, and every course on prayer or the
-//    sacraments — The Mass, part by part; The seven sacraments; Learning to
-//    pray; and the general confession guide. Prayer and the sacraments are
-//    never behind a plan (`MembershipPolicy.neverGated`).
+//  • Everyone, free: Sunday preparation, and every course that teaches how
+//    to pray or guides you to the sacraments — The Mass, part by part; The seven sacraments; Learning to
+//    pray; and the general confession guide. Every prayer and the guides to
+//    the sacraments are never behind a plan (`MembershipPolicy.neverGated`);
+//    paid courses that touch the sacraments, like Canon Law for the lay
+//    faithful or the Fathers and Doctors on prayer, are deeper study, not the
+//    guides themselves.
 //  • Andemos Plus and every plan above it: the courses (among them The
 //    Creed and Life in Christ, Reading Vatican II, the popes on the Church's
 //    social teaching, Canon Law for the lay faithful, and the Fathers and
@@ -121,8 +124,9 @@ nonisolated struct FormationCourse: Identifiable, Hashable, Sendable {
         case education, parish, diocese, archdiocese
     }
 
-    /// What a course is about. Prayer and the sacraments are never gated, so
-    /// a course on either is always in the free library.
+    /// What a course is about. A course whose subject is prayer or a guide to
+    /// the sacraments is always in the free library; deeper study that touches
+    /// them (canon law, the Fathers on prayer) is `.study`.
     enum Subject: Sendable { case study, prayer, sacraments }
 
     let id: String

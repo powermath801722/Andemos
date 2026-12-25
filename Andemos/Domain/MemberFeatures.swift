@@ -2,13 +2,14 @@
 //  MemberFeatures.swift
 //  Andemos
 //
-//  What signing in and each plan add — and only those things. Prayer, the
-//  sacraments, parish information, giving, and the reader's own data are
-//  never here (`MembershipPolicy.neverGated`).
+//  What signing in and each plan add — and only those things. Every prayer,
+//  the guides to the sacraments, parish information, giving, and the reader's
+//  own data are never here (`MembershipPolicy.neverGated`).
 //
 //  Everyone, free: the story of salvation in 30 days, the Psalms in 30 days,
-//  the wisdom books, and the Compendium of the Catechism in a year. Scripture
-//  and the Church's own summary of the faith are never behind a plan.
+//  the wisdom books, and the Compendium of the Catechism in a year. The
+//  Catechism itself, topic by topic with links to its full text, is free in
+//  Learn; the paid plans below are structured reading plans through it.
 //  Signed in: a patron saint and saved prayers.
 //  Andemos Plus, Family, and organizations: the Gospels in 90 days, the New
 //  Testament in a year, and the Catechism in a year.

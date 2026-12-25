@@ -186,7 +186,7 @@ nonisolated enum SacramentRequests {
             "When death is near, ask for Confession, the Anointing, and Communion as Viaticum, the food for the journey.",
             "Only a priest can anoint. A deacon or lay minister can pray with the sick and bring Communion."
         ],
-        urgentNote: "If someone is dying or gravely ill, call the parish now — most parishes have a priest on call at any hour. In a hospital, ask the staff to call the Catholic chaplain. In a medical emergency, call 911 first.",
+        urgentNote: "If someone is dying or gravely ill, call the parish now — most parishes have a priest on call at any hour. In a hospital, ask the staff to call the Catholic chaplain. In a medical emergency, call your local emergency number first.",
         sacrament: .anointingOfTheSick,
         sources: [
             ParishSourceLink(title: "Code of Canon Law, canons 998–1165", url: ParishSourceLink.url("https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html")),
@@ -254,6 +254,11 @@ nonisolated struct ParishOffice: Sendable {
     var callURL: URL? { Self.telURL(phone) }
     var emergencyCallURL: URL? { Self.telURL(emergencyPhone ?? phone) }
 
+    /// Whether "Someone gravely ill? Call the parish" may be offered: only
+    /// for a real parish with a number to call. A sample parish's numbers
+    /// reach no one, and in an emergency that would cost time.
+    var offersUrgentCall: Bool { !isSample && emergencyCallURL != nil }
+
     var emailURL: URL? {
         guard let email, !email.isEmpty else { return nil }
         return URL(string: "mailto:" + email)
@@ -304,7 +309,9 @@ nonisolated struct ParishOffice: Sendable {
             address: "100 Kildare Way, Riverbend, FL",
             website: nil, latitude: nil, longitude: nil,
             officeHours: "Monday – Friday, 9 AM – 4 PM",
-            emergencyPhone: "(555) 010-0199",
+            // No emergency line, even a made-up one: the urgent call is never
+            // offered for a sample parish (`offersUrgentCall`).
+            emergencyPhone: nil,
             holyDayMasses: ["Vigil the evening before, 5:30 PM", "On the day, 7:30 AM, 12:10 PM, and 7:00 PM"],
             pantryNeeds: [
                 "Canned tuna or chicken",

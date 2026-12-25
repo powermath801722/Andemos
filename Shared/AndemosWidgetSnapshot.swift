@@ -6,9 +6,10 @@
 //  computes two weeks of liturgical days ahead, so the widgets stay right
 //  across midnight without running the calendar themselves.
 //
-//  Only what is fit for a Lock Screen is here: the day, its saint, and how
-//  many practices are recorded. Never the journal, intentions, or giving
-//  (Charter 5).
+//  Only what is fit for a Lock Screen is here: the day, its saint, how many
+//  practices are recorded, and the titles of a few not yet done — which can
+//  be the reader's own words, so the privacy text says so. Never the
+//  journal, intentions, or giving (Charter 5).
 //
 
 import Foundation
@@ -71,6 +72,12 @@ nonisolated struct AndemosWidgetSnapshot: Codable, Equatable, Sendable {
     func save() {
         guard let data = try? JSONEncoder().encode(self) else { return }
         UserDefaults(suiteName: Self.appGroup)?.set(data, forKey: Self.key)
+    }
+
+    /// Removes the snapshot, for "Delete all my data". The widgets show the
+    /// placeholder until the app publishes a fresh one.
+    static func clear() {
+        UserDefaults(suiteName: appGroup)?.removeObject(forKey: key)
     }
 
     /// Shown in the widget gallery and before the app has run.

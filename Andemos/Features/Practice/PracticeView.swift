@@ -209,7 +209,7 @@ struct PracticeView: View {
                     AndemosInfoSection("No scorekeeping", symbol: "heart",
                         "A missed day costs you nothing. Recording is a help to memory, not a measure of holiness.")
                     AndemosInfoSection("Private", symbol: "lock",
-                        "Your practices, journal, and intentions stay on this device. Only you can see them.")
+                        "Your practices, journal, and intentions are kept on this device and in your own device backup. Andemos never receives them.")
                     AndemosInfoWhy(.graceIsNotAScore, "A rule of life is a help to prayer, not a test. The parish drawing never changes because of what you do privately.")
                 }
             }

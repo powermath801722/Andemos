@@ -19,7 +19,7 @@
 //    notes, a discussion plan, catechist preparation, and a formation
 //    pathway whose progress stays on the device.
 //
-//  Study depth is not access to grace. Prayer and the sacraments stay free
+//  Study depth is not access to grace. Prayer and the guides to the sacraments stay free
 //  (`MembershipPolicy.neverGated`), and so does the essentials layer of every
 //  topic, whatever it is about.
 //

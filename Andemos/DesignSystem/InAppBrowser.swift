@@ -19,7 +19,16 @@ import WebKit
 struct InAppBrowser: View {
     let url: URL
 
-    @State private var page = WebPage()
+    @State private var page = InAppBrowser.makePage()
+
+    /// A page with a non-persistent data store: cookies, cache, and site
+    /// storage live in memory and are gone when the browser closes, so a
+    /// website visited from Andemos leaves nothing on the device.
+    static func makePage() -> WebPage {
+        var configuration = WebPage.Configuration()
+        configuration.websiteDataStore = .nonPersistent()
+        return WebPage(configuration: configuration)
+    }
     @Environment(\.dismiss) private var dismiss
 
     private var title: String {

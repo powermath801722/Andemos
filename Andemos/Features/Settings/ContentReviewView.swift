@@ -10,8 +10,8 @@
 import SwiftUI
 
 struct ContentReviewView: View {
-    @AppStorage("review.reviewerName") private var reviewerName = ""
-    @AppStorage("review.credentials") private var credentials = ""
+    @AppStorage(PersonalData.Key.reviewerName) private var reviewerName = ""
+    @AppStorage(PersonalData.Key.reviewerCredentials) private var credentials = ""
     @State private var revision = 0
     @State private var reviewing: ReviewArea?
     @State private var isConfirmingDelete = false

@@ -7,7 +7,8 @@
 //  quiet reminders, and a private record of gifts made elsewhere for tax
 //  receipts.
 //
-//  Everything stays on this device. Nothing here moves money, compares one
+//  Everything is kept on this device (and in its backup) and never sent to
+//  Andemos. Nothing here moves money, compares one
 //  reader with another, or counts anything toward a score (Charter,
 //  Principle 3: charity is not a competition). The record can be exported
 //  as CSV and deleted at any time.
@@ -356,7 +357,8 @@ nonisolated struct GivingReminder: Identifiable, Codable, Equatable, Sendable {
 
 // MARK: - Storage
 
-/// The plan, the record, and the reminders, on this device only.
+/// The plan, the record, and the reminders, on this device. Listed in
+/// `PersonalData`, so they are exported and deleted with everything else.
 nonisolated enum GivingStore {
     static let planKey = "giving.plan"
     static let recordsKey = "giving.records"

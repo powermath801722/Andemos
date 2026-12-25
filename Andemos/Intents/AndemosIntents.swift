@@ -135,21 +135,32 @@ struct ConfessionTimesIntent: AppIntent {
     @Dependency private var launcher: AndemosLauncher
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        let answer = try await MainActor.run { () -> (parish: String, times: [String]) in
+        let answer = try await MainActor.run { () -> (parish: String, isExample: Bool, times: [String]) in
             guard let environment = launcher.environment else { throw AndemosIntentError.storeUnavailable }
             guard let parish = (try? environment.parishStore.activeParish(at: Date())) ?? nil else {
                 throw AndemosIntentError.noParish
             }
-            let times = (SampleContent.schedules[parish.id] ?? [])
-                .filter { $0.kind == .confession }
-                .map { "\($0.dayDescription), \($0.timeDescription)" }
-            return (parish.name, times)
+            return (parish.name, SampleContent.isSample(parish), Self.confessionTimes(for: parish))
+        }
+        // Siri never reads made-up times aloud as if they were real.
+        if answer.isExample {
+            return .result(dialog: "\(answer.parish) is an example parish in this test build, so Andemos has no real confession times for it. Choose your own parish in the Parish tab.")
         }
         guard !answer.times.isEmpty else {
             return .result(dialog: "Andemos doesn’t have confession times for \(answer.parish) yet. The parish website or bulletin will have them.")
         }
         let times = answer.times.formatted(.list(type: .and))
         return .result(dialog: "Confession at \(answer.parish): \(times).")
+    }
+
+    /// The confession times Siri may read for a parish — never a sample
+    /// parish's, which are made up. With none, Siri points to the parish's
+    /// website or bulletin.
+    nonisolated static func confessionTimes(for parish: ParishReference) -> [String] {
+        guard !SampleContent.isSample(parish) else { return [] }
+        return (SampleContent.schedules[parish.id] ?? [])
+            .filter { $0.kind == .confession }
+            .map { "\($0.dayDescription), \($0.timeDescription)" }
     }
 }
 

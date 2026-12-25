@@ -204,7 +204,7 @@ private struct BookGroupCard: View {
 private struct ReadingPlanBlock: View {
     let theme: FormationTheme
 
-    @AppStorage("formation.scripture.markPlan") private var storedDays = ""
+    @AppStorage(PersonalData.Key.markReadingPlan) private var storedDays = ""
     @Environment(AppEnvironment.self) private var appEnvironment: AppEnvironment?
     @State private var isShowingAll = false
 

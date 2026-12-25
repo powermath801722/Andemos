@@ -191,7 +191,8 @@ final class AccountStore {
 
     // MARK: - Your data
 
-    /// Everything Andemos has stored on this device, as readable JSON.
+    /// What Andemos keeps in SwiftData, as readable JSON. `AppEnvironment.exportAllData`
+    /// adds everything kept elsewhere.
     ///
     /// - Parameter additional: What other stores keep, such as reading plans,
     ///   added at the top level.
@@ -222,6 +223,20 @@ final class AccountStore {
         let sessions = try fetch(FetchDescriptor<StoredFormationSession>()).map {
             ["kind": $0.kindRaw, "title": $0.title, "completed": iso.string(from: $0.completedAt)]
         }
+        // Home parish, a visit, and reflection and Quiet Mode choices.
+        let parishNames = Dictionary(try fetch(FetchDescriptor<StoredParish>()).map { ($0.parishID, $0.name) },
+                                     uniquingKeysWith: { first, _ in first })
+        let settings: [String: String] = try fetch(FetchDescriptor<StoredUserSettings>()).first.map { row in
+            [
+                "homeParish": row.homeParishID.map { parishNames[$0] ?? $0.uuidString } ?? "",
+                "visitParish": row.visitParishID.map { parishNames[$0] ?? $0.uuidString } ?? "",
+                "visitStarted": row.visitStartedAt.map(iso.string(from:)) ?? "",
+                "visitEnds": row.visitEndsAt.map(iso.string(from:)) ?? "",
+                "recordsVirtuePoints": row.recordsVirtuePoints ? "yes" : "no",
+                "showsStreaks": row.showsStreaks ? "yes" : "no",
+                "quietMode": row.quietModeEnabled ? "on" : "off"
+            ]
+        } ?? [:]
         // The sign-in method, but never the password hash or the Apple identifier.
         let account = try storedAccount().map {
             ["name": $0.displayName, "email": $0.email ?? "", "signIn": $0.methodRaw]
@@ -237,7 +252,8 @@ final class AccountStore {
             "intentions": intentions,
             "cachedParishes": parishes,
             "contributions": contributions,
-            "formationSessions": sessions
+            "formationSessions": sessions,
+            "settings": settings
         ]
         document.merge(additional) { current, _ in current }
 

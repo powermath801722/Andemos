@@ -26,7 +26,7 @@ struct GiftAYearView: View {
                 .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("Godparents, grandparents, sponsors, and friends can give a year of Andemos Plus or Family. It never renews and never charges the person you give it to. Prayer and the sacraments are already free for them, always.")
+            Text("Godparents, grandparents, sponsors, and friends can give a year of Andemos Plus or Family. It never renews and never charges the person you give it to. Every prayer and the guides to the sacraments are already free for them, always.")
                 .andemosSupporting()
 
             StudyBlock(eyebrow: "The occasion", title: "What are you celebrating?", tint: AndemosColors.brass) {
@@ -53,7 +53,10 @@ struct GiftAYearView: View {
             StudyBlock(eyebrow: "The gift", title: "Which plan?", tint: AndemosColors.brass) {
                 VStack(spacing: AndemosSpacing.small) {
                     planRow(.plus, detail: String(localized: "For one person"))
-                    planRow(.family, detail: String(localized: "For a household of up to six"))
+                    // A one-year pass is non-renewing, and Family Sharing
+                    // doesn't cover non-renewing subscriptions: the year is
+                    // for the person who redeems it.
+                    planRow(.family, detail: String(localized: "For the person who redeems it, with the family tracks. Family Sharing applies only to the monthly and annual Family plans."))
                 }
             }
 
@@ -69,7 +72,7 @@ struct GiftAYearView: View {
                     .andemosDisclosure()
             } else {
                 Label {
-                    Text("Gifts open once the gift service is live. Until then, your parish can sponsor a year with codes — ask the parish office.")
+                    Text("Gifts are planned, not yet available. They open once the gift service is live and approved.")
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: "clock")

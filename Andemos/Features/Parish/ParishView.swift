@@ -27,6 +27,10 @@ struct ParishView: View {
         (try? environment.parishStore.activeParish(at: today)) ?? nil
     }
 
+    /// A sample parish, shown only in development and TestFlight builds and
+    /// labeled Example wherever its details appear.
+    private var isSampleParish: Bool { SampleContent.isSample(parishID: activeContext.parishID) }
+
     /// Where a tapped marker on the drawing takes the reader.
     @State private var markerTarget: String?
 
@@ -75,7 +79,7 @@ struct ParishView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 AndemosInfoButton("About the parish page", title: "About the parish page") {
-                    ParishInfo()
+                    ParishInfo(showsSamples: environment.distribution.showsSampleContent)
                 }
             }
         }
@@ -187,6 +191,9 @@ struct ParishView: View {
             let ministries = SampleContent.ministries(for: parishID)
             if !ministries.isEmpty {
                 section(label: "Belong", title: "Ministries and groups") {
+                    if isSampleParish {
+                        ExampleTag("Example ministries")
+                    }
                     HorizontalShelf(spacing: AndemosSpacing.small) {
                         ForEach(ministries) { ministry in
                             ShelfCard(width: 190, tint: AndemosColors.brass) {
@@ -313,7 +320,11 @@ struct ParishView: View {
                     .font(.andemos(.subheadline))
                     .foregroundStyle(.secondary)
 
-                VerificationBadge(level: activeParish.verification)
+                if isSampleParish {
+                    ExampleTag("Example parish — not a real church. Its times, events, and contacts are made up.")
+                } else {
+                    VerificationBadge(level: activeParish.verification)
+                }
 
                 if activeParish.source == .appleMaps {
                     NavigationLink {
@@ -353,15 +364,28 @@ struct ParishView: View {
                     .foregroundStyle(AndemosColors.success)
 
             case .none:
-                Text("Choose a home parish to see its events and needs.")
+                Text("Find your parish on Apple Maps and make it your home parish. Andemos shows its contact details and the holy days kept there.")
                     .andemosSupporting()
             }
 
-            Button(activeParish == nil ? "Choose a parish" : "Change parish") {
-                isChoosingContext = true
+            if activeParish == nil {
+                // No parish yet — an App Store reader's first visit. Search
+                // first; the chooser lists only parishes already found.
+                NavigationLink {
+                    ParishSearchView(environment: environment)
+                } label: {
+                    Label("Find my parish", systemImage: "magnifyingglass")
+                        .font(.andemos(.body).weight(.semibold))
+                }
+                .tint(AndemosColors.accent)
+                .accessibilityIdentifier("parish.findParish")
+            } else {
+                Button("Change parish") {
+                    isChoosingContext = true
+                }
+                .font(.andemos(.body).weight(.semibold))
+                .tint(AndemosColors.accent)
             }
-            .font(.andemos(.body).weight(.semibold))
-            .tint(AndemosColors.accent)
         }
     }
 
@@ -375,6 +399,10 @@ struct ParishView: View {
             let schedules = published + posted
             AndemosCard {
                 AndemosSectionLabel(text: "Mass and confession times")
+
+                if isSampleParish && !published.isEmpty {
+                    ExampleTag("Example times — not a real schedule")
+                }
 
                 if schedules.isEmpty {
                     Text("No times posted yet. Call the parish office to check.")
@@ -398,7 +426,9 @@ struct ParishView: View {
                                 .andemosSupporting()
                         }
 
-                        if schedule.verification < .parishConfirmed {
+                        // A sample's times carry the one Example label above,
+                        // never a verification level.
+                        if isStaffPost || !isSampleParish, schedule.verification < .parishConfirmed {
                             VerificationBadge(level: schedule.verification)
                         }
                         if isStaffPost, let note = schedule.sourceNote {
@@ -514,15 +544,27 @@ struct PostParishTimesSheet: View {
 /// How the parish page works: what is sample data, where times come from,
 /// visits, and what stays private.
 struct ParishInfo: View {
+    /// Development and TestFlight builds, which include the sample parishes.
+    var showsSamples = false
+
     var body: some View {
-        AndemosInfoSection("Sample parishes", symbol: "testtube.2",
-            "Saint Brigid, Holy Redeemer, and Saint Monica — with their events, volunteer needs, and ministries — are samples for trying Andemos out.",
-            "Parishes you find with search are real listings from Apple Maps.")
+        if showsSamples {
+            AndemosInfoSection("Example parishes", symbol: "testtube.2",
+                "Saint Brigid, Holy Redeemer, and Saint Monica — with their events, volunteer needs, and ministries — are made-up examples in test builds, and are labeled Example.",
+                "Parishes you find with search are real listings from Apple Maps.")
+        } else {
+            AndemosInfoSection("Finding your parish", symbol: "magnifyingglass",
+                "Parishes you find with search are real listings from Apple Maps.")
+        }
         AndemosInfoSection("Mass and confession times", symbol: "clock",
             "Times change, so confirm them with the parish before you travel.",
             "Parish staff can post times. Posts are marked Unverified until Andemos for Parishes can confirm who posted them, and for now they stay on this device.")
         AndemosInfoSection("Holy days and sacraments", symbol: "calendar.badge.exclamationmark",
-            "Holy days follow your country’s bishops’ conference. The sample parishes’ holy-day Mass times, phone numbers, and emails are samples and reach no one.")
+            "Holy days follow your country’s bishops’ conference.")
+        if showsSamples {
+            AndemosInfoSection("Example contacts", symbol: "phone",
+                "The example parishes’ holy-day Mass times, phone numbers, and emails are made up and reach no one.")
+        }
         AndemosInfoSection("Bulletins and announcements", symbol: "newspaper",
             .verbatim(ParishDirectoryLinks.announcementsNote))
         AndemosInfoSection("Visiting another parish", symbol: "suitcase.rolling",

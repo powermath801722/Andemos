@@ -89,7 +89,7 @@ struct GiftRecordsView: View {
                     }
                     Button("Delete all gifts", role: .destructive) { isConfirmingDeleteAll = true }
                 } footer: {
-                    Text("Kept on this device only. The export opens in Numbers or any spreadsheet. Your official receipts come from the parish or charity.")
+                    Text("Kept on this device and in your own device backup; Andemos never receives it. The export opens in Numbers or any spreadsheet. Your official receipts come from the parish or charity.")
                 }
             }
         }

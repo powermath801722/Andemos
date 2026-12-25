@@ -185,7 +185,13 @@ struct AndemosRootView: View {
         // environment to add practices and record reflections.
         .environment(environment)
         .tint(AndemosColors.accent)
-        .task { environment.bootstrap() }
+        .task {
+            environment.bootstrap()
+            // Xcode, TestFlight, or the App Store: decides whether the sample
+            // parishes appear. Awaited here, after the first frame, so the
+            // interface never waits on StoreKit.
+            await environment.resolveDistribution()
+        }
         // Prayers, devotions, and saints in Spotlight, once per content change.
         .task { await AndemosSpotlight.indexIfNeeded() }
         .task {

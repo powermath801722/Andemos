@@ -3,8 +3,8 @@
 //  Andemos
 //
 //  The feast days of the people the reader loves: a friend named for a saint,
-//  a godchild, a mother. Each is a name and a saint's day, kept only on this
-//  device, shown on that date in the Calendar, and — if the reader asks — a
+//  a godchild, a mother. Each is a name and a saint's day, kept on this
+//  device (and in its backup) and never sent to Andemos, shown on that date in the Calendar, and — if the reader asks — a
 //  quiet reminder each year at the time they choose (Charter 1: passive,
 //  never a sound, never a Focus).
 //
@@ -104,6 +104,12 @@ final class RememberedFeasts {
     func delete(_ id: RememberedFeast.ID) {
         feasts.removeAll { $0.id == id }
         persist()
+    }
+
+    /// Reads the feasts again, after "Delete all my data" removed them from
+    /// storage. Their reminders are removed with every other notification.
+    func reload() {
+        feasts = Self.load(from: defaults)
     }
 
     private func persist() {

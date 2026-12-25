@@ -45,7 +45,7 @@ struct AccountSettingsView: View {
             } header: {
                 Text("Membership")
             } footer: {
-                Text("Prayer, parish information, and giving are always free.")
+                Text(MembershipPolicy.freeForEveryone)
             }
         }
         .andemosListBackground()
@@ -55,11 +55,11 @@ struct AccountSettingsView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 AndemosInfoButton("About accounts", title: "About your account") {
                     AndemosInfoSection("Never required", symbol: "person.crop.circle.badge.questionmark",
-                        "You never need an account to pray or find a parish. Prayer, parish information, and giving are always free.")
+                        "You never need an account to pray or find a parish, and no plan is needed for prayer, the guides to the sacraments, or parish information.")
                     AndemosInfoSection("What an account adds", symbol: "star",
                         "A patron saint, whose feast Andemos greets you on, and prayers saved to find again.")
                     AndemosInfoSection("Where it’s kept", symbol: "iphone",
-                        "For now your account stays on this device, and an email address isn’t verified. With Sign in with Apple, Apple can hide your email from Andemos, and Andemos never sees your Apple Account password.")
+                        "For now your account is kept on this device and in its backup — Andemos has no server — and an email address isn’t verified. With Sign in with Apple, Apple can hide your email from Andemos, and Andemos never sees your Apple Account password.")
                     AndemosInfoWhy(.innerLifeIsYours, "Prayer needs no sign-in. An account only adds what you ask for, and it stays with you.")
                 }
             }
@@ -249,29 +249,36 @@ struct MembershipView: View {
             }
             .font(.andemos(.subheadline).weight(.semibold))
 
-            NavigationLink {
-                GiftAYearView()
-            } label: {
-                Label("Give a year to someone — for a baptism, a First Communion, a Confirmation", systemImage: "gift")
-                    .font(.andemos(.subheadline).weight(.semibold))
-                    .multilineTextAlignment(.leading)
+            // Gifts can't be bought until the gift service is live, so an App
+            // Store copy offers no way in; test builds keep the preview.
+            if GiftAvailability.current.canSell || environment.distribution.showsTesterTools {
+                NavigationLink {
+                    GiftAYearView()
+                } label: {
+                    Label("Give a year to someone — for a baptism, a First Communion, a Confirmation", systemImage: "gift")
+                        .font(.andemos(.subheadline).weight(.semibold))
+                        .multilineTextAlignment(.leading)
+                }
             }
 
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-                Text("For organizations").andemosEyebrow()
+                Text("For organizations — planned").andemosEyebrow()
                 Text("Schools, parishes, dioceses, and archdioceses")
                     .font(.andemosSerif(.title3))
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Arranged with Andemos’s team, not bought by individuals.")
+                Text("These plans are planned, not yet available, and subject to approval. None can be bought or activated today. If your school, parish, or diocese is interested, get in touch.")
                     .andemosSupporting()
+                supportLink
             }
 
             ForEach(MembershipTier.organizations) { tier in
                 tierCard(tier)
             }
 
-            StudyBlock(eyebrow: "For parishes, schools, and dioceses", title: "Sponsor your households", tint: AndemosColors.brass) {
+            StudyBlock(eyebrow: "Planned — not yet available", title: "Sponsor your households", tint: AndemosColors.brass) {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+                    Text(SponsoredAccess.status)
+                        .andemosSupporting()
                     ForEach(Array(SponsoredAccess.steps.enumerated()), id: \.offset) { index, step in
                         Label {
                             Text(step).fixedSize(horizontal: false, vertical: true)
@@ -285,32 +292,35 @@ struct MembershipView: View {
                 }
             }
 
-            StudyBlock(eyebrow: "In every plan, forever", title: "Never behind a paywall", tint: AndemosColors.success) {
-                StudyBulletList(items: MembershipPolicy.neverGated, tint: AndemosColors.success, symbol: "lock.open", symbolScale: .caption)
+            StudyBlock(eyebrow: "In every plan, forever", title: "Free for everyone, always", tint: AndemosColors.success) {
+                VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+                    StudyBulletList(items: MembershipPolicy.neverGated, tint: AndemosColors.success, symbol: "lock.open", symbolScale: .caption)
+                    Text(MembershipPolicy.paidPlansAdd)
+                        .andemosSupporting()
+                }
             }
 
-            Text("Prices come from the App Store and show before you confirm.")
+            Text(MembershipPolicy.disclosure)
                 .andemosDisclosure()
 
             // Required wherever subscriptions are sold (App Review 3.1.2).
-            HStack(spacing: AndemosSpacing.large) {
-                Link("Terms of Use", destination: MembershipPolicy.termsOfUseURL)
-                NavigationLink("Privacy Policy") { PrivacyPolicyView() }
-            }
-            .font(.andemos(.footnote).weight(.semibold))
+            legalLinks
+            NavigationLink("Privacy in brief") { PrivacyPolicyView() }
+                .font(.andemos(.footnote).weight(.semibold))
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 AndemosInfoButton("About plans", title: "About plans") {
                     AndemosInfoSection("What a plan adds", symbol: "graduationcap",
-                        "Subscriptions add depth of study. They never gate prayer, the sacraments, parish information, giving, or your data.")
+                        "Subscriptions add structured courses and reading plans that go deeper. Every prayer, the guides to the Mass and the sacraments, the calendar, the saints, the Catechism topic by topic, parish information, and your data are free in every plan.")
                     AndemosInfoSection("Prices and billing", symbol: "creditcard",
                         "Prices and billing periods come from the App Store and are shown before you confirm.",
+                        "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Payment is charged to your Apple Account.",
                         "Your access comes from a verified App Store transaction, never from a setting on this device.",
-                        "You can cancel at any time in your Apple Account settings.")
+                        "Manage or cancel in Settings › Apple Account › Subscriptions.")
                     AndemosInfoSection("For organizations", symbol: "building.columns",
-                        "Plans for schools, parishes, dioceses, and archdioceses are licensed to the institution and arranged with Andemos’s team, not bought by individuals.",
-                        "Each includes Andemos Plus for its staff, and can sponsor Plus or Family for its households.")
+                        "Plans for schools, parishes, dioceses, and archdioceses are planned, not yet available, and subject to approval. None can be bought or activated today.",
+                        "Sponsored codes for households are planned too, subject to legal review and App Store approval.")
                 }
             }
         }
@@ -351,6 +361,8 @@ struct MembershipView: View {
                 Spacer()
                 if isCurrent {
                     FormationChip(text: "Your plan", tint: AndemosColors.onEmphasisSurface, isSelected: false)
+                } else if tier.isPlanned {
+                    FormationChip(text: "Planned", symbol: "clock", tint: AndemosColors.brass, isSelected: false)
                 }
             }
             Text(tier.title).font(.andemosSerif(.title2))
@@ -360,10 +372,14 @@ struct MembershipView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                // A planned plan's features are what it would include, not
+                // what anyone gets today, so they carry no checkmark.
                 ForEach(tier.features, id: \.self) { feature in
-                    Label(feature, systemImage: "checkmark")
+                    Label(feature, systemImage: tier.isPlanned ? "circle.dashed" : "checkmark")
                         .font(.andemos(.footnote))
+                        .opacity(tier.isPlanned ? 0.75 : 1)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(tier.isPlanned ? Text("Planned: \(feature)") : Text(feature))
                 }
                 // Promised, not yet available — said plainly.
                 ForEach(tier.comingFeatures, id: \.self) { feature in
@@ -398,15 +414,30 @@ struct MembershipView: View {
                     Text("Prices come from the App Store and aren’t available right now.")
                         .font(.andemos(.caption))
                         .opacity(0.75)
-                } else if let trial = trialText(for: tier) {
-                    Text(trial)
-                        .font(.andemos(.caption))
-                        .opacity(0.75)
-                }
-            } else if tier.isOrganization {
-                Text("Arranged directly with your school, parish, or diocese.")
+                } else {
+                    // The auto-renewal terms sit beside the buttons they
+                    // describe (App Review 3.1.2; auto-renewal laws).
+                    VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                        if let trial = trialText(for: tier) {
+                            Text(trial)
+                        }
+                        if let renewal = renewalText(for: tier) {
+                            Text(renewal)
+                        }
+                        legalLinks
+                    }
                     .font(.andemos(.caption))
-                    .opacity(0.75)
+                    .opacity(0.85)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            } else if tier.isPlanned {
+                VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                    Text("Planned — not yet available, and subject to approval. Nothing on this plan can be bought or activated today.")
+                    supportLink
+                }
+                .font(.andemos(.caption))
+                .opacity(0.85)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .foregroundStyle(isCurrent ? AndemosColors.onEmphasisSurface : .primary)
@@ -456,47 +487,124 @@ struct MembershipView: View {
         .accessibilityValue(Text(isOwned ? String(localized: "Current plan") : storeProduct.map { "\($0.displayPrice) \(product.periodLabel)" } ?? ""))
     }
 
-    /// "Annual plans start with a one-week free trial", when the App Store
-    /// offers one to this person.
+    /// "$5.99/month", from the App Store's own price and period.
+    private func priceTerm(for product: MembershipProduct) -> String? {
+        guard let storeProduct = store.product(for: product),
+              let subscription = storeProduct.subscription
+        else { return nil }
+        return MembershipPolicy.priceTerm(price: storeProduct.displayPrice, period: BillingPeriod(subscription.subscriptionPeriod))
+    }
+
+    /// The plan's auto-renewal terms, with every price it is sold at.
+    private func renewalText(for tier: MembershipTier) -> String? {
+        MembershipPolicy.renewalDisclosure(planName: tier.title, prices: tier.products.compactMap(priceTerm(for:)))
+    }
+
+    /// The free-trial terms, only when the App Store offers this person a
+    /// trial (`MembershipStore.isEligibleForIntroOffer`).
     private func trialText(for tier: MembershipTier) -> String? {
         guard let annual = tier.products.first(where: \.isAnnual),
-              let offer = store.product(for: annual)?.subscription?.introductoryOffer,
+              let storeProduct = store.product(for: annual),
+              let subscription = storeProduct.subscription,
+              let offer = subscription.introductoryOffer,
               offer.paymentMode == .freeTrial
         else { return nil }
-        let unit: Calendar.Component = switch offer.period.unit {
-        case .day: .day
-        case .week: .weekOfMonth
-        case .month: .month
-        case .year: .year
-        @unknown default: .day
+        return MembershipPolicy.trialDisclosure(
+            trial: BillingPeriod(offer.period),
+            isEligible: store.isEligibleForIntroOffer,
+            price: storeProduct.displayPrice,
+            period: BillingPeriod(subscription.subscriptionPeriod)
+        )
+    }
+
+    /// The Terms of Use and Privacy Policy, wherever a subscription is sold.
+    private var legalLinks: some View {
+        HStack(spacing: AndemosSpacing.large) {
+            Link("Terms of Use", destination: MembershipPolicy.termsOfUseURL)
+            Link("Privacy Policy", destination: MembershipPolicy.privacyPolicyURL)
         }
-        var components = DateComponents()
-        components.setValue(offer.period.value, for: unit)
-        let length = DateComponentsFormatter.localizedString(from: components, unitsStyle: .full) ?? ""
-        return String(localized: "The annual plan starts with a free trial of \(length).")
+        .font(.andemos(.footnote).weight(.semibold))
+    }
+
+    /// The public support page, said to be public.
+    private var supportLink: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Link(destination: MembershipPolicy.supportURL) {
+                Label(MembershipPolicy.supportLinkTitle, systemImage: "questionmark.bubble")
+            }
+            .font(.andemos(.footnote).weight(.semibold))
+            Text(MembershipPolicy.supportPrivacyNote)
+                .font(.andemos(.caption))
+                .opacity(0.75)
+        }
     }
 }
 
 // MARK: - Privacy policy
 
 /// What Andemos does with data, in plain words — taken from how the app is built,
-/// not from aspirations. Linked from Plans, where Apple requires it.
+/// not from aspirations. Linked from Plans, where Apple requires it. The full
+/// policy is `MembershipPolicy.privacyPolicyURL`.
 struct PrivacyPolicyView: View {
-    private let sections: [StudySection] = [
-        StudySection(title: "What stays on your device", paragraphs: ["Your rule of life, practice records, journal, prayer intentions, saint reflections, recorded gifts and service, parish choices, and profile are stored on this device only. Nothing is uploaded, and Andemos has no server today."]),
-        StudySection(title: "Accounts", paragraphs: ["An email account keeps your name and email on this device, with a salted hash of your password in the Keychain — never the password itself. Sign in with Apple gives Andemos an identifier and, the first time only, the name and email you choose to share; Apple can hide your real email."]),
-        StudySection(title: "Purchases", paragraphs: ["Subscriptions are handled by Apple. Andemos learns which plan you have from a verified App Store transaction and never sees your payment details."]),
-        StudySection(title: "Location", paragraphs: ["Andemos does not ask for your device’s location. Parish search sends the place you type to Apple Maps to find churches there, and Andemos never uses location to guess whether you are at Mass."]),
-        StudySection(title: "What Andemos never does", paragraphs: ["No advertising, no tracking across apps, no selling of data. Your prayer notes, reflections, intentions, and giving are never shared with a parish, included in analytics, or sent to an AI service."]),
-        StudySection(title: "Your control", paragraphs: ["Settings › Privacy and your data exports everything as readable JSON or deletes everything, at any time, in every plan. Account › Delete account removes your profile and password."])
-    ]
+    static var sections: [StudySection] {
+        [
+            StudySection(title: String(localized: "Who is responsible"), paragraphs: [
+                String(localized: "Andemos is designed by Jacob Ignatius Lain, who is responsible for how it handles your data.")
+            ]),
+            StudySection(title: String(localized: "What stays on your device"), paragraphs: [
+                String(localized: "Your rule of life, practice records, journal, intentions, reflections, giving plan and gift records, reminders, the feast days you remember for others, parish and calendar choices, and profile are kept on this device and in your own device backup, if you back it up. Examination-of-conscience marks are in a protected file left out of backups. Andemos has no server and never receives any of it.")
+            ]),
+            StudySection(title: String(localized: "What leaves your device"), paragraphs: [
+                String(localized: "Parish search sends the place you type to Apple Maps, then opens up to \(ParishWebsiteReader.maximumPages) church websites directly from your device to check that they are Catholic parishes. Like any website you visit, those sites see your device’s internet (IP) address. Pages you open in Andemos’s browser come from their own sites, and nothing they store is kept after you close the page.")
+            ]),
+            StudySection(title: String(localized: "Accounts"), paragraphs: [Self.accountsParagraph]),
+            StudySection(title: String(localized: "Purchases"), paragraphs: [
+                String(localized: "Subscriptions are handled by Apple. Andemos learns which plan you have from a verified App Store transaction and never sees your payment details.")
+            ]),
+            StudySection(title: String(localized: "Location"), paragraphs: [
+                String(localized: "Andemos does not ask for your device’s location, and never uses location to guess whether you are at Mass.")
+            ]),
+            StudySection(title: String(localized: "On the Lock Screen"), paragraphs: [
+                String(localized: "Widgets can show the names of your practices, including ones you wrote. Reminders show their titles: your own words for a prayer or giving reminder, and the names of the people whose feast days you remember. Both can appear on the Lock Screen. To keep them private, remove the widget, or turn off Show Previews in Settings › Notifications › Andemos.")
+            ]),
+            StudySection(title: String(localized: "Test builds"), paragraphs: [
+                String(localized: "Development and TestFlight copies include tools for testers that can record answers from a usability test and a teaching reviewer’s name and credentials. They are kept on the device and shared only when the tester exports them. The App Store copy has no such tools.")
+            ]),
+            StudySection(title: String(localized: "What Andemos never does"), paragraphs: [
+                String(localized: "No advertising, no tracking across apps, no selling of data. Your prayer notes, reflections, intentions, and giving are never shared with a parish, included in analytics, or sent to an AI service.")
+            ]),
+            StudySection(title: String(localized: "Your control"), paragraphs: [
+                String(localized: "Settings › Privacy and your data exports everything Andemos keeps as one readable file — examination marks only if you choose to include them — or deletes all of it, with your reminders, widget content, and the browser’s website data, at any time, in every plan. App Store purchases belong to your Apple Account and stay with it. Account › Delete account removes your profile and password.")
+            ])
+        ]
+    }
+
+    /// Sign in with Apple is described only when it is offered.
+    static var accountsParagraph: String {
+        let email = String(localized: "An email account keeps your name and email on this device, with a salted hash of your password in the Keychain — never the password itself.")
+        guard AppCapabilities.signInWithApple else { return email }
+        return email + " " + String(localized: "Sign in with Apple gives Andemos an identifier and, the first time only, the name and email you choose to share; Apple can hide your real email.")
+    }
 
     var body: some View {
         FormationPage(title: "Privacy Policy") {
             Text("Your inner life is yours.")
                 .font(.andemosSerif(.title2))
                 .fixedSize(horizontal: false, vertical: true)
-            NumberedSteps(steps: sections, tint: AndemosColors.success)
+            NumberedSteps(steps: Self.sections, tint: AndemosColors.success)
+            VStack(alignment: .leading, spacing: AndemosSpacing.small) {
+                Link(destination: MembershipPolicy.privacyPolicyURL) {
+                    Label("The full Privacy Policy", systemImage: "hand.raised")
+                }
+                Link(destination: MembershipPolicy.supportURL) {
+                    Label(MembershipPolicy.supportLinkTitle, systemImage: "questionmark.bubble")
+                }
+                Text(MembershipPolicy.supportPrivacyNote)
+                    .font(.andemos(.caption))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.andemos(.footnote).weight(.semibold))
         }
     }
 }
@@ -546,13 +654,13 @@ struct CharterView: View {
         ),
         Principle(
             title: "Your inner life is yours",
-            promise: "Reflections, intentions, and examinations of conscience stay on your device. They are never sent to a parish, an advertiser, or an AI service, and you can export or delete everything at any time.",
+            promise: "Reflections and intentions are kept on your device and in your own backup; examination-of-conscience marks stay on the device alone. None of it is ever sent to Andemos, a parish, an advertiser, or an AI service, and you can export or delete everything at any time.",
             why: "What you bring before God is between you and him. The Church protects every person’s privacy and good name, and holds the seal of confession absolute; an app has no business there.",
             sources: "CCC 2477, 2489–2492 · Code of Canon Law cc. 220, 983"
         ),
         Principle(
-            title: "Prayer and the sacraments are never behind a paywall",
-            promise: "Free in every plan, forever: prayer and the prayer library; everything to do with the sacraments, including preparation; parish search, Mass and confession times; giving to a parish or charity; and your own data. Plans add depth of study, never access to God.",
+            title: "Prayer and preparing for the sacraments are never behind a paywall",
+            promise: "Free for everyone, always: every prayer; the guides to the Mass and the sacraments, including preparing for them; the liturgical calendar and the saints; the Catechism, topic by topic, with links to its full text; parish search, Mass and confession times; giving to a parish or charity, when it opens; and your own data. Paid plans add structured courses and reading plans that go deeper — including the Church’s different schools and traditions of thought — never access to God.",
             why: "Freely you have received, freely give. Charging for prayer would turn the app into a toll on the way to God.",
             sources: "Matthew 10:8 · Matthew 21:12–13 · Acts 8:18–24 · Code of Canon Law cc. 848, 1380"
         ),
@@ -642,9 +750,12 @@ struct CharterView: View {
         VStack(alignment: .leading, spacing: AndemosSpacing.small) {
             Text("How Andemos pays its way")
                 .andemosHeadline()
-            Text("Plus and Family plans pay for depth of study — courses, retreats, reading plans, family tracks — never for prayer or the sacraments. Parishes, schools, and dioceses can pay for program tools, or sponsor a year for their own families, who then pay nothing. Gifts let you give a year to someone else, and they are never charged when it ends.")
+            Text("Plus and Family plans pay for structured courses, retreats, reading plans, and family tracks that go deeper — never for prayer or the guides to the sacraments. Gifts let you give a year to someone else, and they are never charged when it ends.")
                 .andemosBody()
-            Text("Giving to a parish carries one published fee, the same for every parish and shown before you give. Parish giving opens only after the parish, a payment provider that pays the parish directly, legal review, and the diocese have all agreed — Andemos never acts for them.")
+            Text("Planned, not yet available: plans for parishes, schools, and dioceses, and codes they could buy to sponsor a year for their own families. Both are subject to legal review and App Store approval.")
+                .andemosBody()
+            Text("Also planned, not yet available, and subject to legal review and App Store approval: giving to a parish, with one published fee (\(ParishGivingTerms.platformFeeFraction.formatted(.percent))), the same for every parish and shown before you give. It would open only after the parish, a payment provider that pays the parish directly, legal review, and the diocese have all agreed — Andemos never acts for them.",
+                 comment: "Charter, how Andemos pays its way. %@: the published fee rate, e.g. 1%.")
                 .andemosBody()
         }
     }

@@ -11,7 +11,7 @@ import Foundation
 
 @Observable
 final class PrototypeFeedbackStore {
-    private static let key = "prototype.feedback.responses"
+    private static let key = PersonalData.Key.usabilityResponses
 
     private let defaults: UserDefaults
 

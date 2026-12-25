@@ -10,7 +10,8 @@
 //  age and maturity (CCC 24) and gives parents the first say (CCC 2221–2223),
 //  but she does not rate the Word of God. So nothing here locks anything or
 //  warns against any passage: it suggests where to start, and parents decide.
-//  Andemos never asks for or stores a child's age.
+//  Andemos never asks for a child's name or birthday; the optional age band
+//  (fasting) and state of life (examination) stay on the device.
 //
 //  Study notes (Charter 4): shown with `StudyNotes.disclosure` until reviewed.
 //  Sacramental ages follow canon law and the reader's own diocese. The stages
@@ -313,7 +314,7 @@ nonisolated enum FaithStage: Int, CaseIterable, Identifiable, Comparable, Sendab
         String(localized: "The Church adapts how the faith is taught to age and maturity (CCC 24), as in the Directory for Masses with Children and the Lectionary for Masses with Children."),
         String(localized: "Sacramental ages and order follow canon law, your Church, and your diocese — and not every child follows the common path. Ask your parish about its preparation programs."),
         String(localized: "On the most delicate subjects, the Church entrusts timing to parents, who know their children best."),
-        String(localized: "Andemos never asks for or stores a child’s age.")
+        String(localized: "Andemos never asks for a child’s name or birthday. The optional age range and state of life you choose elsewhere stay on this device, and Andemos never receives them.")
     ]
 
     static let sources: [StudySource] = [

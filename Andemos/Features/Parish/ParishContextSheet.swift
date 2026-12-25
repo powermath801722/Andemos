@@ -111,6 +111,11 @@ struct ParishContextSheet: View {
             }
         }
         .presentationDetents([.large])
+        // With no home parish yet there is nothing to visit away from, so
+        // the sheet starts at choosing one.
+        .onAppear {
+            if homeParishID == nil { intent = .home }
+        }
     }
 
     // MARK: - Rows
@@ -129,7 +134,7 @@ struct ParishContextSheet: View {
                         .font(.andemos(.subheadline))
                         .foregroundStyle(.secondary)
 
-                    VerificationBadge(level: parish.verification)
+                    VerificationBadge(level: parish.verification, isExample: SampleContent.isSample(parish))
 
                     if parish.id == homeParishID {
                         Label("Your home parish", systemImage: "house")

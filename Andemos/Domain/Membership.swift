@@ -4,9 +4,11 @@
 //
 //  Plans and the account profile.
 //
-//  What a subscription may never gate is fixed here, in one list, so that no
-//  plan can quietly put prayer, the sacraments, parish information, or giving
-//  behind a paywall (see FormationView's premium disclosure).
+//  What a subscription may never gate is fixed here, in one list and one
+//  sentence (`MembershipPolicy.neverGated`, `.freeForEveryone`), so that no
+//  plan can quietly put prayer, the guides to the sacraments, the calendar,
+//  the saints, the Catechism, parish information, or giving behind a paywall.
+//  Paid plans add structured courses and reading plans that go deeper.
 //
 
 import Foundation
@@ -16,9 +18,10 @@ import Foundation
 /// Three plans for people — Free, Plus, and Family — so choosing is simple.
 /// Plus and Family are one App Store subscription group, ranked so the
 /// highest verified one wins. Organization plans (Education, Parishes,
-/// Dioceses, Archdioceses) are agreements with an institution, arranged with
-/// the team rather than bought in the App Store; a parish can also sponsor
-/// Plus or Family for its households with codes (`SponsoredAccess`).
+/// Dioceses, Archdioceses) are planned, not yet available: nothing in the app
+/// can activate one yet (`MembershipStore.currentTier` comes only from App
+/// Store purchases), so they are shown as "Planned" (`isPlanned`), subject to
+/// approval, with a way to get in touch (`MembershipPolicy.supportURL`).
 nonisolated enum MembershipTier: String, CaseIterable, Identifiable, Codable, Sendable, Comparable {
     case free
     case plus
@@ -66,7 +69,7 @@ nonisolated enum MembershipTier: String, CaseIterable, Identifiable, Codable, Se
         switch self {
         case .free: String(localized: "Everything you need to pray, practice, and find your parish.")
         case .plus: String(localized: "The whole study library: courses, retreats, reading plans, and guides.")
-        case .family: String(localized: "Andemos Plus for up to six people, with tracks for children, teens, godparents, and grandparents.")
+        case .family: String(localized: "Andemos Plus with tracks for children, teens, godparents, and grandparents. The monthly and annual plans can be shared with up to five others through Family Sharing.")
         case .education: String(localized: "For Catholic schools, religious education, and sacramental preparation programs.")
         case .parish: String(localized: "Small groups, a catechist’s kit, and tools for parish staff.")
         case .diocese: String(localized: "A formation pathway for every parish, with Andemos for Parishes and Andemos Education.")
@@ -110,17 +113,15 @@ nonisolated enum MembershipTier: String, CaseIterable, Identifiable, Codable, Se
                 String(localized: "Courses on the Catechism: The Creed, article by article (8 sessions) and Life in Christ (8 sessions)"),
                 String(localized: "Courses: The Interior Life, Reading Vatican II, the popes on the Church’s social teaching, Canon Law for the lay faithful, and the Fathers and Doctors on prayer"),
                 String(localized: "Seasonal retreats for Advent (4 weeks) and Lent (6 weeks), and The generous life (6 weeks)"),
-                String(localized: "Guides: writing a rule of life, and preparing for spiritual direction"),
-                String(localized: "Everything works offline")
+                String(localized: "Guides: writing a rule of life, and preparing for spiritual direction")
             ]
         case .family:
             [
-                String(localized: "Everything in Andemos Plus, for up to six people through Family Sharing"),
+                String(localized: "Everything in Andemos Plus — shared with up to five others through Family Sharing on the monthly and annual plans"),
                 String(localized: "For children: the Creed (8 weeks), the commandments (6 weeks), Bible stories (8 weeks), and saints who taught the Church"),
                 String(localized: "For teens: Why I believe, the commandments, Who do you say I am?, and Where does the Church say that?"),
                 String(localized: "For godparents and grandparents: Walking with a godchild, and Handing on the faith"),
-                String(localized: "A family rule of life, and Three generations: a four-week retreat for the whole family"),
-                String(localized: "Separate, private journals for each person")
+                String(localized: "A family rule of life, and Three generations: a four-week retreat for the whole family")
             ]
         case .education:
             [
@@ -185,11 +186,17 @@ nonisolated enum MembershipTier: String, CaseIterable, Identifiable, Codable, Se
 
     /// Whether this tier is bought in the App Store.
     ///
-    /// Organization tiers are agreements with an institution, set up with the
-    /// team rather than purchased by an individual.
+    /// Organization tiers would be agreements with an institution rather than
+    /// purchases by an individual; they are planned, not yet available.
     var isPurchasable: Bool { MembershipProduct.allCases.contains { $0.tier == self } }
 
     var isOrganization: Bool { Self.organizations.contains(self) }
+
+    /// Described but not yet available: no organization plan can be activated
+    /// today, and each is subject to approval (including App Store review of
+    /// how it is sold). Shown as "Planned", never with checkmarks, so nothing
+    /// reads as something you get now.
+    var isPlanned: Bool { isOrganization }
 
     /// The App Store subscriptions that buy this tier; empty for organizations.
     /// One-year passes are reached only through a code (`MembershipProduct.isOneYearPass`).
@@ -259,27 +266,117 @@ nonisolated enum MembershipProduct: String, CaseIterable, Identifiable, Sendable
     }
 }
 
+/// The length of a subscription's billing period or free trial, read from
+/// StoreKit (`Product.SubscriptionPeriod`) but kept free of StoreKit so the
+/// disclosure wording can be tested.
+nonisolated struct BillingPeriod: Equatable, Sendable {
+    enum Unit: Sendable { case day, week, month, year }
+    var value: Int
+    var unit: Unit
+
+    static let month = BillingPeriod(value: 1, unit: .month)
+    static let year = BillingPeriod(value: 1, unit: .year)
+
+    /// "year", "month", "3 months": what follows the slash in "$49.99/year".
+    var perPhrase: String {
+        if value == 1 {
+            return switch unit {
+            case .day: String(localized: "day", comment: "Billing period after a price, as in $0.99/day.")
+            case .week: String(localized: "week", comment: "Billing period after a price, as in $1.99/week.")
+            case .month: String(localized: "month", comment: "Billing period after a price, as in $5.99/month.")
+            case .year: String(localized: "year", comment: "Billing period after a price, as in $49.99/year.")
+            }
+        }
+        return length
+    }
+
+    /// "1 week", "3 months": a length of time, for a free trial.
+    var length: String {
+        // Singular spelled out, so English never reads "1 weeks" before the
+        // catalog has plural variants.
+        if value == 1 {
+            return switch unit {
+            case .day: String(localized: "1 day", comment: "A length of time.")
+            case .week: String(localized: "1 week", comment: "A length of time.")
+            case .month: String(localized: "1 month", comment: "A length of time.")
+            case .year: String(localized: "1 year", comment: "A length of time.")
+            }
+        }
+        return switch unit {
+        case .day: String(localized: "\(value) days", comment: "A length of time. %lld: number of days.")
+        case .week: String(localized: "\(value) weeks", comment: "A length of time. %lld: number of weeks.")
+        case .month: String(localized: "\(value) months", comment: "A length of time. %lld: number of months.")
+        case .year: String(localized: "\(value) years", comment: "A length of time. %lld: number of years.")
+        }
+    }
+}
+
 nonisolated enum MembershipPolicy {
 
     /// Apple's standard licensed application end-user agreement, which applies
     /// until the app publishes its own terms.
     static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
-    /// Never behind a subscription, in any plan, ever.
+    /// The Privacy Policy, published where anyone can read it before
+    /// downloading. The one link to it, wherever the app shows one.
+    static let privacyPolicyURL = URL(string: "https://github.com/powermath801722/Andemos/blob/main/docs/PRIVACY.md")!
+
+    /// Questions and support, for now a public GitHub issues page. Anything
+    /// posted there is public, so the app never invites private details there.
+    static let supportURL = URL(string: "https://github.com/powermath801722/Andemos/issues")!
+
+    /// The label for `supportURL`, saying plainly that the page is public.
+    static let supportLinkTitle = String(localized: "Questions and support (public GitHub page)")
+
+    /// Said wherever the support link is offered.
+    static let supportPrivacyNote = String(localized: "Anything posted there is public. Please don’t include personal details, confessions, intentions, or anything about your account or payments.")
+
+    /// The promise, in one sentence, exactly as the code keeps it: these are
+    /// never behind a plan. Every place that states the promise uses this.
+    static let freeForEveryone = String(localized: "Free for everyone, always: every prayer, the guides to the Mass and the sacraments, the liturgical calendar, the saints, and the Catechism, topic by topic, with links to its full text.")
+
+    /// What paid plans add — study, never access.
+    static let paidPlansAdd = String(localized: "Paid plans add structured courses and reading plans that go deeper — including the Church’s different schools and traditions of thought.")
+
+    /// The whole promise, as the Plans page and the Charter state it.
+    static var promise: String { freeForEveryone + " " + paidPlansAdd }
+
+    /// Never behind a subscription, in any plan, ever. The same promise as
+    /// `freeForEveryone`, item by item, plus what isn't study at all.
     static let neverGated = [
-        "Prayer and the prayer library",
-        "Anything to do with the sacraments",
-        "Parish search, schedules, and contact information",
-        "Giving to a parish or charity",
-        "Your own data, including export and deletion"
+        String(localized: "Every prayer, and the prayer library"),
+        String(localized: "The guides to the Mass and the sacraments, including preparing for them"),
+        String(localized: "The liturgical calendar and the saints"),
+        String(localized: "The Catechism, topic by topic, with links to its full text"),
+        String(localized: "Parish search, schedules, and contact information"),
+        String(localized: "Giving to a parish or charity, when it opens"),
+        String(localized: "Your own data, including export and deletion")
     ]
 
-    static let disclosure = """
-        Prices and billing periods come from the App Store and are shown before \
-        you confirm. Access is determined by a verified App Store transaction, \
-        never by a setting on this device. You can cancel at any time in your \
-        Apple Account settings.
-        """
+    /// How every subscription bills, shown with the plans.
+    static let disclosure = String(localized: "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Payment is charged to your Apple Account. Manage or cancel in Settings › Apple Account › Subscriptions. Prices come from the App Store, and access comes from a verified App Store transaction, never from a setting on this device.")
+
+    /// "$49.99/year": a price and the period it renews for.
+    static func priceTerm(price: String, period: BillingPeriod) -> String {
+        String(localized: "\(price)/\(period.perPhrase)", comment: "A subscription price and its billing period, e.g. $49.99/year.")
+    }
+
+    /// The auto-renewal terms beside a plan's purchase buttons, built from the
+    /// App Store's own prices and periods ("$5.99/month or $49.99/year").
+    static func renewalDisclosure(planName: String, prices: [String]) -> String? {
+        guard !prices.isEmpty else { return nil }
+        let joined = prices.formatted(.list(type: .or))
+        return String(localized: "\(planName) renews automatically at \(joined) unless cancelled at least 24 hours before the end of the current period. Payment is charged to your Apple Account. Manage or cancel in Settings › Apple Account › Subscriptions.",
+                      comment: "Auto-renewal terms. First %@: the plan name; second %@: its prices, e.g. $5.99/month or $49.99/year.")
+    }
+
+    /// The free-trial terms, only for someone the App Store says is eligible:
+    /// a trial line shown to anyone else would promise what they won't get.
+    static func trialDisclosure(trial: BillingPeriod?, isEligible: Bool, price: String, period: BillingPeriod) -> String? {
+        guard isEligible, let trial else { return nil }
+        return String(localized: "The free trial of \(trial.length) becomes \(priceTerm(price: price, period: period)) unless cancelled at least 24 hours before it ends.",
+                      comment: "Free-trial terms. First %@: the trial length, e.g. 1 week; second %@: the price after it, e.g. $49.99/year.")
+    }
 }
 
 // MARK: - Account

@@ -66,18 +66,32 @@ struct AndemosSectionLabel: View {
 struct VerificationBadge: View {
     let level: VerificationLevel
     var showsExplanation: Bool = false
+    /// Sample content: no one has confirmed anything about it, so it says
+    /// "Example" instead of whatever level its fixture carries.
+    var isExample: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
-            Label(level.displayLabel, systemImage: level.symbolName)
-                .font(.andemos(.footnote).weight(.medium))
-                .foregroundStyle(tint)
-
-            if showsExplanation {
-                Text(level.explanation).andemosDisclosure()
+        if isExample {
+            VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                ExampleTag()
+                if showsExplanation {
+                    Text("Made up for trying Andemos out. Nothing here has been confirmed by a parish, a diocese, or Andemos.")
+                        .andemosDisclosure()
+                }
             }
+            .accessibilityElement(children: .combine)
+        } else {
+            VStack(alignment: .leading, spacing: AndemosSpacing.xSmall) {
+                Label(level.displayLabel, systemImage: level.symbolName)
+                    .font(.andemos(.footnote).weight(.medium))
+                    .foregroundStyle(tint)
+
+                if showsExplanation {
+                    Text(level.explanation).andemosDisclosure()
+                }
+            }
+            .accessibilityElement(children: .combine)
         }
-        .accessibilityElement(children: .combine)
     }
 
     private var tint: Color {
@@ -86,6 +100,27 @@ struct VerificationBadge: View {
         case .platformReviewed: AndemosColors.mutedText
         case .parishConfirmed, .dioceseConfirmed: AndemosColors.success
         }
+    }
+}
+
+/// Marks sample content — a sample parish, its times and events, a sample
+/// appeal — in plain view, never only behind an info button.
+struct ExampleTag: View {
+    let text: LocalizedStringResource
+
+    init(_ text: LocalizedStringResource = "Example") {
+        self.text = text
+    }
+
+    var body: some View {
+        Label {
+            Text(text).fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "testtube.2")
+        }
+        .font(.andemos(.caption).weight(.semibold))
+        .foregroundStyle(AndemosColors.warning)
+        .accessibilityIdentifier("sample.exampleTag")
     }
 }
 
@@ -191,6 +226,10 @@ struct FundingCard: View {
                 Text(request.status.title)
                     .font(.andemos(.caption).weight(.medium))
                     .foregroundStyle(request.status == .funded ? AndemosColors.success : .secondary)
+            }
+
+            if SampleContent.isSample(request) {
+                ExampleTag("Example appeal — not a real request")
             }
 
             Text(request.title).andemosHeadline()

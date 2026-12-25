@@ -21,6 +21,17 @@ final class AppEnvironment {
     /// A signed-in reader's patron and saved prayers, and reading plans.
     let memberStore: MemberStore
 
+    /// How this copy reached the device: Xcode, TestFlight, or the App Store.
+    /// Decides whether the sample parishes and appeals and the tester tools
+    /// appear (`AppDistribution`).
+    private(set) var distribution: AppDistribution
+
+    /// Whether `distribution` is a settled answer. Until it is, bootstrap
+    /// leaves the sample parishes as they are — neither seeding nor removing
+    /// them — so a TestFlight tester's chosen sample parish isn't wiped by
+    /// the moment before StoreKit answers.
+    private var hasResolvedDistribution: Bool
+
     /// Set when an operation fails. Views present it and clear it.
     var errorMessage: String?
 
@@ -64,7 +75,7 @@ final class AppEnvironment {
     /// guesses it from the device locale.
     var transfersSolemnitiesToSunday: Bool {
         didSet {
-            UserDefaults.standard.set(transfersSolemnitiesToSunday, forKey: Self.transfersKey)
+            defaults.set(transfersSolemnitiesToSunday, forKey: Self.transfersKey)
         }
     }
 
@@ -72,7 +83,7 @@ final class AppEnvironment {
     /// "general" for the General Roman Calendar.
     var nationalCalendarID: String {
         didSet {
-            UserDefaults.standard.set(nationalCalendarID, forKey: Self.nationKey)
+            defaults.set(nationalCalendarID, forKey: Self.nationKey)
             // Each conference decides which solemnities move to Sunday.
             transfersSolemnitiesToSunday = homeCalendar.options.epiphanyTransferredToSunday
         }
@@ -82,11 +93,11 @@ final class AppEnvironment {
     /// the feasts — and the holy days — kept where they will go to Mass. It
     /// ends on its own after `visitingUntil`, like a parish visit.
     var visitingCalendarID: String? {
-        didSet { UserDefaults.standard.set(visitingCalendarID, forKey: Self.visitKey) }
+        didSet { defaults.set(visitingCalendarID, forKey: Self.visitKey) }
     }
 
     var visitingUntil: Date? {
-        didSet { UserDefaults.standard.set(visitingUntil, forKey: Self.visitUntilKey) }
+        didSet { defaults.set(visitingUntil, forKey: Self.visitUntilKey) }
     }
 
     /// The visit, while it lasts; nil once its last day has passed.
@@ -127,7 +138,7 @@ final class AppEnvironment {
     /// default; iOS confirms each change, so a reader may prefer it off.
     var matchesAppIconToDay: Bool {
         didSet {
-            UserDefaults.standard.set(matchesAppIconToDay, forKey: Self.appIconKey)
+            defaults.set(matchesAppIconToDay, forKey: Self.appIconKey)
         }
     }
 
@@ -155,48 +166,67 @@ final class AppEnvironment {
     /// seen. Deleting all data shows them again, as on a fresh install.
     var hasCompletedOnboarding: Bool {
         didSet {
-            UserDefaults.standard.set(hasCompletedOnboarding, forKey: Self.onboardingKey)
+            defaults.set(hasCompletedOnboarding, forKey: Self.onboardingKey)
         }
     }
 
-    private static let transfersKey = "calendar.transfersSolemnitiesToSunday"
-    private static let nationKey = "calendar.nation"
-    private static let visitKey = "calendar.visitingNation"
-    private static let visitUntilKey = "calendar.visitingUntil"
-    private static let appIconKey = "appearance.matchesAppIconToDay"
-    private static let onboardingKey = "onboarding.completed"
+    private static let transfersKey = PersonalData.Key.transfersSolemnities
+    private static let nationKey = PersonalData.Key.nationalCalendar
+    private static let visitKey = PersonalData.Key.visitingCalendar
+    private static let visitUntilKey = PersonalData.Key.visitingUntil
+    private static let appIconKey = PersonalData.Key.matchesAppIconToDay
+    private static let onboardingKey = PersonalData.Key.onboardingCompleted
 
     private let calendar: Calendar
+    /// Where the calendar choices, member data, and every other
+    /// `PersonalData` key live: `.standard`, or a test's own suite.
+    private let defaults: UserDefaults
+    /// The examination-of-conscience marks.
+    private let conscienceStore: ConscienceStore
+    /// Notifications, widgets, and website data, which iOS keeps for Andemos.
+    private let systemData: any SystemDataClearing
 
     init(
         context: ModelContext,
         calendar: Calendar = .current,
-        vault: CredentialVault = KeychainCredentialVault()
+        vault: CredentialVault = KeychainCredentialVault(),
+        distribution: AppDistribution? = nil,
+        defaults: UserDefaults = .standard,
+        conscienceStore: ConscienceStore = .onDevice,
+        systemData: any SystemDataClearing = DeviceSystemData()
     ) {
         self.calendar = calendar
+        self.defaults = defaults
+        self.conscienceStore = conscienceStore
+        self.systemData = systemData
+        // A distribution passed in (by tests) is final; otherwise the launch
+        // default is final only when it isn't waiting on StoreKit.
+        let initial = distribution ?? AppDistribution.launchDefault()
+        self.distribution = initial
+        self.hasResolvedDistribution = distribution != nil || initial != .appStore
         self.practiceEngine = PracticeEngine(context: context, calendar: calendar)
         self.parishStore = ParishContextStore(context: context, calendar: calendar)
         self.accountStore = AccountStore(context: context, vault: vault)
         self.membershipStore = MembershipStore()
-        self.feedbackStore = PrototypeFeedbackStore()
-        self.memberStore = MemberStore()
+        self.feedbackStore = PrototypeFeedbackStore(defaults: defaults)
+        self.memberStore = MemberStore(defaults: defaults)
         // On unless the reader turns it off: most of the United States keeps
         // Epiphany, Ascension, and Corpus Christi on Sunday.
-        self.transfersSolemnitiesToSunday = UserDefaults.standard.object(forKey: Self.transfersKey) as? Bool ?? true
+        self.transfersSolemnitiesToSunday = defaults.object(forKey: Self.transfersKey) as? Bool ?? true
         // The United States until the reader chooses; Andemos never guesses the
         // conference from the device's region.
-        self.nationalCalendarID = UserDefaults.standard.string(forKey: Self.nationKey) ?? NationalCalendar.unitedStates.id
-        self.visitingCalendarID = UserDefaults.standard.string(forKey: Self.visitKey)
-        self.visitingUntil = UserDefaults.standard.object(forKey: Self.visitUntilKey) as? Date
+        self.nationalCalendarID = defaults.string(forKey: Self.nationKey) ?? NationalCalendar.unitedStates.id
+        self.visitingCalendarID = defaults.string(forKey: Self.visitKey)
+        self.visitingUntil = defaults.object(forKey: Self.visitUntilKey) as? Date
         // Absent means never set, which is on.
-        self.matchesAppIconToDay = UserDefaults.standard.object(forKey: Self.appIconKey) as? Bool ?? true
+        self.matchesAppIconToDay = defaults.object(forKey: Self.appIconKey) as? Bool ?? true
         // UI tests start in the app itself, past the welcome — except the
         // onboarding test, which always starts at the welcome.
         let arguments = CommandLine.arguments
         if arguments.contains("-AndemosUITestingOnboarding") {
             self.hasCompletedOnboarding = false
         } else {
-            self.hasCompletedOnboarding = UserDefaults.standard.bool(forKey: Self.onboardingKey)
+            self.hasCompletedOnboarding = defaults.bool(forKey: Self.onboardingKey)
                 || arguments.contains("-AndemosUITesting")
         }
         #if DEBUG
@@ -212,17 +242,61 @@ final class AppEnvironment {
         #endif
     }
 
-    /// Deletes everything and starts fresh, as on first launch.
+    /// Whether "Delete all my data" keeps usability answers and teaching
+    /// reviews. Only builds with tester tools keep them: observers reset the
+    /// app between testers (DesignProcess.md §3.2) and must not lose the
+    /// round's responses. An App Store copy has no tester tools, so it keeps
+    /// nothing.
+    var deleteAllKeepsTesterData: Bool { distribution.showsTesterTools }
+
+    /// Every piece of personal data Andemos stores, as one readable JSON
+    /// document: SwiftData, every `PersonalData` key, and — only when the
+    /// reader asks — the examination-of-conscience marks.
+    func exportAllData(includingConscienceMarks: Bool, at date: Date = Date()) throws(AccountStoreError) -> String {
+        var additional = PersonalData.export(from: defaults)
+        if includingConscienceMarks, let marks = conscienceStore.exportDictionary(now: date) {
+            additional["examinationOfConscience"] = marks
+        }
+        return try accountStore.exportJSON(at: date, additional: additional)
+    }
+
+    /// Deletes everything and starts fresh, as on first launch: SwiftData and
+    /// the Keychain, every `PersonalData` key, the conscience file, every
+    /// notification Andemos scheduled, the widgets' snapshot, and the in-app
+    /// browser's website data. Tester data stays only in builds with tester
+    /// tools (`deleteAllKeepsTesterData`).
     ///
-    /// Prototype feedback is kept: observers reset the app between testers
-    /// (DesignProcess.md §3.2) and must not lose the round's responses.
-    func deleteAllDataAndReset() {
+    /// Returns the website-data removal, which finishes on its own; tests
+    /// await it.
+    @discardableResult
+    func deleteAllDataAndReset() -> Task<Void, Never> {
         perform {
             try accountStore.deleteAllData()
         }
         memberStore.clearAll()
+        let keepsTesterData = deleteAllKeepsTesterData
+        if !keepsTesterData { feedbackStore.deleteAll() }
+
+        // Back to the defaults in memory first: these setters write their
+        // keys, which the registry then removes.
+        visitingCalendarID = nil
+        visitingUntil = nil
+        nationalCalendarID = NationalCalendar.unitedStates.id
+        transfersSolemnitiesToSunday = true
+        matchesAppIconToDay = true
         hasCompletedOnboarding = false
+        PersonalData.deleteAll(in: defaults, keepingTesterData: keepsTesterData)
+        DisplayPreferences.reset(in: defaults)
+        if defaults === UserDefaults.standard { RememberedFeasts.shared.reload() }
+
+        conscienceStore.deleteAll()
+        systemData.removeAllNotifications()
+        systemData.clearWidgets()
+        let systemData = systemData
+        let websiteData = Task { await systemData.removeWebsiteData() }
+
         bootstrap()
+        return websiteData
     }
 
     /// Signs out a Sign in with Apple account whose credential was revoked —
@@ -246,19 +320,37 @@ final class AppEnvironment {
             try practiceEngine.seedDefaultRuleOfLifeIfEmpty()
         }
 
-        // Cache the illustrative parishes so parish selection has something to show.
-        for parish in SampleContent.parishes {
-            perform { try parishStore.cache(parish) }
-        }
-
-        perform {
-            if try parishStore.parishContext().homeParishID == nil {
-                // An illustrative starting parish. Real onboarding asks the user.
-                try parishStore.setHomeParish(SampleContent.saintBrigidID)
-            }
-        }
-
+        applySampleParishPolicy()
         refreshVisitExpiry(at: date)
+    }
+
+    /// Settles where this copy came from, once at launch, without holding up
+    /// the interface, then seeds or removes the sample parishes to match.
+    func resolveDistribution() async {
+        let resolved = await AppDistribution.resolve()
+        distribution = resolved
+        hasResolvedDistribution = true
+        applySampleParishPolicy()
+    }
+
+    /// Development and TestFlight builds start at the sample parish, Saint
+    /// Brigid, labeled Example everywhere. An App Store copy has no samples
+    /// at all: it starts with no parish and asks the reader to find theirs,
+    /// and any samples left from a TestFlight install are removed.
+    private func applySampleParishPolicy() {
+        guard hasResolvedDistribution else { return }
+        if distribution.showsSampleContent {
+            for parish in SampleContent.parishes {
+                perform { try parishStore.cache(parish) }
+            }
+            perform {
+                if try parishStore.parishContext().homeParishID == nil {
+                    try parishStore.setHomeParish(SampleContent.saintBrigidID)
+                }
+            }
+        } else {
+            perform { try parishStore.removeCachedParishes(SampleContent.parishIDs) }
+        }
     }
 
     /// Drops a lapsed visit and records whether one was actually dropped.

@@ -12,8 +12,10 @@
 //  the Church's own teaching. Every paragraph range was checked against the
 //  Vatican's text of the Catechism (vatican.va/archive/ENG0015), and every
 //  quotation is the Catechism's, Scripture's, or a cited document's own
-//  words. Nothing here is behind a plan: the Catechism, prayer, and the
-//  sacraments are never gated (`MembershipPolicy.neverGated`).
+//  words. Nothing here is behind a plan: the Catechism topic by topic, with
+//  links to its full text, is free for everyone, like every prayer and the
+//  guides to the sacraments (`MembershipPolicy.freeForEveryone`). Structured
+//  plans through it, such as The Catechism in a year, are paid study.
 //
 
 import Foundation

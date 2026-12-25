@@ -673,4 +673,25 @@ nonisolated struct ConscienceStore: Sendable {
             save(ConscienceRecord(marks: [:], autoClear: autoClear))
         }
     }
+
+    /// "Delete all my data": the file goes, auto-clear choice and all.
+    func deleteAll() {
+        try? FileManager.default.removeItem(at: fileURL)
+    }
+
+    /// The marks for the data export, each with its question's words, for a
+    /// reader who chooses to include them. Nil when nothing is marked.
+    func exportDictionary(now: Date = AndemosClock.now) -> [String: Any]? {
+        let record = load(now: now)
+        guard record.hasMarks else { return nil }
+        let questions = Dictionary(
+            ConscienceGuide.all.flatMap(\.questions).map { ($0.id, $0.text) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let iso = ISO8601DateFormatter()
+        let marks = record.marks.sorted { $0.value < $1.value }.map { id, date in
+            ["question": questions[id] ?? id, "marked": iso.string(from: date)]
+        }
+        return ["marks": marks, "autoClear": record.autoClear.rawValue]
+    }
 }

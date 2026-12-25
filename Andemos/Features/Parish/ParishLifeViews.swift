@@ -34,6 +34,9 @@ struct ParishEventRow: View {
                     .font(.andemos(.subheadline).weight(.semibold))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
+                if SampleContent.isSample(parishID: event.parishID) {
+                    ExampleTag("Example event")
+                }
                 Text("\(event.startsAt.formatted(.dateTime.weekday(.wide).hour().minute())) · \(event.location)")
                     .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
@@ -85,7 +88,7 @@ struct ParishEventDetailView: View {
                     Label("Share with a friend", systemImage: "square.and.arrow.up")
                 }
             } footer: {
-                VerificationBadge(level: event.verification)
+                VerificationBadge(level: event.verification, isExample: SampleContent.isSample(parishID: event.parishID))
             }
         }
         .andemosListBackground()
@@ -114,6 +117,9 @@ struct VolunteerRow: View {
                 Text(opportunity.when)
                     .font(.andemos(.caption))
                     .foregroundStyle(.secondary)
+                if SampleContent.isSample(parishID: opportunity.parishID) {
+                    ExampleTag("Example need")
+                }
                 Text(opportunity.spotsOpen == 1 ? "1 place open" : "\(opportunity.spotsOpen) places open")
                     .font(.andemos(.caption).weight(.semibold))
                     .foregroundStyle(FormationTheme.charity.tint)
@@ -156,7 +162,7 @@ struct VolunteerDetailView: View {
             }
 
             Section {
-                VerificationBadge(level: opportunity.verification, showsExplanation: true)
+                VerificationBadge(level: opportunity.verification, showsExplanation: true, isExample: SampleContent.isSample(parishID: opportunity.parishID))
             }
 
             Section {

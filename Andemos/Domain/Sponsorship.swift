@@ -8,9 +8,9 @@
 //
 //  Both work through App Store offer codes for a non-renewing one-year pass
 //  (`MembershipProduct.plusYear`, `.familyYear`), so:
-//  - the giver decides. A parish buys codes from the team by invoice — an
-//    organization paying for its own members, outside the App Store — and
-//    hands them to whom it chooses. The app never decides who is sponsored;
+//  - the giver decides. The plan is for a parish to obtain codes from the
+//    team and hand them to whom it chooses. The app never decides who is
+//    sponsored;
 //  - access comes from a verified App Store transaction, like any purchase;
 //  - nobody given a year is ever charged when it ends; it simply ends.
 //
@@ -55,17 +55,27 @@ nonisolated enum CodeSource: String, Equatable, Sendable, CaseIterable {
 }
 
 /// What a parish, school, or diocese needs to know about sponsoring
-/// households. Shown on the Plans page; the arrangement itself is made with
-/// the team, by invoice, because App Store rules let an organization pay for
-/// its own members outside in-app purchase (App Review Guideline 3.1.3(c)).
+/// households. Shown on the Plans page, marked planned.
+///
+/// Planned, not yet available. How the codes would be paid for is an open
+/// question for legal review and App Store review: App Review Guideline
+/// 3.1.3(c) lets an organization buy access for its own staff or students
+/// outside in-app purchase, but says "Consumer, single user, or family sales
+/// must use in-app purchase." A parish paying, by invoice, for codes its
+/// households redeem for Plus or Family may count as a family sale, and so
+/// may need to go through in-app purchase instead. Nothing is sold this way
+/// until that is settled and approved.
 nonisolated enum SponsoredAccess {
+
+    /// Said wherever sponsorship is described.
+    static let status = String(localized: "Planned, not yet available, and subject to legal review and App Store approval. Nothing here can be bought today.")
 
     /// How a sponsorship works, step by step, in the sponsor's words.
     static let steps: [String] = [
-        String(localized: "Your parish, school, or diocese chooses how many households to sponsor, and for Plus or Family."),
-        String(localized: "The team sends single-use codes, invoiced to the institution — never charged to a family."),
-        String(localized: "You give the codes to whomever you choose: every registered household, a preparation class, new parishioners, those who can’t afford it."),
-        String(localized: "A family taps Redeem a code in Plans. They have the plan for one year, and it never renews or charges them.")
+        String(localized: "Your parish, school, or diocese would choose how many households to sponsor, and for Plus or Family."),
+        String(localized: "The team would send single-use codes, paid for by the institution — never charged to a family."),
+        String(localized: "You would give the codes to whomever you choose: every registered household, a preparation class, new parishioners, those who can’t afford it."),
+        String(localized: "A person taps Redeem a code in Plans. They have the plan for one year, and it never renews or charges them.")
     ]
 
     /// What a sponsor sees and never sees.

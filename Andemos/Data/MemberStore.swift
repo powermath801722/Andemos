@@ -14,9 +14,9 @@ import Foundation
 @Observable
 final class MemberStore {
     private enum Key {
-        static let patron = "member.patronSaintID"
-        static let savedPrayers = "member.savedPrayerIDs"
-        static func completedDays(_ plan: ReadingPlan) -> String { "member.readingPlan.\(plan.rawValue).completedDays" }
+        static let patron = PersonalData.Key.patronSaint
+        static let savedPrayers = PersonalData.Key.savedPrayers
+        static func completedDays(_ plan: ReadingPlan) -> String { PersonalData.Key.readingPlanDays(plan) }
     }
 
     private let defaults: UserDefaults

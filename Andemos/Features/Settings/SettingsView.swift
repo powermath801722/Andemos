@@ -18,16 +18,17 @@ struct SettingsView: View {
         AndemosList {
             if query.trimmingCharacters(in: .whitespaces).isEmpty {
                 ForEach(SettingsSection.allCases) { section in
-                    if !section.panes.isEmpty {
+                    let panes = section.panes.filter(isAvailable)
+                    if !panes.isEmpty {
                         Section(section.title) {
-                            ForEach(section.panes) { pane in
+                            ForEach(panes) { pane in
                                 paneLink(pane)
                             }
                         }
                     }
                 }
             } else {
-                let results = SettingsPane.search(query)
+                let results = SettingsPane.search(query).filter(isAvailable)
                 if results.isEmpty {
                     ContentUnavailableView.search(text: query)
                 } else {
@@ -47,6 +48,11 @@ struct SettingsView: View {
     }
 
     // MARK: - Panes
+
+    /// Tester tools appear only in development and TestFlight builds.
+    private func isAvailable(_ pane: SettingsPane) -> Bool {
+        pane.isAvailable(showsTesterTools: environment.distribution.showsTesterTools)
+    }
 
     private func paneLink(_ pane: SettingsPane) -> some View {
         NavigationLink {
@@ -342,6 +348,9 @@ struct PrivacySettingsView: View {
 
     @State private var isConfirmingDelete = false
     @State private var exportText: String?
+    /// Off unless the reader turns it on for this export: the marks are the
+    /// most private thing Andemos keeps.
+    @State private var includesConscienceMarks = false
 
     var body: some View {
         AndemosList {
@@ -350,16 +359,19 @@ struct PrivacySettingsView: View {
                     ("checkmark.circle", "Your rule of life and practice records"),
                     ("book.closed", "Your journal and saint reflections"),
                     ("hands.and.sparkles", "Your prayer intentions"),
-                    ("gift", "Gifts, service, and works of mercy you record"),
+                    ("gift", "Your giving plan, gift records, and the service and works of mercy you record"),
+                    ("bell", "Your prayer, giving, and feast-day reminders"),
+                    ("person.2", "The feast days you remember for others"),
                     ("person.crop.circle", "Your profile, if you made one"),
-                    ("star", "Your patron saint, saved prayers, and reading plans")
+                    ("star", "Your patron saint, saved prayers, reading plans, and course progress"),
+                    ("calendar", "Your calendar, parish, state of life, and age range choices")
                 ], id: \.1) { item in
                     Label(item.1, systemImage: item.0)
                 }
             } header: {
-                Text("What stays on this device")
+                Text("What Andemos keeps on this device")
             } footer: {
-                Text("Your prayers, journal, and giving stay yours. They’re never shared.")
+                Text("Kept on this device and in your own device backup. Andemos never receives it, and it is never shared with a parish.")
             }
 
             Section {
@@ -371,8 +383,21 @@ struct PrivacySettingsView: View {
                         .font(.andemos(.caption))
                         .foregroundStyle(.secondary)
                 } else {
+                    Toggle(isOn: $includesConscienceMarks) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Include examination marks")
+                            Text("The questions you marked in the examination of conscience. Anyone who sees the file can read them.")
+                                .font(.andemos(.caption))
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .tint(AndemosColors.accent)
+                    .accessibilityIdentifier("privacy.includeConscience")
                     Button("Export my data", systemImage: "doc.text") {
-                        environment.perform { exportText = try environment.accountStore.exportJSON(additional: environment.memberStore.exportDictionary) }
+                        environment.perform {
+                            exportText = try environment.exportAllData(includingConscienceMarks: includesConscienceMarks)
+                        }
                     }
                 }
                 Button("Delete all my data", systemImage: "trash", role: .destructive) {
@@ -381,7 +406,7 @@ struct PrivacySettingsView: View {
             } header: {
                 Text("Your data")
             } footer: {
-                Text("Nothing is uploaded.")
+                Text("The export is one readable file of everything listed above. Nothing is uploaded: you choose where to send it.")
             }
         }
         .andemosListBackground()
@@ -395,10 +420,18 @@ struct PrivacySettingsView: View {
             Button("Delete all my data", role: .destructive) {
                 environment.deleteAllDataAndReset()
                 exportText = nil
+                includesConscienceMarks = false
             }
         } message: {
-            Text("Your practices, records, journal, intentions, contributions, profile, and parish choices will be removed from this device. This cannot be undone.")
+            Text(Self.deleteMessage(keepsTesterData: environment.deleteAllKeepsTesterData))
         }
+    }
+
+    /// What the confirmation promises, matching `AppEnvironment.deleteAllDataAndReset`.
+    static func deleteMessage(keepsTesterData: Bool) -> String {
+        let everything = String(localized: "Everything listed here is removed from this device — with your examination marks, reminders, settings, widget content, and the in-app browser’s website data. App Store purchases belong to your Apple Account and stay with it. This cannot be undone.")
+        guard keepsTesterData else { return everything }
+        return everything + " " + String(localized: "This is a test build, so usability-test answers and teaching reviews are kept for the testers; delete them in Test with users and Review the teaching.")
     }
 }
 
@@ -432,6 +465,24 @@ struct AboutSettingsView: View {
                 } label: {
                     Label("Why Andemos works the way it does", systemImage: "text.book.closed")
                 }
+            }
+
+            // The App Store's Support URL points here too. The page is public,
+            // so the footer says so and asks for nothing private.
+            Section {
+                Link(destination: MembershipPolicy.supportURL) {
+                    Label(MembershipPolicy.supportLinkTitle, systemImage: "questionmark.bubble")
+                }
+                Link(destination: MembershipPolicy.privacyPolicyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                }
+                Link(destination: MembershipPolicy.termsOfUseURL) {
+                    Label("Terms of Use", systemImage: "doc.text")
+                }
+            } header: {
+                Text("Contact Andemos")
+            } footer: {
+                Text(MembershipPolicy.supportPrivacyNote)
             }
 
             Section("Primary sources") {

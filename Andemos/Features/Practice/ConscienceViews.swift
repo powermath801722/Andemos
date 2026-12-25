@@ -13,7 +13,7 @@ import SwiftUI
 struct ExaminationOfConscienceView: View {
     var store: ConscienceStore = .onDevice
 
-    @AppStorage("conscience.stateOfLife") private var stateRaw = StateOfLife.single.rawValue
+    @AppStorage(PersonalData.Key.stateOfLife) private var stateRaw = StateOfLife.single.rawValue
     @State private var record = ConscienceRecord()
     @State private var isConfirmingClear = false
     @State private var clearings = 0

@@ -204,7 +204,7 @@ struct IntentionsView: View {
                     AndemosInfoSection("Removing one", symbol: "hand.draw",
                         "Swipe an intention to delete it.")
                     AndemosInfoSection("Private", symbol: "lock",
-                        "Your intentions stay on this device. Only you can see them.")
+                        "Your intentions are kept on this device and in your own device backup. Andemos never receives them.")
                     AndemosInfoWhy(.innerLifeIsYours, "What you pray for is between you and God. It is never sent to a parish or an AI service.")
                 }
             }

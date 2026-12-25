@@ -81,6 +81,34 @@ final class ParishContextStore {
         try save()
     }
 
+    /// Removes cached parishes, and the home parish or visit that pointed at
+    /// any of them — used to take the sample parishes off an App Store copy
+    /// that was once a TestFlight build. Writes only when something changes.
+    func removeCachedParishes(_ parishIDs: Set<UUID>) throws(ParishContextError) {
+        guard !parishIDs.isEmpty else { return }
+        var changed = false
+
+        let row = try settings()
+        var domainContext = row.parishContext
+        if let visit = domainContext.activeVisit, parishIDs.contains(visit.parishID) {
+            domainContext.endVisit()
+            changed = true
+        }
+        if let home = domainContext.homeParishID, parishIDs.contains(home) {
+            domainContext.setHomeParish(nil)
+            changed = true
+        }
+        if changed { row.apply(domainContext) }
+
+        for parishID in parishIDs {
+            if let stored = try storedParish(parishID) {
+                context.delete(stored)
+                changed = true
+            }
+        }
+        if changed { try save() }
+    }
+
     /// Sets the home parish. This is a browsing context, not a claim of formal
     /// parish membership.
     func setHomeParish(_ parishID: UUID?) throws(ParishContextError) {

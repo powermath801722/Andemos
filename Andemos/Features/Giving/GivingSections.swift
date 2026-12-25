@@ -143,9 +143,7 @@ struct BeyondMoneyBlock: View {
                         .fixedSize(horizontal: false, vertical: true)
                     StudyBulletList(items: office.pantryNeeds, tint: FormationTheme.charity.tint)
                     if office.isSample {
-                        Label("Sample list", systemImage: "testtube.2")
-                            .font(.andemos(.caption).weight(.medium))
-                            .foregroundStyle(AndemosColors.warning)
+                        ExampleTag("Example list")
                     }
                     Text("Bring them to Mass or the parish office. Ask first about fresh food.")
                         .andemosSupporting()

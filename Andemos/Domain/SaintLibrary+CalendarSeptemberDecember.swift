@@ -261,8 +261,8 @@ nonisolated extension SaintLibrary {
             habits: ["Trust in Jesus", "Humble work", "Praying the Chaplet"],
             virtues: ["hope", "mercy", "humility"],
             works: [SaintWork(title: "Divine Mercy in My Soul", note: "Her Diary."), SaintWork(title: "The Chaplet of Divine Mercy", note: "Prayed worldwide.")],
-            quote: SaintQuote(text: "Jesus, I trust in you.", source: "The inscription of the Divine Mercy image, from her Diary"),
-            prayer: "Saint Faustina, pray for sinners and for all who doubt God’s mercy. Teach me to say, “Jesus, I trust in you.” Amen.",
+            quote: SaintQuote(text: "Jesus, I trust in You.", source: "The inscription of the Divine Mercy image, from her Diary"),
+            prayer: "Saint Faustina, pray for sinners and for all who doubt God’s mercy. Teach me to say, “Jesus, I trust in You.” Amen.",
             practice: SuggestedPractice(title: "Pray the Divine Mercy Chaplet", detail: "At three o’clock if you can", category: .prayer),
             reflection: "Do I believe God’s mercy is greater than my sin?",
             patronage: ["Mercy", "Poland"], symbol: "heart.circle"

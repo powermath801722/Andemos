@@ -44,7 +44,7 @@ nonisolated enum PrayerReminder: String, CaseIterable, Identifiable, Codable, Se
         case .morningOffering: String(localized: "Offer this day to God before it begins.")
         case .angelus: String(localized: "The angel of the Lord declared unto Mary…")
         case .rosary: String(localized: "A few decades with Mary, wherever you are.")
-        case .divineMercy: String(localized: "Jesus, I trust in you.")
+        case .divineMercy: String(localized: "Jesus, I trust in You.")
         case .examen: String(localized: "A few quiet minutes to look back on the day with God.")
         case .nightPrayer: String(localized: "Into your hands, Lord, I commend my spirit.")
         case .ownPrayer: String(localized: "A moment to pray.")

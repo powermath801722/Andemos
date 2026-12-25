@@ -28,11 +28,11 @@
     },
     {
       "displayPrice": "89.99",
-      "familyShareable": true,
+      "familyShareable": false,
       "internalID": "6740000022",
       "localizations": [
         {
-          "description": "One year of Andemos Family that never renews. Given with a code.",
+          "description": "One year of Andemos Family for the person who redeems it. Never renews; not shared through Family Sharing. Given with a code.",
           "displayName": "A year of Andemos Family",
           "locale": "en_US"
         }
@@ -117,7 +117,7 @@
           "introductoryOffer": null,
           "localizations": [
             {
-              "description": "Andemos Plus for up to six people, with family tracks.",
+              "description": "Andemos Plus with family tracks, shared with up to six people through Family Sharing.",
               "displayName": "Andemos Family",
               "locale": "en_US"
             }
@@ -144,7 +144,7 @@
           },
           "localizations": [
             {
-              "description": "Andemos Plus for up to six people, with family tracks.",
+              "description": "Andemos Plus with family tracks, shared with up to six people through Family Sharing.",
               "displayName": "Andemos Family",
               "locale": "en_US"
             }

@@ -455,7 +455,7 @@ struct LiturgicalCalendarView: View {
                         .foregroundStyle(AndemosColors.warning)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Kept only on this iPhone. Add one from any saint’s or feast’s page.")
+                Text("Kept on this device and in its backup; Andemos never receives it. Add one from any saint’s or feast’s page.")
                     .andemosDisclosure()
             }
         }

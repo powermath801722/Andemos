@@ -338,18 +338,24 @@ is what makes an honest inner life possible inside an app at all.
 
 ---
 
-## Principle 6 — Prayer and the sacraments are never behind a paywall
+## Principle 6 — Prayer and preparing for the sacraments are never behind a paywall
 
-**The rule.** These are free in every plan, forever:
+**The rule.** Free for everyone, always:
 
-- prayer and the prayer library;
-- everything to do with the sacraments, including preparation;
+- every prayer, and the prayer library;
+- the guides to the Mass and the sacraments, including preparing for them;
+- the liturgical calendar and the saints;
+- the Catechism, topic by topic, with links to its full text;
 - parish search, Mass and confession times, and contact information;
-- giving to a parish or charity;
+- giving to a parish or charity, when it opens;
 - a person's own data, including export and deletion.
 
-Plans add depth of study. They never add access to God. The list lives in code
-as `MembershipPolicy.neverGated`.
+Paid plans add structured courses and reading plans that go deeper — including
+the Church's different schools and traditions of thought (for example Canon Law
+for the lay faithful, the Fathers and Doctors on prayer, The Catechism in a
+year). They never add access to God. The promise lives in code as
+`MembershipPolicy.freeForEveryone` and `MembershipPolicy.paidPlansAdd`, item by
+item as `MembershipPolicy.neverGated`.
 
 **Why.**
 - **It is right.** To sell access to prayer or the sacraments is simony, the sin
@@ -371,9 +377,9 @@ as `MembershipPolicy.neverGated`.
 
 **How it's enforced.**
 - `MembershipPolicy.neverGated` is the single list, shown on the Plans page as
-  "Never behind a paywall."
-- Every course whose subject is prayer or the sacraments must sit in the free
-  library. The Mass guide is a Library page available to everyone.
+  "Free for everyone, always."
+- Every course whose subject is prayer or a guide to the sacraments must sit in
+  the free library. The Mass guide is a Library page available to everyone.
 - **Gifts and codes unlock only study.**
   - A parish's sponsored code, or a gift, unlocks Plus or Family, never prayer.
     Prayer is already free.
@@ -505,10 +511,10 @@ browsing choice and never claims membership.
 | Source | Who pays | Why it's allowed |
 | --- | --- | --- |
 | **Andemos Plus** and **Andemos Family** | A person or household, through the App Store | They pay for depth of study (courses, retreats, reading plans, family tracks), never for prayer or the sacraments (Principle 6). |
-| **Parish, school, and diocese plans** | The institution, by agreement and invoice | They pay for program tools (small-group guides, classroom units, catechist kits, dashboards), not for their members' access to God. |
-| **Sponsored codes** | A parish, school, or diocese, for its own households | The institution chooses whom to sponsor, and the family pays nothing. App Store rules let an organization pay for its own members outside in-app purchase (App Review Guideline 3.1.3(c)). |
+| **Parish, school, and diocese plans** (planned, not yet available) | The institution | They would pay for program tools (small-group guides, classroom units, catechist kits, dashboards), not for their members' access to God. Shown as "Planned", subject to approval; nothing can activate one yet. |
+| **Sponsored codes** (planned, not yet available) | A parish, school, or diocese, for its own households | The institution would choose whom to sponsor, and the family pays nothing. Open question, subject to legal review and App Store approval: App Review Guideline 3.1.3(c) covers an organization buying for its own staff or students, but "Consumer, single user, or family sales must use in-app purchase," so invoicing parishes for codes their households redeem may not be allowed. |
 | **Gifts** | A person giving a year to another, often at a sacrament | Gifting in-app purchases is allowed (App Review Guideline 3.1.1). The recipient is never charged when the year ends. |
-| **A published fee on parish giving** | Shown to the giver before every gift | It is one rate for every parish (`ParishGivingTerms.platformFeeBasisPoints`, 1%). Covering it is the giver's choice and is never preselected. |
+| **A published fee on parish giving** (planned, not yet available) | Shown to the giver before every gift | One rate for every parish and every request (`ParishGivingTerms.platformFeeBasisPoints`, 1%), taken from the gift unless the giver chooses to cover it; never preselected. Subject to legal review and App Store approval. |
 
 ### Who decides, when it isn't the app
 

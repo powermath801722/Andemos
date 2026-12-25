@@ -6,7 +6,7 @@
 //  Catechism's four parts and on The generous life (see `CatechismStudy`):
 //
 //  • Free: The seven sacraments and Learning to pray — prayer and the
-//    sacraments are never gated.
+//    guides to the sacraments are never gated.
 //  • Plus: The Creed, and Life in Christ.
 //  • Plus: The generous life retreat and Writing a rule of life.
 //  • Andemos Family: the Creed and the commandments, for children and for teens.

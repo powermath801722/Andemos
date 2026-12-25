@@ -154,26 +154,18 @@ struct DonationQuoteTests {
         #expect(quote.disposition == .addedToPayment)
     }
 
-    @Test("A request's own fee arrangement decides which quote is produced")
+    @Test("The fee is taken from the gift unless the giver chooses to cover it")
     func requestDispositionSelectsTheQuote() throws {
-        let deducted = try #require(
-            SampleContent.fundingRequests.first {
-                $0.feeDisposition == .deductedFromDonation
-            }
-        )
-        let added = try #require(
-            SampleContent.fundingRequests.first {
-                $0.feeDisposition == .addedToPayment
-            }
-        )
+        let request = try #require(SampleContent.fundingRequests.first)
+        #expect(request.feeDisposition == .deductedFromDonation)
 
-        let deductedQuote = try makeDonationQuote(forDonationOf: 2_500, to: deducted)
-        #expect(deductedQuote.beneficiaryCents < 2_500)
+        let deductedQuote = try makeDonationQuote(forDonationOf: 2_500, to: request)
+        #expect(deductedQuote.beneficiaryCents == 2_475)
         #expect(deductedQuote.totalCents == 2_500)
 
-        let addedQuote = try makeDonationQuote(forDonationOf: 2_500, to: added)
+        let addedQuote = try makeDonationQuote(forDonationOf: 2_500, to: request, coversFee: true)
         #expect(addedQuote.beneficiaryCents == 2_500)
-        #expect(addedQuote.totalCents > 2_500)
+        #expect(addedQuote.totalCents == 2_525)
     }
 
     @Test("A zero fee leaves the donation untouched")

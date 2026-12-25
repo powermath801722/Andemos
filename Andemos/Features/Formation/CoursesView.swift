@@ -13,7 +13,7 @@ import SwiftUI
 
 /// Sessions the reader has finished, as "courseID/sessionTitle".
 private enum CourseProgress {
-    static let key = "courses.completedSessions"
+    static let key = PersonalData.Key.completedCourseSessions
 
     static func decode(_ raw: String) -> Set<String> {
         Set(raw.split(separator: "\n").map(String.init))
@@ -74,7 +74,7 @@ struct CoursesView: View {
                 }
             }
 
-            Text("Your progress stays on this device.").andemosDisclosure()
+            Text("Your progress is kept on this device and in its backup.").andemosDisclosure()
         }
         .environment(\.formationTopic, .prayer)
     }

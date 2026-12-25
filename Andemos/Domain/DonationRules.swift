@@ -113,11 +113,15 @@ nonisolated func makeDonationQuoteAddingFee(
 
 /// Builds the quote appropriate to a request's own declared fee arrangement, so a
 /// view never has to choose between the two functions above.
+///
+/// `coversFee` is the giver's own choice to pay the fee on top, which always
+/// wins over the request's default (Charter, Principle 3).
 nonisolated func makeDonationQuote(
     forDonationOf amountCents: Int64,
-    to request: FundingRequest
+    to request: FundingRequest,
+    coversFee: Bool = false
 ) throws(DonationQuoteError) -> DonationQuote {
-    switch request.feeDisposition {
+    switch coversFee ? .addedToPayment : request.feeDisposition {
     case .deductedFromDonation:
         try makeDonationQuote(
             totalCents: amountCents,

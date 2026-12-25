@@ -5,8 +5,11 @@
 //  Illustrative fixtures for the local prototype.
 //
 //  None of this is connected to a real parish, organization, or payment processor.
-//  Replace with a repository backed by the authenticated API before any of it is
-//  presented as real.
+//  It appears only in development and TestFlight builds
+//  (`AppDistribution.showsSampleContent`), and every screen that shows it labels
+//  it "Example". The verification levels below exercise the rules for real data
+//  (which request Home may feature, for instance); the interface never shows
+//  them as claims for a sample.
 //
 
 import Foundation
@@ -19,6 +22,18 @@ nonisolated enum SampleContent {
     static let saintBrigidID = UUID(uuidString: "A1B2C3D4-0000-4000-8000-000000000001")!
     static let holyRedeemerID = UUID(uuidString: "A1B2C3D4-0000-4000-8000-000000000002")!
     static let saintMonicaID = UUID(uuidString: "A1B2C3D4-0000-4000-8000-000000000003")!
+
+    /// Every sample parish, for telling a sample from a real listing by
+    /// identity rather than by name.
+    static let parishIDs: Set<UUID> = [saintBrigidID, holyRedeemerID, saintMonicaID]
+
+    static func isSample(parishID: UUID?) -> Bool {
+        parishID.map(parishIDs.contains) ?? false
+    }
+
+    static func isSample(_ parish: ParishReference?) -> Bool {
+        isSample(parishID: parish?.id)
+    }
 
     static let parishes: [ParishReference] = [
         ParishReference(
@@ -58,7 +73,7 @@ nonisolated enum SampleContent {
                 timeDescription: "8:00 AM, 10:30 AM, 5:00 PM",
                 timeZoneIdentifier: "America/New_York",
                 verification: .parishConfirmed,
-                sourceNote: "Published by the parish office"
+                sourceNote: "Example times for a sample parish"
             ),
             LiturgicalSchedule(
                 kind: .mass,
@@ -66,7 +81,7 @@ nonisolated enum SampleContent {
                 timeDescription: "5:00 PM",
                 timeZoneIdentifier: "America/New_York",
                 verification: .parishConfirmed,
-                sourceNote: "Published by the parish office"
+                sourceNote: "Example times for a sample parish"
             ),
             LiturgicalSchedule(
                 kind: .mass,
@@ -74,7 +89,7 @@ nonisolated enum SampleContent {
                 timeDescription: "7:30 AM",
                 timeZoneIdentifier: "America/New_York",
                 verification: .parishConfirmed,
-                sourceNote: "Published by the parish office"
+                sourceNote: "Example times for a sample parish"
             ),
             LiturgicalSchedule(
                 kind: .confession,
@@ -82,7 +97,7 @@ nonisolated enum SampleContent {
                 timeDescription: "3:30 PM – 4:30 PM",
                 timeZoneIdentifier: "America/New_York",
                 verification: .parishConfirmed,
-                sourceNote: "Published by the parish office"
+                sourceNote: "Example times for a sample parish"
             ),
             LiturgicalSchedule(
                 kind: .adoration,
@@ -90,7 +105,7 @@ nonisolated enum SampleContent {
                 timeDescription: "8:00 AM – 7:00 PM",
                 timeZoneIdentifier: "America/New_York",
                 verification: .platformReviewed,
-                sourceNote: "From the parish website, checked by Andemos"
+                sourceNote: "Example times for a sample parish"
             )
         ],
         holyRedeemerID: [
@@ -100,7 +115,7 @@ nonisolated enum SampleContent {
                 timeDescription: "9:00 AM, 11:00 AM",
                 timeZoneIdentifier: "America/New_York",
                 verification: .unverified,
-                sourceNote: "Submitted by a parishioner and not yet confirmed"
+                sourceNote: "Example times for a sample parish"
             ),
             LiturgicalSchedule(
                 kind: .confession,
@@ -108,7 +123,7 @@ nonisolated enum SampleContent {
                 timeDescription: "Call the parish office",
                 timeZoneIdentifier: "America/New_York",
                 verification: .unverified,
-                sourceNote: "Submitted by a parishioner and not yet confirmed"
+                sourceNote: "Example times for a sample parish"
             )
         ],
         saintMonicaID: []
@@ -284,8 +299,8 @@ nonisolated enum SampleContent {
             approvedAt: Date(timeIntervalSince1970: 1_759_500_000),
             expiresAt: Calendar.current.date(byAdding: .day, value: 9, to: Date()),
             publicBeneficiaryDescription: "Parish Youth Ministry",
-            feeBasisPoints: 200,
-            feeDisposition: .deductedFromDonation,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: """
                 Any amount above the goal would be directed to the parish youth \
@@ -315,8 +330,8 @@ nonisolated enum SampleContent {
             // Names, medical details, and photographs of recipients are
             // deliberately absent (Charter, Principle 3).
             publicBeneficiaryDescription: "Parish Family Assistance Fund",
-            feeBasisPoints: 100,
-            feeDisposition: .addedToPayment,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: """
                 Any amount above the goal would carry forward to next month's \
@@ -344,8 +359,8 @@ nonisolated enum SampleContent {
             approvedAt: Date(timeIntervalSince1970: 1_758_200_000),
             expiresAt: nil,
             publicBeneficiaryDescription: "Parish Clothing Closet",
-            feeBasisPoints: 100,
-            feeDisposition: .addedToPayment,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: "The goal was met exactly; no surplus remained.",
             scope: .parish,
@@ -370,8 +385,8 @@ nonisolated enum SampleContent {
             approvedAt: Date(timeIntervalSince1970: 1_760_100_000),
             expiresAt: Calendar.current.date(byAdding: .day, value: 60, to: Date()),
             publicBeneficiaryDescription: "Holy Redeemer Building Fund",
-            feeBasisPoints: 200,
-            feeDisposition: .deductedFromDonation,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: """
                 Any amount above the goal would go to the parish's general \
@@ -399,8 +414,8 @@ nonisolated enum SampleContent {
             approvedAt: Date(timeIntervalSince1970: 1_759_700_000),
             expiresAt: Calendar.current.date(byAdding: .day, value: 12, to: Date()),
             publicBeneficiaryDescription: "Diocesan Shelter Network",
-            feeBasisPoints: 100,
-            feeDisposition: .addedToPayment,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: "Any surplus would fund the shelter network’s spring rent-assistance program.",
             scope: .diocese,
@@ -425,8 +440,8 @@ nonisolated enum SampleContent {
             approvedAt: Date(timeIntervalSince1970: 1_759_800_000),
             expiresAt: Calendar.current.date(byAdding: .day, value: 45, to: Date()),
             publicBeneficiaryDescription: "Diocesan Catechist Formation Fund",
-            feeBasisPoints: 200,
-            feeDisposition: .deductedFromDonation,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: "Any surplus would carry forward to next year’s scholarships.",
             scope: .diocese,
@@ -451,8 +466,8 @@ nonisolated enum SampleContent {
             approvedAt: Date(timeIntervalSince1970: 1_759_600_000),
             expiresAt: Calendar.current.date(byAdding: .day, value: 30, to: Date()),
             publicBeneficiaryDescription: "Partner mission parish",
-            feeBasisPoints: 200,
-            feeDisposition: .addedToPayment,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: "Any surplus would go to the mission school’s supplies.",
             scope: .beyond,
@@ -476,8 +491,8 @@ nonisolated enum SampleContent {
             approvedAt: nil,
             expiresAt: nil,
             publicBeneficiaryDescription: "Holy Redeemer Music Ministry",
-            feeBasisPoints: 200,
-            feeDisposition: .deductedFromDonation,
+            feeBasisPoints: ParishGivingTerms.platformFeeBasisPoints,
+            feeDisposition: ParishGivingTerms.feeDisposition,
             isTaxDeductible: nil,
             surplusPolicy: "Not yet stated.",
             scope: .parish,
@@ -485,6 +500,13 @@ nonisolated enum SampleContent {
             whenFullyFunded: "Not yet stated."
         )
     ]
+
+    /// Every sample funding request, by identity.
+    static let fundingRequestIDs: Set<UUID> = Set(fundingRequests.map(\.id))
+
+    static func isSample(_ request: FundingRequest) -> Bool {
+        fundingRequestIDs.contains(request.id)
+    }
 
     /// Requests not shown to donors, counted so the screen can say so honestly.
     static var hiddenRequestCount: Int {
@@ -544,10 +566,12 @@ nonisolated enum SampleContent {
             attribution: "Andemos",
             languageCode: "en",
             audience: "All readers",
-            reviewerName: "Sample Reviewer",
-            reviewedAt: Date(timeIntervalSince1970: 1_757_000_000),
+            // No one has reviewed this yet, so it is held back like any
+            // other draft rather than shown under an invented reviewer.
+            reviewerName: "Pending theological review",
+            reviewedAt: nil,
             contentVersion: 2,
-            reviewState: .published,
+            reviewState: .underReview,
             sources: [
                 SourceReference(
                     work: "Catechism of the Catholic Church",
@@ -556,7 +580,7 @@ nonisolated enum SampleContent {
                 )
             ],
             corrections: [],
-            nextReviewDue: Date(timeIntervalSince1970: 1_820_000_000),
+            nextReviewDue: nil,
             requiresSubscription: false
         )
     ]

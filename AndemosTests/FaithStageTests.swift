@@ -57,13 +57,13 @@ struct FaithStageTests {
         #expect(FaithStage.suggestedStart(for: .newTestamentInAYear) < FaithStage.suggestedStart(for: .catechismInAYear))
     }
 
-    /// Readiness, not ratings: parents decide, and no child's age is kept.
+    /// Readiness, not ratings: parents decide, and no child's name or birthday is asked for.
     @Test func theGuideNeverGates() {
         let principles = FaithStage.principles.joined(separator: " ")
         #expect(principles.contains("you decide"))
         #expect(principles.contains("not a minimum"))
         #expect(FaithStage.agesAreSuggestions.contains("never minimums"))
-        #expect(principles.contains("never asks for or stores a child’s age"))
+        #expect(principles.contains("never asks for a child’s name or birthday"))
         #expect(!FaithStage.sources.isEmpty)
     }
 }

@@ -115,6 +115,17 @@ nonisolated enum SettingsPane: String, CaseIterable, Identifiable, Hashable, Sen
     /// Whether the Settings list shows this pane.
     var isListedInSettings: Bool { !Self.shownInMore.contains(self) }
 
+    /// Usability testing and teaching review, for the people building and
+    /// reviewing Andemos: shown in development and TestFlight builds only
+    /// (`AppDistribution.showsTesterTools`).
+    var isTesterTool: Bool { section == .team }
+
+    /// Whether this pane exists at all in a build that does, or doesn't,
+    /// include the tester tools.
+    func isAvailable(showsTesterTools: Bool) -> Bool {
+        showsTesterTools || !isTesterTool
+    }
+
     static func search(_ query: String) -> [SettingsPane] {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !needle.isEmpty else { return allCases }

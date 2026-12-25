@@ -10,7 +10,7 @@
 import SwiftUI
 
 extension PenanceAge {
-    /// Where the reader's optional age band is kept, on this device only.
+    /// Where the reader's optional age band is kept, on this device (and in its backup).
     static let storageKey = "practice.fasting.age"
 }
 
@@ -53,7 +53,7 @@ struct FastingView: View {
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("fasting.age")
             } footer: {
-                Text("Optional. It stays on this device and only adds a line for you above.")
+                Text("Optional. It’s kept on this device and in its backup, never sent to Andemos, and only adds a line for you above.")
             }
 
             Section {
@@ -139,7 +139,7 @@ struct FastingView: View {
                     AndemosInfoSection("Whose rules", symbol: "building.columns",
                         "The universal law sets the days and ages (canons 1249–1253). Each bishops’ conference fills in the details. Andemos shows the conference of the calendar you follow.")
                     AndemosInfoSection("Private", symbol: "lock",
-                        "Andemos never records whether you fasted. Your age, if you give it, stays on this device.")
+                        "Andemos never records whether you fasted. Your age range, if you give it, is kept on this device and in its backup, and never sent to Andemos.")
                     AndemosInfoWhy(.graceIsNotAScore, "Fasting is an offering to God, so Andemos never records it, counts it, or mentions a day you missed.")
                 }
             }
