@@ -147,13 +147,14 @@ nonisolated struct SaintIndexEntry: Identifiable, Hashable, Sendable {
 nonisolated enum SaintIndex {
     static let romanMartyrologyAddress = "https://web.archive.org/web/20200113224601/http://www.boston-catholic-journal.com/roman-martrylogy-in-english/Roman%20Martyrology%20by%20Month%20by%20the%20Boston%20Catholic%20Journal.pdf"
 
-    /// Every generated entry, A to Z.
-    static var entries: [SaintIndexEntry] { generated }
+    /// Every generated entry: the index of steps 1–3 (build.py), and the
+    /// saints only the Catholic Encyclopedia has an article on (encyclopedia.py).
+    static let entries: [SaintIndexEntry] = generated + fromTheEncyclopedia
 
     static func entry(id: String) -> SaintIndexEntry? { entriesByID[id] }
 
     private static let entriesByID: [String: SaintIndexEntry] = Dictionary(
-        generated.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }
+        entries.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }
     )
 
     static let witnessesByID: [String: NationalWitness] = Dictionary(
@@ -187,7 +188,7 @@ nonisolated enum SaintIndex {
         var rows: [Row] = []
         var linkedProfiles = Set<String>()
         var linkedWitnesses = Set<String>()
-        for entry in generated {
+        for entry in entries {
             if let profile = entry.profile {
                 linkedProfiles.insert(profile.id)
                 rows.append(row(id: entry.id, name: entry.name, detail: detail(for: profile), destination: .profile(profile), extra: entry.descriptor))

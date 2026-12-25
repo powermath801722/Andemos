@@ -357,6 +357,19 @@ struct SaintDetailView: View {
                 StudyParagraphs(paragraphs: saint.story, collapses: false)
             }
 
+            WitnessSourcesBlock(passages: WitnessSources.passages(for: saint.celebrationIDs), tint: theme.tint)
+
+            if let monthDay = saint.feast.map({ MonthDay(month: $0.month, day: $0.day) }) ?? saint.martyrologyFeast {
+                FeastDayActions(
+                    invitation: FeastDayInvitation(
+                        title: saint.name,
+                        monthDay: monthDay,
+                        passage: WitnessSources.passages(for: saint.celebrationIDs).first
+                    ),
+                    tint: theme.tint
+                )
+            }
+
             if let quote = saint.quote {
                 VStack(alignment: .leading, spacing: AndemosSpacing.small) {
                     Image(systemName: "quote.opening")

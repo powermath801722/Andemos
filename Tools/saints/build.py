@@ -35,6 +35,7 @@ import common
 from common import load, save, norm, fold, fetch, text_of, reputable_title, host_of, ROOT, HERE
 from candidates import name_keys, co_saints
 import sources as S
+from audit import LIST_PAGE
 import existing
 
 STOP = {"of", "the", "and", "de", "da", "di", "del", "della", "von", "van", "la", "le", "saint", "great", "pope",
@@ -112,7 +113,11 @@ class Index:
                 for k in name_keys(e["name"]):
                     if e["url"] not in self.csi_by_key[k]:
                         self.csi_by_key[k].append(e["url"])
-        self.ce = load("ce_index.json")
+        # Only articles on persons: not "Saint John" (New Brunswick), "Joseph,
+        # Sisters of Saint", or "Saint Paul (Minnesota)", which once matched
+        # saints by their first name.
+        self.ce = {u: t for u, t in load("ce_index.json").items()
+                   if S.is_person_title(t) and not S.INSTITUTION.search(t)}
         self.ce_by_key = defaultdict(list)
         self.ce_qual = {}
         for url, title in self.ce.items():
@@ -204,7 +209,7 @@ def verified_refs(row, ext, name):
     token = distinctive(name)
     for u in row["refs"] + ext.get(row["article"], []):
         title = reputable_title(u)
-        if not title or not token:
+        if not title or not token or LIST_PAGE.search(u):  # a list of names (audit.py)
             continue
         page = fetch(u, "refs")
         if not page:
@@ -401,7 +406,10 @@ def build():
         for title, u, _ in refs:
             m = re.match(r"https://(?:www\.)?newadvent\.org/cathen/(\d+[a-z]?)\.htm$", u)
             if m:
-                if not any(k == "ce" for k, _ in reputable):
+                # Only an article on a person: Wikipedia also cites a saint's
+                # city or order ("Elphin" for St. Assicus). See audit.py.
+                if not any(k == "ce" for k, _ in reputable) and \
+                        f"https://www.newadvent.org/cathen/{m.group(1)}.htm" in ix.ce:
                     reputable.insert(0, ("ce", m.group(1)))
                 continue
             if host_of(u) == "newadvent.org":

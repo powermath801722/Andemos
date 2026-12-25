@@ -13,6 +13,7 @@
 //
 
 import Foundation
+import OSLog
 import UIKit
 
 nonisolated enum SeasonalAppIcon {
@@ -34,6 +35,8 @@ nonisolated enum SeasonalAppIcon {
 
 @MainActor
 enum SeasonalAppIconUpdater {
+    private static let log = Logger(subsystem: "Andemos", category: "SeasonalAppIcon")
+
     /// Switches the Home Screen icon to match `color`, if it does not already.
     ///
     /// Does nothing in Xcode previews and unit tests, on devices without
@@ -45,17 +48,30 @@ enum SeasonalAppIconUpdater {
               process["XCTestConfigurationFilePath"] == nil else { return }
 
         let application = UIApplication.shared
-        guard application.supportsAlternateIcons else { return }
+        guard application.supportsAlternateIcons else {
+            log.notice("Alternate icons are not supported here")
+            return
+        }
+
+        // iOS cancels the change unless the app is active ("The operation was
+        // cancelled."), which is why the icon once never left green: the only
+        // request came while the app was still launching.
+        guard application.applicationState == .active else { return }
 
         let desired = color.flatMap(SeasonalAppIcon.iconName(for:))
         guard application.alternateIconName != desired else { return }
-        if let desired, !registeredAlternateNames.contains(desired) { return }
+        if let desired, !registeredAlternateNames.contains(desired) {
+            log.error("\(desired, privacy: .public) is not registered in Info.plist")
+            return
+        }
 
         do {
             try await application.setAlternateIconName(desired)
+            log.info("Home Screen icon set to \(desired ?? "AppIcon", privacy: .public)")
         } catch {
-            // Purely cosmetic: the app keeps its current icon and tries again
-            // the next time it becomes active.
+            // Purely cosmetic: the app keeps its current icon, and the root
+            // view asks again the next time the app becomes active.
+            log.error("Home Screen icon change to \(desired ?? "AppIcon", privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 

@@ -130,6 +130,20 @@ struct SaintIndexEntryView: View {
                 }
             }
 
+            let passages = WitnessSources.passages(for: entry.id)
+            if !passages.isEmpty {
+                Section {
+                    WitnessSourcesBlock(passages: passages, title: "Who this saint was")
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: AndemosSpacing.small, leading: AndemosSpacing.standard,
+                                                  bottom: AndemosSpacing.small, trailing: AndemosSpacing.standard))
+                    if let feast = entry.feast {
+                        FeastDayActions(invitation: FeastDayInvitation(title: entry.name, monthDay: feast, passage: passages.first))
+                            .listRowBackground(Color.clear)
+                    }
+                }
+            }
+
             Section {
                 ForEach(entry.sources, id: \.self) { source in
                     if let url = source.url {
@@ -158,7 +172,9 @@ struct SaintIndexEntryView: View {
             } header: {
                 Text("Sources")
             } footer: {
-                Text("Andemos hasn’t written this saint’s story. Dates here aren’t part of the Mass calendar.")
+                Text(passages.isEmpty
+                     ? "Andemos hasn’t written this saint’s story. Dates here aren’t part of the Mass calendar."
+                     : "Dates here aren’t part of the Mass calendar.")
             }
         }
         .andemosListBackground()
@@ -189,4 +205,12 @@ struct SaintIndexEntryView: View {
 
 #Preview {
     NavigationStack { SaintIndexView() }
+}
+
+#Preview("A saint from the Encyclopedia") {
+    NavigationStack {
+        if let entry = SaintIndex.fromTheEncyclopedia.first(where: { $0.name == "Theodore of Studium" }) {
+            SaintIndexEntryView(entry: entry)
+        }
+    }
 }

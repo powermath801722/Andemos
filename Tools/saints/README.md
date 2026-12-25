@@ -12,7 +12,26 @@ for s in ce csi refs va; do                # step 2: the pages, one site at a ti
   python3 -I Tools/saints/prefetch.py $s & # (sites in parallel, each politely)
 done; wait
 python3 -I Tools/saints/build.py           # step 3: match, check, write Swift + REPORT.md
+python3 -I Tools/saints/encyclopedia.py fetch   # step 4: every Encyclopedia article on a saint
+python3 -I Tools/saints/encyclopedia.py build   #         quote, match, check, write
+python3 -I Tools/saints/audit.py                # step 5: every cited page checked again
+python3 -I Tools/saints/encyclopedia.py build   #         and step 4 rerun on what is left
 ```
+
+Step 5 (`audit.py`) reads each page the index cites and keeps it only when it
+is about the saint: not a list of names, not a school or parish that shares the
+name, not a city's article that names its bishop once. Its hand-read tables
+(`KEEP_CE`, `DROP_WEB`, `REPLACE`, `ADD`) say what was decided and why; an entry
+left with no source is taken out. It writes `AUDIT.md`. Step 4 has hand-read
+tables too, for the articles its rules can't settle (same name, nothing else
+agreeing; one article on several saints); `ENCYCLOPEDIA.md` lists each decision.
+
+Step 4 writes `SaintIndex+Encyclopedia.swift` (a name step 3 doesn't
+overwrite), `Andemos/Resources/EncyclopediaSaints.json` (each entry's passage,
+quoted exactly from its article and checked character for character against
+the page by `excerpts.verify`), and `ENCYCLOPEDIA.md`. See the docstring of
+`encyclopedia.py` for its rules; they are the same as below, with the 1916
+Roman Martyrology as the cross-check for a feast day.
 
 `OFFLINE=1 python3 -I Tools/saints/build.py` reruns step 3 from the cache only.
 Downloads are cached in `/tmp/saints_dl` (one folder per site; failures are
@@ -53,7 +72,21 @@ with `swift Tools/saints/pdf_text.swift` (PDFKit), run automatically.
   witnesses the index doesn't name are added to the A–Z list in Swift
   (`SaintIndex.rows`), so each of Andemos's saints appears once.
 
+- **Articles on persons only**: an Encyclopedia article counts for a saint
+  only when its title is "Name, Saint …" or "Name, Blessed …" and names no
+  house, rule, or place ("Joseph, Sisters of Saint"; "Saint John", the city).
+  Before 2026-12-22 step 3 matched such titles by first name; 23 entries cited
+  them (John Henry Newman cited "Saint John", New Brunswick). Those citations
+  were removed from the generated files, and 9 entries left without a
+  reputable source were dropped; step 3 now applies the rule itself.
+- **Pages about the saint** (2026-12-23): Wikipedia's citations brought in pages
+  that only share a saint's name — a school named for St. John Neumann, the tomb
+  of St. Paul for St. Peter, Elphin's diocese for St. Assicus. Step 5 checks
+  every cited page (140 dropped, 19 entries taken out); step 3 now leaves out
+  lists of names and Encyclopedia articles not on a person.
+
 Files: `common.py` (fetching, names, which hosts count), `gather.py`,
 `candidates.py`, `prefetch.py`, `sources.py` (what each page states),
 `existing.py` (Andemos's own saints, read from the Swift sources), `build.py`,
+`excerpts.py` (quoting an article exactly), `encyclopedia.py` (step 4), `audit.py` (step 5),
 `pdf_text.swift`.

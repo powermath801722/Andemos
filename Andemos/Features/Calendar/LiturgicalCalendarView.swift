@@ -1096,6 +1096,8 @@ struct CelebrationDetailView: View {
 
                 Text(celebration.summary).andemosBody()
 
+                WitnessSourcesBlock(passages: WitnessSources.passages(for: celebration.id), tint: theme.accent)
+
                 if let virtue = celebration.virtue {
                     Label("Held up today: \(virtue)", systemImage: "leaf")
                         .font(.andemos(.subheadline).weight(.semibold))
@@ -1140,6 +1142,14 @@ struct CelebrationDetailView: View {
                 }
 
                 if let fixed = MonthDay.fixedDate(forCelebrationID: celebration.id, in: nation) {
+                    FeastDayActions(
+                        invitation: FeastDayInvitation(
+                            title: celebration.displayTitle,
+                            monthDay: fixed,
+                            passage: WitnessSources.passages(for: celebration.id).first
+                        ),
+                        tint: theme.accent
+                    )
                     RememberFeastButton(
                         feastTitle: saints.first?.name ?? celebration.displayTitle,
                         celebrationID: celebration.id,

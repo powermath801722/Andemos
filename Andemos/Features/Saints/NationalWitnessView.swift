@@ -82,11 +82,16 @@ struct NationalWitnessView: View {
                 }
             }
 
-            StudyBlock(eyebrow: "Read", title: witness.honorsAPerson ? "The life" : "More", tint: theme.tint) {
-                Text(witness.honorsAPerson
-                     ? "Andemos hasn’t written this story yet."
-                     : "Andemos hasn’t written about this feast yet.")
-                    .andemosSupporting()
+            let passages = WitnessSources.passages(for: witness.celebrationIDs)
+            WitnessSourcesBlock(passages: passages, tint: theme.tint)
+
+            StudyBlock(eyebrow: "Read", title: witness.honorsAPerson ? (passages.isEmpty ? "The life" : "Read further") : "More", tint: theme.tint) {
+                if passages.isEmpty {
+                    Text(witness.honorsAPerson
+                         ? "Andemos hasn’t written this story yet."
+                         : "Andemos hasn’t written about this feast yet.")
+                        .andemosSupporting()
+                }
                 if let url = witness.gcatholicURL {
                     Link(destination: url) {
                         FormationLinkRow(
@@ -103,6 +108,13 @@ struct NationalWitnessView: View {
                     }
                     .buttonStyle(.plain)
                 }
+            }
+
+            if let first = witness.dates.first {
+                FeastDayActions(
+                    invitation: FeastDayInvitation(title: witness.name, monthDay: first, passage: passages.first),
+                    tint: theme.tint
+                )
             }
 
             RememberFeastButton(feastTitle: witness.name, celebrationID: nil, dates: witness.dates, tint: theme.tint)
@@ -237,5 +249,13 @@ private extension Array where Element == String {
     func uniqued() -> [String] {
         var seen = Set<String>()
         return filter { seen.insert($0).inserted }
+    }
+}
+
+#Preview("Saint Brigid") {
+    NavigationStack {
+        if let brigid = NationalWitness.witness(forCelebrationID: "national.ie.brigidKildare") {
+            NationalWitnessView(witness: brigid)
+        }
     }
 }

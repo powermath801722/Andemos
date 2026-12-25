@@ -7,7 +7,46 @@
 //  reminder, and the rows the Calendar shows for them.
 //
 
+import ContactsUI
 import SwiftUI
+
+/// Apple's contact picker, for filling in whose feast day it is. The picker
+/// runs outside the app and hands back only the one name chosen, so Andemos
+/// never asks to see Contacts. It must be presented modally from UIKit (it
+/// shows blank inside a SwiftUI sheet), so this invisible host presents it.
+private struct ContactNamePicker: UIViewControllerRepresentable {
+    @Binding var isPresented: Bool
+    let onPick: (String) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    func makeUIViewController(context: Context) -> UIViewController { UIViewController() }
+
+    func updateUIViewController(_ host: UIViewController, context: Context) {
+        context.coordinator.parent = self
+        guard isPresented, host.presentedViewController == nil else { return }
+        let picker = CNContactPickerViewController()
+        picker.delegate = context.coordinator
+        picker.displayedPropertyKeys = [CNContactGivenNameKey, CNContactFamilyNameKey]
+        DispatchQueue.main.async { host.present(picker, animated: true) }
+    }
+
+    final class Coordinator: NSObject, CNContactPickerDelegate {
+        var parent: ContactNamePicker
+        init(parent: ContactNamePicker) { self.parent = parent }
+
+        func contactPicker(_ picker: CNContactPickerViewController, didSelect contact: CNContact) {
+            let name = CNContactFormatter.string(from: contact, style: .fullName)
+                ?? [contact.givenName, contact.familyName].filter { !$0.isEmpty }.joined(separator: " ")
+            if !name.isEmpty { parent.onPick(name) }
+            parent.isPresented = false
+        }
+
+        func contactPickerDidCancel(_ picker: CNContactPickerViewController) {
+            parent.isPresented = false
+        }
+    }
+}
 
 /// "Remember someone’s feast day", for a saint or feast on a fixed date.
 struct RememberFeastButton: View {
@@ -54,6 +93,7 @@ struct RememberFeastSheet: View {
     @State private var date: MonthDay
     @State private var reminds: Bool
     @State private var time: Date
+    @State private var isChoosingContact = false
 
     init(feast: RememberedFeast, dates: [MonthDay] = [], isNew: Bool = false) {
         original = feast
@@ -72,9 +112,26 @@ struct RememberFeastSheet: View {
         NavigationStack {
             AndemosForm {
                 Section {
-                    TextField("Name", text: $person)
-                        .textContentType(.name)
-                        .textInputAutocapitalization(.words)
+                    HStack {
+                        TextField("Name", text: $person)
+                            .textContentType(.name)
+                            .textInputAutocapitalization(.words)
+                        Button {
+                            isChoosingContact = true
+                        } label: {
+                            Image(systemName: "person.crop.circle")
+                                .font(.title3)
+                        }
+                        .buttonStyle(.borderless)
+                        .tint(AndemosColors.accent)
+                        .accessibilityLabel("Choose from Contacts")
+                        .accessibilityIdentifier("rememberFeast.contacts")
+                    }
+                    .background {
+                        ContactNamePicker(isPresented: $isChoosingContact) { name in
+                            person = name
+                        }
+                    }
                 } header: {
                     Text("Whose feast day?")
                 }

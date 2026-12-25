@@ -199,9 +199,13 @@ struct AndemosRootView: View {
                 await environment.verifyAppleCredential()
             }
         }
-        .task(id: homeScreenIconColor) {
+        .task(id: HomeScreenIconRequest(color: homeScreenIconColor, isActive: scenePhase == .active)) {
             // Today's real color — never the season preview — so the Home
-            // Screen icon always matches the date.
+            // Screen icon always matches the date. iOS cancels an icon change
+            // asked for before the app is active (as it is while launching),
+            // so this waits for the active phase and asks again each time the
+            // app comes back, until the icon matches.
+            guard scenePhase == .active else { return }
             await SeasonalAppIconUpdater.apply(homeScreenIconColor)
         }
         .task {
@@ -347,6 +351,13 @@ private struct WidgetSnapshotTrigger: Equatable {
     let transfers: Bool
     let nation: String
     let day: Date
+}
+
+/// What the Home Screen icon depends on: the color, and whether the app is
+/// active, since iOS only changes the icon for an active app.
+private struct HomeScreenIconRequest: Equatable {
+    let color: LiturgicalColor
+    let isActive: Bool
 }
 
 // MARK: - Season preview banner

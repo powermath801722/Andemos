@@ -175,6 +175,14 @@ nonisolated struct NationalWitness: Identifiable, Hashable, Sendable {
         uniqueKeysWithValues: NationalCalendar.witnesses.map { ($0.id, $0) }
     )
 
+    /// The celebrations, one per country that keeps this witness, sorted so
+    /// their sourced passages always come in the same order.
+    var celebrationIDs: [String] { Self.celebrationsByWitness[id] ?? [] }
+
+    private static let celebrationsByWitness: [String: [String]] = Dictionary(
+        grouping: NationalCalendar.witnessByCelebration, by: \.value
+    ).mapValues { $0.map(\.key).sorted() }
+
     static func search(_ query: String) -> [NationalWitness] {
         let text = query.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty else { return [] }

@@ -30,6 +30,24 @@ def clause_dates(clause):
 
 # MARK: Catholic Encyclopedia (newadvent.org)
 
+# A person is titled "Name, Saint …" or "Name, Blessed …" ("Gonzaga, Saint
+# Aloysius"; "Agnes of Rome, Saint and Martyr"). Places, houses, rules, and
+# books named for a saint are not ("Saint Augustine, Abbey of"; "Augustine,
+# Rule of Saint"; "Luke, Gospel of Saint").
+STATUS = re.compile(r"^(?:Pope |The Sixteen )?(?:Saint|Saints|Blessed)\b")
+INSTITUTION = re.compile(
+    r"\b(Society|Societies|Order|Orders|Abbey|Rule|Sisters|Brothers|Congregation|College|Church|Gospels?|Epistles?|"
+    r"Liturgy|Monastery|Teaching|Works|Medal|Legends|Communion|Litany|Feast|Day|Institute|Oratory|Shrines?|"
+    r"Missions?|Hospital|Priory|Cathedral|Basilica|University|Diocese|Hermits|Canons|Knights|Fathers|"
+    r"Daughters|Seminary|Confraternity|Relics|Translation|Invention|Apparition|Clerics|Tomb)\b")
+
+
+def is_person_title(title):
+    """A comma part after the name begins with Saint or Blessed, or a group
+    ends "(Saints)": not "Viator, Clerics of Saint" nor "Saint Peter, Tomb of"."""
+    return title.endswith("(Saints)") or any(STATUS.match(s.strip()) for s in title.split(",")[1:])
+
+
 def ce_title_name(title):
     """'Gonzaga, Saint Aloysius' -> ('Aloysius Gonzaga', None);
     'Alexander, Saint (Bishop of Comana)' -> ('Alexander', 'Bishop of Comana');
